@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T13:24:17+00:00",
+  "generated_at": "2026-11-29T22:46:30+00:00",
   "search_debug": {
     "query_stats": {
       "site:t.me صرافی": {
@@ -12,7 +12,7 @@
         "candidate_hits": 0
       },
       "site:t.me/s صرافی تهران": {
-        "candidate_hits": 0
+        "candidate_hits": 39
       },
       "صرافی تهران": {
         "candidate_hits": 0
@@ -51,10 +51,10 @@
         "candidate_hits": 34
       },
       "exchange telegram iran": {
-        "candidate_hits": 19
+        "candidate_hits": 13
       },
       "currency exchange iran telegram": {
-        "candidate_hits": 6
+        "candidate_hits": 7
       },
       "حواله صرافی": {
         "candidate_hits": 0
@@ -63,19 +63,19 @@
         "candidate_hits": 0
       },
       "کانال صرافی تهران": {
-        "candidate_hits": 5
+        "candidate_hits": 0
       },
       "کانال نرخ دلار تهران": {
-        "candidate_hits": 3
+        "candidate_hits": 6
       },
       "کانال قیمت دلار تهران": {
-        "candidate_hits": 0
+        "candidate_hits": 6
       },
       "تلگرام صرافی تهران دلار": {
         "candidate_hits": 12
       },
       "تلگرام نرخ دلار صرافی": {
-        "candidate_hits": 10
+        "candidate_hits": 8
       },
       "site:t.me/s صرافی تهران دلار": {
         "candidate_hits": 0
@@ -93,7 +93,7 @@
         "candidate_hits": 0
       },
       "site:t.me/s صرافی منوچهری": {
-        "candidate_hits": 10
+        "candidate_hits": 0
       },
       "site:t.me/s تابلوی صرافی دلار": {
         "candidate_hits": 0
@@ -105,13 +105,13 @@
         "candidate_hits": 0
       },
       "site:t.me/s نرخ دلار فردوسی": {
-        "candidate_hits": 0
+        "candidate_hits": 38
       },
       "site:t.me/s قیمت دلار فردوسی": {
         "candidate_hits": 0
       },
       "site:t.me/s نرخ دلار سبزه میدان": {
-        "candidate_hits": 0
+        "candidate_hits": 40
       },
       "site:t.me/s قیمت دلار سبزه میدان": {
         "candidate_hits": 0
@@ -141,47 +141,61 @@
         "candidate_hits": 0
       }
     },
-    "successful_requests": 67,
-    "failed_requests": 25
+    "successful_requests": 77,
+    "failed_requests": 15
   },
-  "existing_registry_handles": 208,
+  "existing_registry_handles": 467,
   "channel_survey_handles": 208,
-  "known_registry_handles": 0,
-  "known_handles_skipped_as_sufficiently_tracked": 0,
+  "known_registry_handles": 294,
+  "known_handles_skipped_as_sufficiently_tracked": 181,
   "durable_source_registry": {
-    "total_sources": 36,
-    "active_sources": 36,
+    "total_sources": 299,
+    "active_sources": 298,
     "sources_by_country": {
-      "Iran": 11,
-      "UAE": 1,
-      "unknown": 24
+      "Afghanistan": 11,
+      "Armenia": 1,
+      "Germany": 13,
+      "Iran": 159,
+      "Iraq": 6,
+      "Qatar": 2,
+      "Turkey": 9,
+      "UAE": 27,
+      "UK": 18,
+      "unknown": 53
     },
     "sources_by_kind": {
-      "exchange_shop": 9,
-      "regional_market_channel": 27
+      "aggregator": 19,
+      "exchange_shop": 118,
+      "regional_fx_board": 25,
+      "regional_market_channel": 107,
+      "settlement_channel": 8,
+      "unknown": 22
     },
     "sources_by_signal_family": {
-      "direct_shop_expansion": 36
+      "direct_shop_expansion": 42,
+      "regional_fx_board": 238,
+      "regional_market_signal": 229
     },
-    "active_iran_sources": 11
+    "active_iran_sources": 159
   },
   "existing_inside_iran_likely_shop_channels": 5,
-  "new_channels_discovered": 47,
-  "known_suspect_channels_rescored": 57,
+  "new_channels_discovered": 24,
+  "known_suspect_channels_rescored": 81,
   "previously_seen_unproven_channels_selected_for_rescoring": 80,
-  "channels_selected_for_scoring": 104,
-  "channels_scored": 104,
-  "new_channels_retained_after_scoring": 36,
+  "channels_selected_for_scoring": 105,
+  "channels_scored": 105,
+  "new_channels_retained_after_scoring": 32,
   "rejection_reasons": {
     "commentary_heavy": 1,
-    "missing_shop_identity": 21,
+    "low_parseability": 1,
+    "missing_shop_identity": 20,
     "not_inside_iran_or_contactable": 6,
-    "too_few_quote_posts": 67
+    "too_few_quote_posts": 71
   },
-  "likely_direct_shop_channels": 9,
+  "likely_direct_shop_channels": 6,
   "inside_iran_likely_direct_shop_channels": 4,
   "channels_with_buy_sell_quotes": 6,
   "total_inside_iran_shop_channels_now_known": 9,
-  "estimated_additional_usable_records_if_ingested": 12,
+  "estimated_additional_usable_records_if_ingested": 36,
   "target_progress_note": "aiming toward 80-150 usable inside-Iran dealer records"
 }
