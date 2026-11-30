@@ -1,9 +1,10 @@
 {
-  "generated_at": "2026-11-29T16:53:30Z",
-  "new_board_channels_discovered": 232,
+  "generated_at": "2026-11-30T01:18:05Z",
+  "new_board_channels_discovered": 226,
   "channels_with_dubai_quotes": [
     "abshenasaniha",
     "aghadolar",
+    "aghaye_eghtesad",
     "akhbarbank_com",
     "aksoygold",
     "armantadbir",
@@ -17,8 +18,8 @@
     "bazar360",
     "dalaltehran",
     "dhsgroupdubai",
-    "dolarjavanrod",
-    "exchange_asiban",
+    "do_l4",
+    "dolaramrica",
     "exchangeratescountries",
     "hiemarat",
     "ir_dolar",
@@ -35,11 +36,12 @@
     "tomandollar110"
   ],
   "channels_with_herat_quotes": [
+    "aghaye_eghtesad",
     "aghohmpeq1",
     "akhbrdolar1",
     "altingcm",
     "bonbast_tehran_harat",
-    "exchange_asiban",
+    "dolaramrica",
     "haratdollar",
     "herat_tomen",
     "turan_ex"
@@ -48,6 +50,7 @@
     "bonbast_tehran_harat",
     "cig_telegram",
     "commercial_and_investment_sama",
+    "dolaramrica",
     "dollariraqi",
     "exchangeratescountries",
     "moneytransfersarafi",
@@ -59,7 +62,6 @@
     "tomandollar110"
   ],
   "channels_with_tehran_quotes": [
-    "aghaye_eghtesad",
     "ahan_online",
     "ahanborhanii",
     "ahanmarketco",
@@ -80,12 +82,9 @@
     "darbastan",
     "dirhamdubai",
     "do_l4",
-    "dolareseleimani",
-    "dolarmashad",
-    "dolarrates",
+    "dolaramrica",
     "dollar_tehran3bze",
     "dollarlahzei1",
-    "exchange_asiban",
     "fardaei_tehran",
     "gold_mesghal",
     "hiemarat",
@@ -100,6 +99,7 @@
   ],
   "channels_with_turkey_quotes": [
     "aa_persian",
+    "aghaye_eghtesad",
     "aksoygold",
     "alp_company",
     "altingcm",
@@ -111,8 +111,8 @@
     "bazar360",
     "bonbast_tehran_harat",
     "dalaltehran",
-    "dolarrates",
-    "exchange_asiban",
+    "do_l4",
+    "dolaramrica",
     "exchangeratescountries",
     "moneytransfersarafi",
     "navasan_public_currency_board",
@@ -126,6 +126,7 @@
   "channels_with_uk_quotes": [
     "abanpardakht",
     "abshenasaniha",
+    "arz_tala_online",
     "arzmash",
     "arzyabi_tehran",
     "as_plus_shopping",
@@ -133,6 +134,8 @@
     "dalaltehran",
     "danielexchange",
     "daviditsupportuklondon",
+    "do_l4",
+    "dolaramrica",
     "exchangeratescountries",
     "groupsarafilondonuk",
     "hmbcexchangebureau",
@@ -160,6 +163,7 @@
   "channels_with_qatar_quotes": [
     "arz_tala_online",
     "ashkhane",
+    "do_l4",
     "exchangeratescountries",
     "moneytransfersarafi",
     "navasan_public_currency_board",
@@ -196,40 +200,42 @@
   "qatar_display_state": "publish",
   "armenia_display_state": "publish",
   "source_registry": {
-    "total_sources": 267,
-    "active_sources": 267,
+    "total_sources": 300,
+    "active_sources": 299,
     "sources_by_country": {
-      "Afghanistan": 10,
+      "Afghanistan": 11,
       "Armenia": 1,
       "Germany": 13,
-      "Iran": 149,
-      "Iraq": 5,
+      "Iran": 160,
+      "Iraq": 6,
       "Qatar": 2,
-      "Turkey": 8,
-      "UAE": 24,
-      "UK": 14,
-      "unknown": 41
+      "Turkey": 9,
+      "UAE": 27,
+      "UK": 18,
+      "unknown": 53
     },
     "sources_by_kind": {
-      "aggregator": 24,
-      "exchange_shop": 68,
-      "regional_fx_board": 63,
-      "regional_market_channel": 87,
-      "unknown": 25
+      "aggregator": 20,
+      "exchange_shop": 118,
+      "regional_fx_board": 44,
+      "regional_market_channel": 91,
+      "settlement_channel": 8,
+      "unknown": 19
     },
     "sources_by_signal_family": {
-      "direct_shop_expansion": 36,
-      "regional_fx_board": 238
+      "direct_shop_expansion": 42,
+      "regional_fx_board": 239,
+      "regional_market_signal": 229
     },
-    "active_iran_sources": 149
+    "active_iran_sources": 160
   },
   "search_debug": {
-    "successful_search_requests": 290,
-    "failed_search_requests": 336,
+    "successful_search_requests": 230,
+    "failed_search_requests": 396,
     "query_stats": {
       "site:t.me دلار دبی": {
         "group": "persian",
-        "candidate_hits": 10
+        "candidate_hits": 0
       },
       "site:t.me/s دلار دبی": {
         "group": "persian",
@@ -257,7 +263,7 @@
       },
       "site:t.me/s درهم دبی تومان": {
         "group": "persian",
-        "candidate_hits": 22
+        "candidate_hits": 0
       },
       "site:t.me درهم امارات تومان": {
         "group": "persian",
@@ -265,7 +271,7 @@
       },
       "site:t.me/s درهم امارات تومان": {
         "group": "persian",
-        "candidate_hits": 10
+        "candidate_hits": 0
       },
       "site:t.me نرخ درهم امارات": {
         "group": "persian",
@@ -281,7 +287,7 @@
       },
       "site:t.me/s نرخ ارز و طلا در امارات": {
         "group": "persian",
-        "candidate_hits": 12
+        "candidate_hits": 0
       },
       "site:t.me هرات دلار": {
         "group": "persian",
@@ -293,7 +299,7 @@
       },
       "site:t.me نرخ دلار هرات": {
         "group": "persian",
-        "candidate_hits": 0
+        "candidate_hits": 12
       },
       "site:t.me بازار ارز هرات": {
         "group": "persian",
@@ -341,7 +347,7 @@
       },
       "site:t.me نرخ دلار شیراز": {
         "group": "persian",
-        "candidate_hits": 0
+        "candidate_hits": 10
       },
       "site:t.me/s نرخ دلار شیراز": {
         "group": "persian",
@@ -349,7 +355,7 @@
       },
       "site:t.me دلار تبریز": {
         "group": "persian",
-        "candidate_hits": 10
+        "candidate_hits": 0
       },
       "site:t.me/s دلار تبریز": {
         "group": "persian",
@@ -365,7 +371,7 @@
       },
       "site:t.me دلار کرج": {
         "group": "persian",
-        "candidate_hits": 10
+        "candidate_hits": 0
       },
       "site:t.me/s دلار کرج": {
         "group": "persian",
@@ -377,11 +383,11 @@
       },
       "site:t.me/s نرخ دلار کرج": {
         "group": "persian",
-        "candidate_hits": 10
+        "candidate_hits": 0
       },
       "site:t.me دلار قم": {
         "group": "persian",
-        "candidate_hits": 10
+        "candidate_hits": 0
       },
       "site:t.me/s دلار قم": {
         "group": "persian",
@@ -389,15 +395,15 @@
       },
       "site:t.me نرخ دلار قم": {
         "group": "persian",
-        "candidate_hits": 10
+        "candidate_hits": 0
       },
       "site:t.me/s نرخ دلار قم": {
         "group": "persian",
-        "candidate_hits": 0
+        "candidate_hits": 10
       },
       "site:t.me دلار کابل": {
         "group": "persian",
-        "candidate_hits": 10
+        "candidate_hits": 0
       },
       "site:t.me/s دلار کابل": {
         "group": "persian",
@@ -405,7 +411,7 @@
       },
       "site:t.me نرخ دلار کابل": {
         "group": "persian",
-        "candidate_hits": 12
+        "candidate_hits": 0
       },
       "site:t.me/s نرخ دلار کابل": {
         "group": "persian",
@@ -449,7 +455,7 @@
       },
       "site:t.me/s دلار جلال آباد": {
         "group": "persian",
-        "candidate_hits": 0
+        "candidate_hits": 14
       },
       "site:t.me سلیمانیه دلار": {
         "group": "persian",
@@ -473,7 +479,7 @@
       },
       "site:t.me/s دلار اربیل": {
         "group": "persian",
-        "candidate_hits": 12
+        "candidate_hits": 10
       },
       "site:t.me نرخ دلار اربیل": {
         "group": "persian",
@@ -481,7 +487,7 @@
       },
       "site:t.me بازار ارز اربیل": {
         "group": "persian",
-        "candidate_hits": 0
+        "candidate_hits": 10
       },
       "site:t.me دلار بغداد": {
         "group": "persian",
@@ -497,7 +503,7 @@
       },
       "site:t.me بازار ارز بغداد": {
         "group": "persian",
-        "candidate_hits": 0
+        "candidate_hits": 10
       },
       "site:t.me دلار عراق": {
         "group": "persian",
@@ -513,7 +519,7 @@
       },
       "site:t.me/s نرخ دلار عراق": {
         "group": "persian",
-        "candidate_hits": 0
+        "candidate_hits": 10
       },
       "site:t.me دلار استانبول": {
         "group": "persian",
@@ -529,11 +535,11 @@
       },
       "site:t.me بازار ارز استانبول": {
         "group": "persian",
-        "candidate_hits": 0
+        "candidate_hits": 10
       },
       "site:t.me دلار ترکیه": {
         "group": "persian",
-        "candidate_hits": 0
+        "candidate_hits": 12
       },
       "site:t.me/s دلار ترکیه": {
         "group": "persian",
@@ -545,7 +551,7 @@
       },
       "site:t.me/s نرخ دلار ترکیه": {
         "group": "persian",
-        "candidate_hits": 0
+        "candidate_hits": 10
       },
       "site:t.me دلار آنکارا": {
         "group": "persian",
@@ -553,7 +559,7 @@
       },
       "site:t.me/s دلار آنکارا": {
         "group": "persian",
-        "candidate_hits": 12
+        "candidate_hits": 0
       },
       "site:t.me دلار ازمیر": {
         "group": "persian",
@@ -565,7 +571,7 @@
       },
       "site:t.me دلار فرانکفورت": {
         "group": "persian",
-        "candidate_hits": 0
+        "candidate_hits": 10
       },
       "site:t.me/s دلار فرانکفورت": {
         "group": "persian",
@@ -581,7 +587,7 @@
       },
       "site:t.me دلار هامبورگ": {
         "group": "persian",
-        "candidate_hits": 0
+        "candidate_hits": 10
       },
       "site:t.me/s دلار هامبورگ": {
         "group": "persian",
@@ -593,7 +599,7 @@
       },
       "site:t.me/s نرخ دلار هامبورگ": {
         "group": "persian",
-        "candidate_hits": 12
+        "candidate_hits": 0
       },
       "site:t.me دلار برلین": {
         "group": "persian",
@@ -681,7 +687,7 @@
       },
       "site:t.me/s برلین یورو": {
         "group": "persian",
-        "candidate_hits": 0
+        "candidate_hits": 10
       },
       "site:t.me دوسلدورف یورو": {
         "group": "persian",
@@ -725,7 +731,7 @@
       },
       "site:t.me نرخ دلار انگلیس": {
         "group": "persian",
-        "candidate_hits": 0
+        "candidate_hits": 10
       },
       "site:t.me/s نرخ دلار انگلیس": {
         "group": "persian",
@@ -765,7 +771,7 @@
       },
       "site:t.me صرافی بریتانیا": {
         "group": "persian",
-        "candidate_hits": 0
+        "candidate_hits": 12
       },
       "site:t.me/s صرافی بریتانیا": {
         "group": "persian",
@@ -849,7 +855,7 @@
       },
       "site:t.me/s دلار تهران": {
         "group": "persian",
-        "candidate_hits": 0
+        "candidate_hits": 10
       },
       "site:t.me نرخ دلار تهران": {
         "group": "persian",
@@ -917,7 +923,7 @@
       },
       "herat dollar telegram iran": {
         "group": "support",
-        "candidate_hits": 0
+        "candidate_hits": 6
       },
       "tehran dollar telegram iran": {
         "group": "support",
@@ -929,7 +935,7 @@
       },
       "isfahan dollar telegram iran": {
         "group": "support",
-        "candidate_hits": 0
+        "candidate_hits": 2
       },
       "shiraz dollar telegram iran": {
         "group": "support",
@@ -961,7 +967,7 @@
       },
       "mazar dollar telegram": {
         "group": "support",
-        "candidate_hits": 0
+        "candidate_hits": 1
       },
       "jalalabad dollar telegram": {
         "group": "support",
@@ -993,11 +999,11 @@
       },
       "turkey dollar telegram iran": {
         "group": "support",
-        "candidate_hits": 2
+        "candidate_hits": 0
       },
       "ankara dollar telegram iran": {
         "group": "support",
-        "candidate_hits": 0
+        "candidate_hits": 10
       },
       "izmir dollar telegram iran": {
         "group": "support",
@@ -1029,7 +1035,7 @@
       },
       "iranian exchange frankfurt telegram": {
         "group": "support",
-        "candidate_hits": 14
+        "candidate_hits": 0
       },
       "iranian exchange hamburg telegram": {
         "group": "support",
@@ -1037,7 +1043,7 @@
       },
       "germany euro toman telegram": {
         "group": "support",
-        "candidate_hits": 0
+        "candidate_hits": 3
       },
       "germany remittance euro telegram": {
         "group": "support",
@@ -1117,27 +1123,27 @@
       },
       "qar toman iran telegram": {
         "group": "support",
-        "candidate_hits": 0
+        "candidate_hits": 4
       },
       "qatar remittance iran telegram": {
         "group": "support",
-        "candidate_hits": 0
+        "candidate_hits": 2
       },
       "doha exchange iran telegram": {
         "group": "support",
-        "candidate_hits": 0
+        "candidate_hits": 4
       },
       "armenian dram toman telegram": {
         "group": "support",
-        "candidate_hits": 0
+        "candidate_hits": 3
       },
       "amd toman iran telegram": {
         "group": "support",
-        "candidate_hits": 0
+        "candidate_hits": 3
       },
       "armenia remittance iran telegram": {
         "group": "support",
-        "candidate_hits": 0
+        "candidate_hits": 4
       },
       "yerevan exchange iran telegram": {
         "group": "support",
@@ -1149,7 +1155,7 @@
       },
       "iran fx board telegram": {
         "group": "support",
-        "candidate_hits": 18
+        "candidate_hits": 0
       },
       "site:t.me istanbul döviz": {
         "group": "turkish",
@@ -1193,7 +1199,7 @@
       },
       "site:t.me iran wechselstube deutschland": {
         "group": "german",
-        "candidate_hits": 16
+        "candidate_hits": 0
       },
       "site:t.me/s iran wechselstube deutschland": {
         "group": "german",
@@ -1297,7 +1303,7 @@
       },
       "site:t.me london exchange": {
         "group": "uk",
-        "candidate_hits": 0
+        "candidate_hits": 10
       },
       "site:t.me/s london exchange": {
         "group": "uk",
@@ -1305,7 +1311,7 @@
       },
       "site:t.me uk exchange": {
         "group": "uk",
-        "candidate_hits": 12
+        "candidate_hits": 0
       },
       "site:t.me/s uk exchange": {
         "group": "uk",
@@ -1365,7 +1371,7 @@
       },
       "site:t.me/s royal_rate ریال قطر": {
         "group": "qatar",
-        "candidate_hits": 2
+        "candidate_hits": 0
       },
       "site:t.me arka_gold ریال قطر": {
         "group": "qatar",
@@ -1389,7 +1395,7 @@
       },
       "site:t.me/s tomandollar110 ریال قطر": {
         "group": "qatar",
-        "candidate_hits": 0
+        "candidate_hits": 10
       },
       "site:t.me/s QAR ریال قطر": {
         "group": "qatar",
@@ -1409,7 +1415,7 @@
       },
       "site:t.me/s قیمت ارزهای آزاد قطر": {
         "group": "qatar",
-        "candidate_hits": 0
+        "candidate_hits": 10
       },
       "site:t.me/s نرخ ارز قطر": {
         "group": "qatar",
@@ -1429,7 +1435,7 @@
       },
       "site:t.me/s ir_dolar درام ارمنستان": {
         "group": "armenia",
-        "candidate_hits": 0
+        "candidate_hits": 10
       },
       "site:t.me tomandollar110 درام ارمنستان": {
         "group": "armenia",
@@ -1477,7 +1483,7 @@
       },
       "site:t.me/s afghan exchange": {
         "group": "afghan",
-        "candidate_hits": 0
+        "candidate_hits": 10
       }
     }
   },
