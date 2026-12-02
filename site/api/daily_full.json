@@ -10591,6 +10591,48 @@
         "selected_attempt_file": "intraday/2026-12-01/07-53-36.json",
         "selection_scope": "historical_intraday_backfill"
       }
+    },
+    {
+      "date": "2026-12-02",
+      "as_of": "2026-12-02T14:38:26Z",
+      "revision": 0,
+      "street_usd_irr": 2998000.0,
+      "p25": 2994750.0,
+      "p75": 2999750.0,
+      "dispersion": 0.001667778519012675,
+      "status": "Green",
+      "withheld": false,
+      "withhold_reasons": [],
+      "source_count": 4,
+      "source_medians": {
+        "bonbast": 2998000.0,
+        "alanchand_street": 3005000.0,
+        "navasan": 2998000.0,
+        "tgju_street": 2985000.0
+      },
+      "source_units": {
+        "bonbast": "toman",
+        "alanchand_street": "rial",
+        "navasan": "mixed",
+        "tgju_street": "rial"
+      },
+      "official_commercial_usd_irr": 1971463.0,
+      "regional_transfer_usd_irr": 3034950.0,
+      "crypto_usdt_irr": 3000000.0,
+      "emami_coin_irr": 2660000000.0,
+      "gold_implied_usd_irr": 3773049.645390071,
+      "street_official_gap_pct": 52.06980805625061,
+      "street_transfer_gap_pct": -1.217482989835088,
+      "street_crypto_gap_pct": 0.06671114076050699,
+      "street_gold_gap_pct": 25.852222994999032,
+      "official_commercial_trend_7d": 0.8023949646430818,
+      "methodology_fingerprint": "d4621c83d176",
+      "publication_selection": {
+        "rule": "prefer latest valid intraday attempt in publication window; repair from latest valid same-day intraday read when no window-valid attempt exists",
+        "selected_collected_at": "2026-12-02T11:56:08Z",
+        "selected_attempt_file": "intraday/2026-12-02/11-56-08.json",
+        "selection_scope": "same_day_repair"
+      }
     }
   ]
 }
