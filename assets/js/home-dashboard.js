@@ -49,11 +49,6 @@
       $('band-gauge').hidden = false;
       $('band-gauge').querySelector('.band-marker').style.left = `${6 + 88 * (p75 === p25 ? .5 : clamp((fix - p25) / (p75 - p25), 0, 1))}%`;
     }
-    const observed = $('primary-observed');
-    if (/^\d{4}-\d{2}-\d{2}$/.test(observed.dataset.date) && /\d{2}:\d{2} UTC/.test(observed.textContent)) {
-      observed.textContent = `${date(observed.dataset.date)} · ${observed.textContent}`;
-    }
-    // Keep the server's daily publication state, including withheld/candidate explanations.
     const change = $('primary-change');
     const match = change.textContent.match(/([+−-]?[\d,]+)\s*IRR per USD\s*\(([+−-]?[\d.]+)%\)/);
     if (match) renderPrimaryChange(textNumber(match[1]), Number(match[2].replace('−', '-')));
@@ -256,7 +251,7 @@
       source.innerHTML = recovered ? `Historical market quote recovered after the fact; not a RialWatch daily fix. <a href="/history/backfills/${row.date}.json">Source record</a> · <a href="/methodology/#historical-recovery">Method</a>` : '';
       this.tooltip.hidden = !show;
       if (show) {
-        $('tooltip-date').textContent = `${date(row.date, {year:'numeric'})} · ${recovered ? 'Recovered quote' : 'Published reference'}`;
+        $('tooltip-date').textContent = `${date(row.date, {year:'numeric'})} · ${recovered ? 'Recovered quote' : 'Daily benchmark'}`;
         $('tooltip-value').textContent = fmt(row.fix);
         $('tooltip-change').className = `direction-${direction(delta)}`;
         $('tooltip-change').textContent = delta === null ? 'First reference' : `${arrow(delta)} ${signed(delta)} vs ${comparison}`;
@@ -360,7 +355,7 @@
     const max = Math.max(1,...history.map(row=>Math.abs(row.delta || 0)));
     let shown = Math.min(history.length, desktop.matches ? batchSize : 10), expanded = false;
     const header = '<thead><tr><th scope="col">DATE</th><th scope="col">FIX</th><th scope="col">CHANGE</th></tr></thead>';
-    const renderRow = (row,max) => `<tr><td><a class="ledger-date" href="/fix/${esc(row.date)}/"><time datetime="${esc(row.date)}">${date(row.date,{year:'numeric'})}</time><span class="ledger-publication${row.withheld ? ' withheld' : ''}">${row.withheld ? 'Withheld' : '✓ Published'}</span></a></td><td>${fmt(row.fix)}</td><td><div class="ledger-change direction-${direction(row.delta)}">${row.delta===null ? '–' : `${arrow(row.delta)} ${signed(row.delta)}`}<div class="ledger-change-track"><span style="width:${Math.abs(row.delta || 0)/max*100}%"></span></div></div></td></tr>`;
+    const renderRow = (row,max) => `<tr><td><a class="ledger-date" href="/fix/${esc(row.date)}/"><time datetime="${esc(row.date)}">${date(row.date,{year:'numeric'})}</time>${row.withheld ? '<span class="ledger-publication withheld">Withheld</span>' : ''}</a></td><td>${fmt(row.fix)}</td><td><div class="ledger-change direction-${direction(row.delta)}">${row.delta===null ? '–' : `${arrow(row.delta)} ${signed(row.delta)}`}<div class="ledger-change-track"><span style="width:${Math.abs(row.delta || 0)/max*100}%"></span></div></div></td></tr>`;
     const render = () => {
       const batches = [];
       // Fixed batches keep earlier desktop columns in place as older rows are revealed.
@@ -443,8 +438,7 @@
       const end = pos(value||0), width = value===null || value===0 ? 0 : Math.max(.8,Math.abs(end-zero));
       return `<span class="spread-bar" aria-hidden="true"><span class="spread-tick" style="left:${pos(-10)}%"></span><span class="spread-tick" style="left:${pos(10)}%"></span><span class="spread-fill" style="left:${Math.min(zero,end)}%;width:${width}%"></span><span class="spread-zero" style="left:${zero}%"></span></span>`;
     };
-    const published = cards.filter(card=>card.display_state==='publish').length;
-    holder.innerHTML = `<div class="card regional-list"><div class="regional-list-heading"><span>${published} signals published${published<cards.length ? ` · ${cards.length-published} monitoring` : ''}</span><span>Spread vs benchmark</span></div>${cards.map((card,i)=>`<div class="regional-item"><button type="button" class="regional-row ${alignmentClass(card.alignment_label)}" id="regional-row-${i}" data-regional-index="${i}"><span class="regional-name">${esc(card.basket_name)}${card.display_state==='monitor' ? ' (monitoring)' : ''}<span class="regional-signal">${esc(card.signal_label || humanize(card.signal_type_used))}</span></span>${badge(card)}<span class="regional-rate">${fmt(card.weighted_rate)}<svg class="regional-chevron" viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg></span>${spreadBar(numeric(card.spread_vs_benchmark_pct))}<span class="regional-spread">${numeric(card.spread_vs_benchmark_pct)===null ? 'N/A' : `${signed(card.spread_vs_benchmark_pct,2)}%`}</span></button><div id="regional-panel-${i}" class="regional-mobile-detail" role="region" aria-labelledby="regional-row-${i}" hidden>${detail(card)}</div></div>`).join('')}</div><div class="card regional-detail" id="regional-detail" role="region" aria-label="Selected regional signal"></div>`;
+    holder.innerHTML = `<div class="card regional-list"><div class="regional-list-heading"><span>Markets</span><span>Spread vs benchmark</span></div>${cards.map((card,i)=>`<div class="regional-item"><button type="button" class="regional-row ${alignmentClass(card.alignment_label)}" id="regional-row-${i}" data-regional-index="${i}"><span class="regional-name">${esc(card.basket_name)}${card.display_state==='monitor' ? ' (monitoring)' : ''}<span class="regional-signal">${esc(card.signal_label || humanize(card.signal_type_used))}</span></span>${badge(card)}<span class="regional-rate">${fmt(card.weighted_rate)}<svg class="regional-chevron" viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg></span>${spreadBar(numeric(card.spread_vs_benchmark_pct))}<span class="regional-spread">${numeric(card.spread_vs_benchmark_pct)===null ? 'N/A' : `${signed(card.spread_vs_benchmark_pct,2)}%`}</span></button><div id="regional-panel-${i}" class="regional-mobile-detail" role="region" aria-labelledby="regional-row-${i}" hidden>${detail(card)}</div></div>`).join('')}</div><div class="card regional-detail" id="regional-detail" role="region" aria-label="Selected regional signal"></div>`;
     let selected = 0;
     const buttons = [...holder.querySelectorAll('.regional-row')];
     const select = index => {

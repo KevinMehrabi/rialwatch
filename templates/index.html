@@ -2,7 +2,7 @@
 <h1 class="sr-only">USD/IRR Market Benchmark</h1>
 <section class="top-grid" aria-label="Benchmark and timeline">
   <article class="card primary-card" id="primary-benchmark" data-fix="${fix}" data-p25="${p25}" data-p75="${p75}" data-date="${date}" data-as-of="${as_of}" data-publication="${publication_state}">
-    <div class="primary-heading"><div><div class="eyebrow">Primary benchmark</div><h2>Open Market / Street Rate</h2></div><span class="publication-chip ${publication_state}">${publication_state}</span></div>
+    <div class="primary-heading"><div><div class="eyebrow">Primary benchmark</div><h2>Open Market / Street Rate</h2></div></div>
     <div>${primary_value_html}${primary_reason_html}</div>
     <section class="chart-card" aria-label="Street rate timeline">
       <h2 class="sr-only">Street rate timeline</h2>
@@ -46,7 +46,7 @@
       <div class="band-gauge" id="band-gauge" hidden aria-hidden="true"><span class="band-track"></span><span class="band-range"></span><span class="band-marker"></span></div>
       <div class="band-labels"><span>P25</span><span>Fix ${fix}</span><span>P75</span></div>
     </div>
-    <div class="primary-facts"><div><span>Publication</span><strong>${publication_state}</strong></div><div><span>Observed</span><strong id="primary-observed" data-date="${date}">${primary_observation_timestamp}</strong></div></div>
+    <div class="primary-facts"><div><span>${primary_timestamp_label}</span><strong id="primary-observed">${primary_observation_timestamp}</strong></div></div>
     <p class="benchmark-age" id="benchmark-age" hidden></p>
     </div>
   </article>
@@ -104,6 +104,6 @@
   </div></section>
 </div>
 <section class="dashboard-section" aria-labelledby="regional-heading"><div class="section-heading"><h2 id="regional-heading">Regional Market Signals</h2><p>Best available public locality signals relative to the RialWatch benchmark. Diagnostic only.</p><p class="section-as-of" id="regional-context" hidden></p></div><div id="regional-market-cards" class="regional-layout"><div class="card empty-message">Loading regional market signals…</div></div></section>
-<section class="dashboard-section" aria-labelledby="recent-heading"><div class="section-heading"><h2 id="recent-heading">Recent Daily References</h2><p>Published reference fixes</p></div><div class="card ledger-card"><div id="recent-days" class="ledger-columns"><p class="empty-message">Loading daily references…</p></div><div class="ledger-footer"><span id="recent-days-summary" role="status" aria-atomic="true">Daily publication history</span><button type="button" class="pill-button" id="ledger-more" aria-controls="recent-days" hidden>View more</button></div></div></section>
+<section class="dashboard-section" aria-labelledby="recent-heading"><div class="section-heading"><h2 id="recent-heading">Recent Daily References</h2></div><div class="card ledger-card"><div id="recent-days" class="ledger-columns"><p class="empty-message">Loading daily references…</p></div><div class="ledger-footer"><span id="recent-days-summary" role="status" aria-atomic="true">Daily reference history</span><button type="button" class="pill-button" id="ledger-more" aria-controls="recent-days" hidden>View more</button></div></div></section>
 </div>
 <script src="/assets/js/home-dashboard.js?v=${dashboard_release}" defer></script>

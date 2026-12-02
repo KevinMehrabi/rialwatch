@@ -89,7 +89,7 @@ class AuditRegressionTests(unittest.TestCase):
             self.assertEqual(json.loads(path.read_text())["value"], 2_640_000)
             self.assertEqual(list(Path(tmp).iterdir()), [path])
 
-    def test_status_uses_build_clock_and_recovery_candidate_count(self):
+    def test_source_coverage_uses_build_clock_and_omits_recovery_logs(self):
         templates = Path(__file__).resolve().parents[1]/"templates"
         with tempfile.TemporaryDirectory() as tmp:
             site = Path(tmp)
@@ -109,9 +109,9 @@ class AuditRegressionTests(unittest.TestCase):
             with mock.patch.object(pipeline, "refresh_regional_market_signal_cards"):
                 pipeline.publish_status(site, templates, "2026-10-11T21:00:00Z", "OK", "Built", latest=latest)
             html = (site/"status/index.html").read_text()
-            self.assertIn("2 valid same-day recovery candidates", html)
-            self.assertIn("Latest reference is 2026-10-06; expected 2026-10-11", html)
-            self.assertIn("Stale diagnostics artifact", html)
+            self.assertNotIn("recovery candidates", html)
+            self.assertNotIn("Latest Publication", html)
+            self.assertIn("Last data received Oct 6, 2026 · 19:00 UTC.", html)
             self.assertNotIn("Dashboard deployment is online", html)
 
     def test_only_latest_snapshot_workflow_can_deploy(self):

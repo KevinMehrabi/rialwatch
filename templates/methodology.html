@@ -27,12 +27,8 @@
       This benchmark is intended to represent the prevailing parallel-market exchange rate for U.S. dollars in Iran, based on observed market pricing during a defined publication window.
     </p>
     <p class="mb-2">
-      RialWatch publishes one official daily benchmark value, not a live ticker. Each daily publication is either:
+      RialWatch calculates one benchmark per day. It withholds the rate when market conditions or data quality make it unreliable.
     </p>
-    <ul class="mb-2">
-      <li>Published, when sufficient validated market evidence is available</li>
-      <li>Withheld, when market conditions or data quality do not support a reliable benchmark</li>
-    </ul>
     <p class="mb-0">
       The primary benchmark should be understood as the site's core reference value. Other cards on the homepage are supplementary market readings and do not replace the benchmark itself.
     </p>
@@ -154,7 +150,7 @@
       The daily benchmark is the median of eligible source medians. It can publish with one usable source under the current policy. A single-source result has no cross-source confirmation, and its zero dispersion does not establish high confidence. The P25–P75 band describes dispersion across source medians; it is not a statistical confidence interval.
     </p>
     <p class="mb-2">
-      Green, Amber, and Red describe dispersion, not overall confidence. Publication-quality notices identify missing window evidence, recovery observations, and single-source results without rewriting the recorded rate or its historical status. The latest assessment is available at <a href="/api/publication-quality.json">/api/publication-quality.json</a>.
+      The daily reference shows the observation time and flags rates based on one source or readings outside the usual window. <a href="/api/publication-quality.json">Latest quality assessment (JSON)</a>.
     </p>
     <p class="mb-2">
       RialWatch also derives supplementary indicators from the relationship between the primary benchmark and the other monitored market layers, including:
@@ -177,7 +173,7 @@
     <p class="mb-2">When a date has no published benchmark or retained observation, the chart can use a dated quote from Bonbast's public archive. Selecting one of these points shows “Recovered” and its archive source in the chart details. They are historical market observations, not retrospectively published RialWatch daily fixes.</p>
     <p class="mb-2">A recovered rate is the midpoint of that date's archived USD buy and sell prices, converted from toman to rials (×10). The archive does not establish a time within the day or a cross-source P25–P75 band. Its date, units, bid/ask order, spread, and saved source evidence must validate before it can appear.</p>
     <p class="mb-2">The source response, retrieval time, calculation, and checksum are retained with each recovered point. Existing benchmarks always take precedence. Recovery does not change the primary rate, its comparison with the previous reference, indicators, or the published daily-reference ledger. Dates without verified evidence remain unfilled.</p>
-    <p class="mb-0"><a href="https://www.bonbast.com/archive">Bonbast archive</a> · <a href="/api/chart_history.json">Chart history with provenance</a> · <a href="/api/series.json">Published benchmark history</a></p>
+    <p class="mb-0"><a href="https://www.bonbast.com/archive">Bonbast archive</a> · <a href="/api/chart_history.json">Chart history with provenance</a> · <a href="/api/series.json">Daily benchmark history</a></p>
   </div>
 </section>
 
