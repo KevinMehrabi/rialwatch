@@ -78,7 +78,7 @@ Public historical series (`/api/series.json`) remains strict and primary-only: i
 - If a scheduled collector starts after all checkpoints, it records one fresh outside-window recovery attempt with the actual collection time instead of silently skipping the day.
 - Scheduled backup publications also create a missing daily reference. A missing current-day fix fails the guardrail even when there are no intraday artifacts, triggering collection and same-day repair.
 - Successful intraday collection triggers the daily publisher directly. Near the cutoff (14:05–14:19 UTC), that publisher waits until 14:20; earlier runs rebuild without publishing prematurely, and later runs publish from retained evidence. Manual daily-reference runs also publish subject to the same cutoff and revision rules.
-- Additional immediate recovery collections are scheduled at `05:37`, `09:37`, `17:37`, and `21:37 UTC`. These keep same-day source reads outside the main window without changing the preferred in-window daily selection. Manual collection also runs immediately.
+- Additional collectors are scheduled every three hours at 37 minutes past the hour, starting at 00:37 UTC. Any scheduled collector ready from 11:15 through 14:15 UTC can cover the publication window. Outside those hours it saves an immediate recovery observation. Manual collection always takes an immediate reading.
 - Homepage remains daily-only (no live ticker behavior).
 
 ### Supplementary Source Wiring
@@ -303,10 +303,10 @@ site has no npm runtime or CDN dependency. The font licenses are in `assets/font
   status page, rate/history APIs and dashboard assets are checked on rialwatch.com
   before the deployment can report success; old or partially propagated content
   fails that check if it remains after the bounded propagation wait.
-- A window-collection trigger starting outside 12:30–14:15 UTC collects an
-  immediate, honestly timestamped recovery observation. In particular, a trigger
-  delayed past midnight cannot sleep until the following afternoon and exhaust
-  its two-hour job limit without saving a sample.
+- The collector allows up to 210 minutes for setup, window sampling and persistence.
+  A late start inside the window takes one reading immediately if a checkpoint
+  has passed, then waits for the remaining checkpoints. Overnight arrivals
+  record a recovery observation at their actual collection time.
 - Pull requests and main pushes run the Python regression suite.
 - Gold-implied figures disclose their fixed USD/oz assumption. They are not
   backed by a live international gold-price feed.

@@ -158,6 +158,32 @@ class PublicationReliabilityTests(unittest.TestCase):
         self.assertEqual(quality["findings"], [])
         self.assertTrue(quality["cross_source_confirmation"])
 
+    def test_publication_card_reserves_timing_label_for_current_confirmed_recovery(self):
+        now = timestamp(14, 38)
+        recovery = stored_fix(now)
+        withheld = pipeline.build_placeholder_payload(DAY, pipeline.iso_ts(now), "WITHHOLD", "no valid sources")
+        cases = [
+            (recovery, now, "degraded", "Published with Off-Window Data"),
+            (stored_fix(now, scope="publication_window"), now, "online", "Online"),
+            (stored_fix(now, sources={"bonbast": 2_700_000}), now, "degraded", "Degraded"),
+            (stored_fix(timestamp(0, 27)), now, "degraded", "Degraded"),
+            (recovery, now + dt.timedelta(days=1), "degraded", "Degraded"),
+            (withheld, now, "degraded", "Degraded"),
+        ]
+        with tempfile.TemporaryDirectory() as tmp:
+            site = Path(tmp)
+            for daily, build_time, color, label in cases:
+                with self.subTest(label=label, build_time=build_time, daily=daily["as_of"]):
+                    pipeline.publish_status(site, ROOT / "templates", pipeline.iso_ts(build_time), "OK", "", latest=daily)
+                    status = (site / "status/index.html").read_text()
+                    card = status.split(">Latest Publication</div>", 1)[1].split('class="status-overview-card"', 1)[0]
+                    self.assertIn(f'status-{color}"></span>{label}</span>', card)
+                    if label == "Published with Off-Window Data":
+                        self.assertIn("2 street feeds observed at 00:25 UTC, outside the 13:45–14:15 UTC window.", card)
+                        self.assertNotIn("candidates", card)
+                        self.assertIn("No observations from the 13:45-14:15 UTC publication window", status)
+                        self.assertIn("2026-11-01T00:25:00Z", status)
+
     def test_next_day_rebuild_refreshes_daily_page_and_preserves_overdue_quality_warnings(self):
         with tempfile.TemporaryDirectory() as tmp:
             site = Path(tmp)

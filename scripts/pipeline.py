@@ -5153,7 +5153,7 @@ def publish_status(
         lowered = label.strip().lower()
         if lowered == "online":
             return "online"
-        if lowered == "degraded":
+        if lowered in {"degraded", "published with off-window data"}:
             return "degraded"
         if lowered == "offline":
             return "offline"
@@ -5428,10 +5428,11 @@ def publish_status(
             sources.setdefault(cfg.name, {"samples": []})
 
     fix = parse_number(computed.get("fix"))
-    withheld = bool(computed.get("withheld", True))
     publication_state = "Unknown"
     if fix is not None:
-        publication_state = "Withheld" if withheld else "Published"
+        publication_state = "Withheld" if computed.get("withheld", True) else "Published"
+    elif computed.get("status") == "WITHHOLD" and computed.get("withheld") is True:
+        publication_state = "Withheld"
 
     reasons = computed.get("withhold_reasons", [])
     humanized_reasons: List[str] = []
@@ -5864,8 +5865,23 @@ def publish_status(
     if publication_overdue:
         publication_overview_state = "Degraded"
         publication_overview_note = f"Latest reference is {publication_day}; expected {expected_day} by this status snapshot."
-    quality_findings = publication_quality(effective_latest)["findings"]
-    if quality_findings:
+    quality = publication_quality(effective_latest)
+    quality_findings = quality["findings"]
+    finding_codes = {item["code"] for item in quality_findings}
+    timing_only = (
+        "outside_publication_window" in finding_codes
+        and finding_codes <= {"outside_publication_window", "missing_publication_window"}
+    )
+    publication_quality_detail = ""
+    if timing_only and quality["cross_source_confirmation"] and publication_overview_state == "Online":
+        observed_at = try_parse_datetime(quality["selected_collected_at"])
+        publication_overview_state = "Published with Off-Window Data"
+        publication_overview_note = (
+            f"The benchmark used {quality['street_source_count_used']} street feeds observed at {observed_at:%H:%M} UTC, "
+            f"outside the {WINDOW_START:%H:%M}–{WINDOW_END:%H:%M} UTC window."
+        )
+        publication_quality_detail = publication_quality_html(effective_latest)
+    elif quality_findings:
         publication_overview_state = "Degraded"
         publication_overview_note += " " + " ".join(item["message"] for item in quality_findings)
     pipeline_state = map_pipeline_state(status_title)
@@ -5959,6 +5975,7 @@ def publish_status(
         publication_updated=publication_updated,
         publication_reason=publication_reason,
         publication_selection_context=publication_selection_context,
+        publication_quality_html=publication_quality_detail,
         diagnostics_list=diagnostics_html,
         missing_list=missing_html,
     )
@@ -8108,13 +8125,21 @@ def run_collect_intraday(args: argparse.Namespace, site_dir: Path, templates_dir
     latest_summary: Optional[Dict[str, Any]] = None
 
     if args.collect_sample_times:
-        window_end_dt = dt.datetime.combine(day, WINDOW_END, tzinfo=UTC)
+        window_close = dt.datetime.combine(day, WINDOW_END, tzinfo=UTC) + dt.timedelta(minutes=1)
+        last_sampled_at = None
         for sample_time in parse_sample_times(args.sample_times_utc):
-            if not args.allow_outside_window and utc_now() > window_end_dt + dt.timedelta(minutes=5):
+            now = utc_now()
+            if not args.allow_outside_window and now >= window_close:
                 break
             target = dt.datetime.combine(day, sample_time, tzinfo=UTC)
+            # A late start can take one immediate reading. Never replay elapsed
+            # checkpoints back-to-back after that read.
+            if last_sampled_at is not None and target <= last_sampled_at:
+                continue
             should_sleep_until(target, skip_waits=args.skip_waits)
             sampled_at = utc_now()
+            if not args.allow_outside_window and sampled_at >= window_close:
+                break
             path, attempt_payload, summary = collect_and_write_intraday_attempt(
                 site_dir=site_dir,
                 day=day,
@@ -8124,6 +8149,7 @@ def run_collect_intraday(args: argparse.Namespace, site_dir: Path, templates_dir
                 observation_backup_dir=observation_backup_dir,
             )
             attempt_paths.append(path)
+            last_sampled_at = sampled_at
             latest_attempt_payload = attempt_payload
             latest_summary = summary
         if not attempt_paths:

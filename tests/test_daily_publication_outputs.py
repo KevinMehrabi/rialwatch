@@ -543,6 +543,45 @@ class DailyPublicationOutputTests(unittest.TestCase):
             self.assertTrue(intraday_latest["in_publication_window"])
             self.assertEqual(intraday_latest["primary_open_market_value"], 1_400_005.0)
 
+    def test_checkpoint_collection_uses_actual_times_without_replaying_elapsed_slots(self) -> None:
+        day = dt.date(2026, 12, 2)
+        args = argparse.Namespace(allow_outside_window=False, collect_sample_times=True,
+                                  sample_times_utc="13:50,14:05,14:14", skip_waits=False)
+        for start, expected in [
+            ("11:30:49", ["13:50:00", "14:05:00", "14:14:00"]),
+            ("14:10:20", ["14:10:20", "14:14:00"]),
+            ("14:15:59", ["14:15:59"]),
+            ("14:16:00", ["14:16:00"]),
+        ]:
+            with self.subTest(start=start), tempfile.TemporaryDirectory() as tmp:
+                now = dt.datetime.combine(day, dt.time.fromisoformat(start), tzinfo=pipeline.UTC)
+
+                def advance(seconds):
+                    nonlocal now
+                    now += dt.timedelta(seconds=seconds)
+
+                def collect(source_configs, sampled_at, day, allow_outside_window):
+                    self.assertEqual(allow_outside_window, start == "14:16:00")
+                    return {"bonbast": [sample_for(sampled_at, 2_700_000)]}
+
+                site = Path(tmp)
+                with (
+                    mock.patch.object(pipeline, "utc_now", side_effect=lambda: now),
+                    mock.patch.object(pipeline.time, "sleep", side_effect=advance),
+                    mock.patch.object(pipeline, "build_source_configs", return_value=SOURCE_CONFIGS),
+                    mock.patch.object(pipeline, "collect_one_attempt", side_effect=collect),
+                    mock.patch.object(pipeline, "publish_status"),
+                ):
+                    self.assertEqual(pipeline.run_collect_intraday(args, site, TEMPLATES_DIR, pipeline.iso_ts(now)), 0)
+                    files = sorted((site / "intraday" / day.isoformat()).glob("*.json"))
+                    self.assertEqual([path.stem.replace("-", ":") for path in files], expected)
+                    now = utc_ts(day, 14, 20)
+                    self.assertEqual(pipeline.run_publish_daily(args, site, TEMPLATES_DIR, pipeline.iso_ts(now), day), 0)
+                    selection = json.loads((site / "fix/2026-12-02.json").read_text())["publication_selection"]
+                    scope = "same_day_repair" if start == "14:16:00" else "publication_window"
+                    self.assertEqual(selection["selection_scope"], scope)
+                    self.assertEqual(selection["selected_collected_at"], f"2026-12-02T{expected[-1]}Z")
+
     def test_late_collector_records_one_real_attempt_and_can_publish_same_day_repair(self) -> None:
         day = dt.date(2026, 10, 11)
         sampled_at = utc_ts(day, 18, 18)
