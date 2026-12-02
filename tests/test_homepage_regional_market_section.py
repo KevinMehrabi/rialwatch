@@ -40,7 +40,7 @@ class HomepageRegionalMarketSectionTests(unittest.TestCase):
             pipeline.publish_home(site, ROOT / "templates", latest["as_of"], latest)
             rendered = (site / "index.html").read_text()
         self.assertIn('data-publication="Withheld"', rendered)
-        self.assertIn('publication-chip Withheld', rendered)
+        self.assertIn("WITHHELD", rendered)
         self.assertIn("Insufficient valid sources", rendered)
         self.assertNotIn('publication-chip Published', rendered)
         self.assertNotRegex(rendered, r"\$\{[a-z_]+\}")
@@ -52,7 +52,8 @@ class HomepageRegionalMarketSectionTests(unittest.TestCase):
             self.assertIn(source, rendered)
             self.assertIn('href="/methodology/"', rendered)
             self.assertIn('href="/status/"', rendered)
-            self.assertIn("Site updated: 2026-02-05T14:20:00Z", rendered)
+            self.assertIn('datetime="2026-02-05T14:20:00Z">Feb 5, 2026 · 14:20 UTC</time>', rendered)
+            self.assertNotIn(">2026-02-05T", rendered)
 
     def test_shell_uses_existing_local_assets_without_chart_dependencies(self) -> None:
         shell = (ROOT / "templates/layout.html").read_text()
@@ -83,7 +84,7 @@ class HomepageRegionalMarketSectionTests(unittest.TestCase):
             rendered = (site / "index.html").read_text()
         self.assertIn("Quote observed Feb 3, 2026 · 08:01 UTC", rendered)
         self.assertIn("Collected Feb 4, 2026 · 22:45 UTC", rendered)
-        self.assertIn("Site updated: 2026-02-10T10:00:00Z", rendered)
+        self.assertIn('datetime="2026-02-10T10:00:00Z">Feb 10, 2026 · 10:00 UTC</time>', rendered)
 
 
 if __name__ == "__main__":

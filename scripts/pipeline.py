@@ -5015,10 +5015,33 @@ def copy_static_assets(assets_dir: Path, site_dir: Path) -> None:
         shutil.copy2(path, dest)
 
 
+def display_date(day: dt.date) -> str:
+    return f"{day:%b} {day.day}, {day.year}"
+
+
+def display_timestamp(value: Any) -> str:
+    stamp = value if isinstance(value, dt.datetime) else try_parse_datetime(value)
+    if stamp is None:
+        return "Unavailable"
+    stamp = stamp.astimezone(UTC)
+    return f"{display_date(stamp)} · {stamp:%H:%M} UTC"
+
+
+def display_note_dates(note: str) -> str:
+    """Format dates in notes from retained source records at the HTML boundary."""
+    def replace(match: re.Match) -> str:
+        value = match.group()
+        day = parse_iso_date_text(value)
+        return display_date(day) if day else display_timestamp(value)
+
+    return re.sub(r"\b\d{4}-\d{2}-\d{2}(?:T\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?(?:Z|[+-]\d{2}:?\d{2})?)?\b", replace, note)
+
+
 def render_page(templates_dir: Path, page_template: str, title: str, generated_at: str, **kwargs: Any) -> str:
     layout = read_template(templates_dir, "layout.html")
     content = read_template(templates_dir, page_template).safe_substitute(**kwargs)
-    return layout.safe_substitute(title=title, content=content, generated_at=generated_at)
+    return layout.safe_substitute(title=title, content=content, generated_at=generated_at,
+                                  generated_at_display=display_timestamp(generated_at))
 
 
 def publish_methodology(site_dir: Path, templates_dir: Path, generated_at: str) -> None:
@@ -5119,41 +5142,16 @@ def publish_status(
     missing: Optional[List[str]] = None,
     latest: Optional[Dict[str, Any]] = None,
 ) -> None:
+    print(f"{status_title}: {status_detail}")
+    if missing:
+        print(f"Missing configuration: {', '.join(missing)}")
     refresh_regional_market_signal_cards(site_dir, latest)
-
-    def humanize_withhold_reason(reason: Any) -> Optional[str]:
-        if not isinstance(reason, str):
-            return None
-        text = reason.strip().lower()
-        if not text:
-            return None
-        if "no valid source" in text:
-            return "Insufficient valid sources"
-        if "dispersion" in text:
-            return "High dispersion across sources"
-        if "stale" in text or "invalid/stale" in text or "outside observation window" in text:
-            return "Stale or invalid source inputs"
-        if "missing secret" in text or "missing secrets" in text or "config needed" in text:
-            return "Configuration needed"
-        if "no existing published data" in text:
-            return "No published daily reference available"
-        if "no intraday" in text:
-            return "No intraday samples in publication window"
-        if "no valid attempts" in text:
-            return "No valid intraday samples in publication window"
-        return "Publication withheld by methodology checks"
-
-    def fmt_status_time(value: Any) -> str:
-        parsed = try_parse_datetime(value)
-        if parsed is None:
-            return "Unknown"
-        return parsed.strftime("%b %d, %Y · %H:%M UTC")
 
     def light_class(label: str) -> str:
         lowered = label.strip().lower()
         if lowered == "online":
             return "online"
-        if lowered in {"degraded", "published with off-window data"}:
+        if lowered == "degraded":
             return "degraded"
         if lowered == "offline":
             return "offline"
@@ -5239,7 +5237,7 @@ def publish_status(
             "name": "Commercial Market Feed (Official)",
             "status": aggregate_status,
             "last_success": (
-                last_success_ts.strftime("%b %d, %Y, %H:%M UTC") if last_success_ts is not None else "N/A"
+                display_timestamp(last_success_ts) if last_success_ts is not None else "N/A"
             ),
             "last_success_ts": iso_ts(last_success_ts) if last_success_ts is not None else "",
             "note": aggregate_note,
@@ -5286,17 +5284,7 @@ def publish_status(
         generated = try_parse_datetime(payload.get("generated_at"))
         if generated is None:
             return "unknown time"
-        return generated.strftime("%b %d, %Y, %H:%M UTC")
-
-    def map_pipeline_state(value: str) -> str:
-        upper = value.strip().upper()
-        if upper in {"OK", "IMMUTABLE"}:
-            return "Online"
-        if upper == "WITHHOLD":
-            return "Degraded"
-        if upper == "CONFIG NEEDED":
-            return "Offline"
-        return "Unknown"
+        return display_timestamp(generated)
 
     def load_recent_fix_source_samples(lookback_days: int) -> Dict[str, List[Dict[str, Any]]]:
         history: Dict[str, List[Dict[str, Any]]] = {}
@@ -5362,10 +5350,6 @@ def publish_status(
                     return quote_ts
         return try_parse_datetime(sample_obj.get("quote_time"))
 
-    missing_html = ""
-    if missing:
-        missing_html = "<ul class=\"mb-0 mt-2\">" + "".join(f"<li><code>{html_lib.escape(m)}</code></li>" for m in missing) + "</ul>"
-
     effective_latest: Dict[str, Any] = {}
     if isinstance(latest, dict):
         effective_latest = latest
@@ -5379,9 +5363,6 @@ def publish_status(
             except json.JSONDecodeError:
                 effective_latest = {}
 
-    computed = effective_latest.get("computed", {})
-    if not isinstance(computed, dict):
-        computed = {}
     benchmarks = effective_latest.get("benchmarks", {})
     if not isinstance(benchmarks, dict):
         benchmarks = {}
@@ -5427,65 +5408,6 @@ def publish_status(
         if cfg.name in sources or recent_fix_samples.get(cfg.name):
             sources.setdefault(cfg.name, {"samples": []})
 
-    fix = parse_number(computed.get("fix"))
-    publication_state = "Unknown"
-    if fix is not None:
-        publication_state = "Withheld" if computed.get("withheld", True) else "Published"
-    elif computed.get("status") == "WITHHOLD" and computed.get("withheld") is True:
-        publication_state = "Withheld"
-
-    reasons = computed.get("withhold_reasons", [])
-    humanized_reasons: List[str] = []
-    if isinstance(reasons, list):
-        for reason in reasons:
-            normalized = humanize_withhold_reason(reason)
-            if normalized:
-                humanized_reasons.append(normalized)
-    publication_reason = "None"
-    if publication_state == "Withheld":
-        publication_reason = humanized_reasons[0] if humanized_reasons else "Publication withheld by methodology checks"
-
-    publication_selection = effective_latest.get("publication_selection", {})
-    if not isinstance(publication_selection, dict):
-        publication_selection = {}
-    recovery_selection = publication_selection.get("selection_scope") == "same_day_repair"
-    valid_candidate_count_raw = publication_selection.get(
-        "valid_same_day_candidate_count" if recovery_selection else "valid_candidate_count"
-    )
-    candidate_scope = "same-day recovery" if recovery_selection else "intraday"
-    valid_candidate_count: Optional[int] = None
-    if isinstance(valid_candidate_count_raw, (int, float)) and math.isfinite(float(valid_candidate_count_raw)):
-        valid_candidate_count = int(valid_candidate_count_raw)
-
-    street_source_count_raw = publication_selection.get("street_source_count_used")
-    street_source_count_used: Optional[int] = None
-    if isinstance(street_source_count_raw, (int, float)) and math.isfinite(float(street_source_count_raw)):
-        street_source_count_used = int(street_source_count_raw)
-    if street_source_count_used is None:
-        source_medians = computed.get("source_medians", {}) if isinstance(computed.get("source_medians"), dict) else {}
-        street_source_count_used = len([k for k, v in source_medians.items() if parse_number(v) is not None])
-
-    same_as_previous_day = bool(publication_selection.get("same_as_previous_day"))
-    delta_pct_vs_previous_day = parse_float(publication_selection.get("delta_pct_vs_previous_day"))
-
-    publication_selection_parts: List[str] = []
-    if valid_candidate_count is not None:
-        label = "candidate" if valid_candidate_count == 1 else "candidates"
-        publication_selection_parts.append(f"{valid_candidate_count} valid {candidate_scope} {label}")
-    if street_source_count_used is not None:
-        source_label = "source" if street_source_count_used == 1 else "sources"
-        publication_selection_parts.append(f"{street_source_count_used} street {source_label} used")
-    if publication_state == "Published" and same_as_previous_day:
-        publication_selection_parts.append("Freshly selected, unchanged vs previous reference")
-    elif publication_state == "Published" and delta_pct_vs_previous_day is not None:
-        publication_selection_parts.append(f"Delta vs previous reference {delta_pct_vs_previous_day:+.1f}%")
-    publication_selection_context = (
-        " · ".join(publication_selection_parts) if publication_selection_parts else "Selection context unavailable."
-    )
-
-    publication_fix = fmt_rate(fix) if fix is not None else "Unavailable"
-    publication_fix_unit_html = '<div class="unit-label">IRR per USD</div>' if fix is not None else ""
-    publication_updated = fmt_status_time(effective_latest.get("as_of") or generated_at)
     recent_success_window = dt.timedelta(
         hours=env_int(
             "STATUS_RECENT_SUCCESS_HOURS",
@@ -5640,7 +5562,7 @@ def publish_status(
             if degraded_due_to_recent_success and last_success_ts is not None:
                 note = (
                     "Intermittent source availability. "
-                    f"Last successful update {last_success_ts.strftime('%b %d, %Y, %H:%M UTC')}."
+                    f"Last successful update {display_timestamp(last_success_ts)}."
                 )
             else:
                 note = "Source responded, but returned invalid data."
@@ -5654,7 +5576,7 @@ def publish_status(
                 if degraded_due_to_recent_success and last_success_ts is not None:
                     note = (
                         "Intermittent source availability. "
-                        f"Last successful update {last_success_ts.strftime('%b %d, %Y, %H:%M UTC')}."
+                        f"Last successful update {display_timestamp(last_success_ts)}."
                     )
                 else:
                     note = "Source responded, but returned invalid data."
@@ -5689,7 +5611,7 @@ def publish_status(
                     else:
                         freshness_status = "Stale"
                         official_quote_stale_note = (
-                            f"Official quote stale since {official_quote_time.strftime('%b %d, %Y, %H:%M UTC')}."
+                            f"Official quote stale since {display_timestamp(official_quote_time)}."
                         )
 
         if official_quote_stale_note and source_status != "Offline":
@@ -5714,7 +5636,7 @@ def publish_status(
                 "name": source_public_label(str(source_name), idx),
                 "status": source_status,
                 "last_success": (
-                    last_success_ts.strftime("%b %d, %Y, %H:%M UTC") if last_success_ts is not None else "N/A"
+                    display_timestamp(last_success_ts) if last_success_ts is not None else "N/A"
                 ),
                 "last_success_ts": iso_ts(last_success_ts) if last_success_ts is not None else "",
                 "note": note,
@@ -5735,7 +5657,7 @@ def publish_status(
             f"<td>{html_lib.escape(row['name'])}</td>"
             f"<td>{render_status_label(row['status'])}</td>"
             f"<td>{html_lib.escape(row['last_success'])}</td>"
-            f"<td>{html_lib.escape(row['note'])}</td>"
+            f"<td>{html_lib.escape(display_note_dates(row['note']))}</td>"
             "</tr>"
             for row in source_rows
         )
@@ -5743,9 +5665,9 @@ def publish_status(
     diagnostics_source_rows_html = (
         "<tr><td>N/A</td><td>"
         + render_status_label("Unknown")
-        + "</td><td>0</td><td>0</td><td>No diagnostics locality-signal artifact found.</td></tr>"
+        + "</td><td>0</td><td>0</td><td>Regional coverage is unavailable.</td></tr>"
     )
-    diagnostics_source_note = "No diagnostics locality-signal artifact found."
+    diagnostics_source_note = "Regional coverage is unavailable."
     diagnostics_cards_path = site_dir / "api" / "regional_market_signals_card.json"
     if diagnostics_cards_path.exists():
         try:
@@ -5755,8 +5677,6 @@ def publish_status(
                 diagnostics_stale = diagnostics_payload_is_stale(diagnostics_payload)
                 diagnostics_generated = diagnostics_generated_text(diagnostics_payload)
                 diagnostics_rows: List[Dict[str, str]] = []
-                publish_count = 0
-                monitor_count = 0
                 stale_count = 0
                 active_count = 0
                 for card in cards:
@@ -5773,19 +5693,17 @@ def publish_status(
                         stale_count += 1
                     elif display_state == "publish":
                         status = "Online"
-                        publish_count += 1
                         active_count += 1
                     elif display_state == "monitor":
                         status = "Degraded"
-                        monitor_count += 1
                         active_count += 1
                     elif display_state == "hide":
                         status = "Offline"
 
                     if diagnostics_stale and display_state in {"publish", "monitor"}:
-                        note = f"Stale diagnostics artifact; last refreshed {diagnostics_generated}."
+                        note = f"Last data received {diagnostics_generated}."
                     elif status == "Online":
-                        note = "Diagnostics signal available."
+                        note = "Rates available."
                     elif status == "Degraded":
                         reason = suppression_reason.replace("_", " ") if suppression_reason else "limited coverage"
                         note = f"Monitoring: {reason}."
@@ -5813,171 +5731,25 @@ def publish_status(
                         f"<td>{render_status_label(row['status'])}</td>"
                         f"<td>{html_lib.escape(row['sources'])}</td>"
                         f"<td>{html_lib.escape(row['records'])}</td>"
-                        f"<td>{html_lib.escape(row['note'])}</td>"
+                        f"<td>{html_lib.escape(display_note_dates(row['note']))}</td>"
                         "</tr>"
                         for row in diagnostics_rows
                     )
                     diagnostics_source_note = (
-                        f"{active_count}/{len(diagnostics_rows)} locality signals active. "
-                        f"{publish_count} publish, {monitor_count} monitor"
-                        + (f", {stale_count} stale." if stale_count else ".")
+                        f"{active_count} of {len(diagnostics_rows)} markets have current data."
+                        + (f" {stale_count} awaiting updates." if stale_count else "")
                     )
         except json.JSONDecodeError:
-            diagnostics_source_note = "Diagnostics locality-signal artifact could not be parsed."
-
-    total_sources = len(source_rows)
-    online_sources = sum(1 for row in source_rows if row["status"] == "Online")
-    degraded_count = sum(1 for row in source_rows if row["status"] == "Degraded")
-    offline_count = sum(1 for row in source_rows if row["status"] == "Offline")
-
-    source_collection_state = "Unknown"
-    source_collection_note = "No source samples available."
-    if total_sources > 0:
-        if online_sources == total_sources:
-            source_collection_state = "Online"
-            source_collection_note = f"{online_sources}/{total_sources} sources online."
-        elif online_sources > 0:
-            source_collection_state = "Degraded"
-            source_collection_note = f"{online_sources}/{total_sources} sources online."
-        elif degraded_count > 0:
-            source_collection_state = "Degraded"
-            source_collection_note = "Sources are partially available but degraded."
-        elif offline_count > 0:
-            source_collection_state = "Offline"
-            source_collection_note = "No active source collection currently online."
-
-    publication_overview_state = "Unknown"
-    publication_overview_note = "No publication record available."
-    if publication_state == "Published":
-        publication_overview_state = "Online"
-        publication_overview_note = f"Published {effective_latest.get('date', 'latest')} benchmark."
-        if valid_candidate_count is not None:
-            candidate_label = "candidate" if valid_candidate_count == 1 else "candidates"
-            publication_overview_note += f" {valid_candidate_count} valid {candidate_scope} {candidate_label}."
-    elif publication_state == "Withheld":
-        publication_overview_state = "Degraded"
-        publication_overview_note = publication_reason
-
-    status_time = try_parse_datetime(generated_at) or utc_now()
-    publication_day = parse_iso_date_text(effective_latest.get("date"))
-    expected_day = status_time.date() if status_time.time().replace(tzinfo=None) >= PUBLISH_AT else status_time.date()-dt.timedelta(days=1)
-    publication_overdue = publication_day is not None and publication_day < expected_day
-    if publication_overdue:
-        publication_overview_state = "Degraded"
-        publication_overview_note = f"Latest reference is {publication_day}; expected {expected_day} by this status snapshot."
-    quality = publication_quality(effective_latest)
-    quality_findings = quality["findings"]
-    finding_codes = {item["code"] for item in quality_findings}
-    timing_only = (
-        "outside_publication_window" in finding_codes
-        and finding_codes <= {"outside_publication_window", "missing_publication_window"}
-    )
-    publication_quality_detail = ""
-    if timing_only and quality["cross_source_confirmation"] and publication_overview_state == "Online":
-        observed_at = try_parse_datetime(quality["selected_collected_at"])
-        publication_overview_state = "Published with Off-Window Data"
-        publication_overview_note = (
-            f"The benchmark used {quality['street_source_count_used']} street feeds observed at {observed_at:%H:%M} UTC, "
-            f"outside the {WINDOW_START:%H:%M}–{WINDOW_END:%H:%M} UTC window."
-        )
-        publication_quality_detail = publication_quality_html(effective_latest)
-    elif quality_findings:
-        publication_overview_state = "Degraded"
-        publication_overview_note += " " + " ".join(item["message"] for item in quality_findings)
-    pipeline_state = map_pipeline_state(status_title)
-    if publication_overdue and pipeline_state == "Online":
-        pipeline_state = "Degraded"
-    deployment_state = "Online"
-    pipeline_note = {
-        "Online": "Benchmark pipeline is operating normally.",
-        "Degraded": "Benchmark pipeline is operating with reduced reliability.",
-        "Offline": "Benchmark pipeline is currently unavailable.",
-        "Unknown": "Benchmark pipeline status is currently unknown.",
-    }.get(pipeline_state, "Benchmark pipeline status is currently unknown.")
-    if "withhold" in status_detail.strip().lower() and pipeline_state != "Offline":
-        pipeline_note = "Benchmark pipeline is running, but publication quality checks are currently limiting output."
-
-    overview_cards = [
-        ("Benchmark Pipeline", pipeline_state, pipeline_note),
-        ("Latest Publication", publication_overview_state, publication_overview_note),
-        ("Source Collection", source_collection_state, source_collection_note),
-        ("Site Build", deployment_state, "This status snapshot was generated successfully. It is not an independent uptime check."),
-    ]
-    overview_cards_html = "\n".join(
-        "<div class=\"status-overview-card\">"
-        f"<div class=\"text-secondary small\">{html_lib.escape(title)}</div>"
-        f"<div class=\"mt-1\">{render_status_label(label)}</div>"
-        f"<div class=\"status-note\">{html_lib.escape(note)}</div>"
-        "</div>"
-        for title, label, note in overview_cards
-    )
-
-    diagnostics: List[str] = []
-    mapping_path = site_dir / "api" / "mapping_audit.json"
-    if mapping_path.exists():
-        try:
-            mapping_data = json.loads(mapping_path.read_text(encoding="utf-8"))
-            if isinstance(mapping_data, dict):
-                stale_days = mapping_data.get("stale_days", [])
-                if isinstance(stale_days, list) and stale_days:
-                    stale_count = len(stale_days)
-                    stale_label = "day" if stale_count == 1 else "days"
-                    verb = "is" if stale_count == 1 else "are"
-                    diagnostics.append(
-                        f"{stale_count} historical {stale_label} {verb} flagged for mapping-audit review."
-                    )
-        except json.JSONDecodeError:
-            diagnostics.append("Methodology mapping audit data could not be read.")
-
-    if degraded_count > 0:
-        degraded_label = "feed" if degraded_count == 1 else "feeds"
-        degraded_verb = "is" if degraded_count == 1 else "are"
-        diagnostics.append(f"{degraded_count} market {degraded_label} {degraded_verb} currently degraded.")
-    if offline_count > 0:
-        offline_label = "feed" if offline_count == 1 else "feeds"
-        offline_verb = "is" if offline_count == 1 else "are"
-        diagnostics.append(f"{offline_count} market {offline_label} {offline_verb} currently offline.")
-
-    methodology = effective_latest.get("methodology", {})
-    if isinstance(methodology, dict):
-        rebuild_note = methodology.get("rebuild_note")
-        if isinstance(rebuild_note, str) and rebuild_note.strip():
-            diagnostics.append("Historical correction note is active.")
-
-    if missing:
-        missing_count = len(missing)
-        missing_label = "item" if missing_count == 1 else "items"
-        missing_verb = "is" if missing_count == 1 else "are"
-        diagnostics.append(f"{missing_count} required configuration {missing_label} {missing_verb} currently missing.")
-
-    diagnostics_html = (
-        "<ul class=\"mb-0\">" + "".join(f"<li>{html_lib.escape(item)}</li>" for item in diagnostics) + "</ul>"
-        if diagnostics
-        else "<p class=\"text-secondary mb-0\">No active diagnostics warnings.</p>"
-    )
+            diagnostics_source_note = "Regional coverage is unavailable."
 
     html = render_page(
         templates_dir,
         "status.html",
-        title="Status",
+        title="Market Sources",
         generated_at=generated_at,
-        status_title=html_lib.escape(status_title),
-        status_class=css_class(status_title),
-        status_detail=html_lib.escape(status_detail),
-        overview_generated_at=fmt_status_time(generated_at),
-        overview_cards=overview_cards_html,
         source_rows=source_rows_html,
         diagnostics_source_note=diagnostics_source_note,
         diagnostics_source_rows=diagnostics_source_rows_html,
-        publication_fix=publication_fix,
-        publication_fix_unit_html=publication_fix_unit_html,
-        publication_state=publication_state,
-        publication_updated=publication_updated,
-        publication_reason=publication_reason,
-        publication_selection_context=publication_selection_context,
-        publication_quality_html=publication_quality_detail,
-        diagnostics_list=diagnostics_html,
-        missing_list=missing_html,
     )
     write_text(site_dir / "status" / "index.html", html)
 
@@ -5986,13 +5758,13 @@ def publish_archive(site_dir: Path, templates_dir: Path, generated_at: str, days
     if days:
         rows = "\n".join(
             "<tr>"
-            f"<td><a href=\"/fix/{d}/\">{d}</a></td>"
+            f"<td><a href=\"/fix/{d}/\">{display_date(dt.date.fromisoformat(d))}</a></td>"
             f"<td><a href=\"/fix/{d}.json\">JSON</a></td>"
             "</tr>"
             for d in sorted(days, reverse=True)
         )
     else:
-        rows = '<tr><td colspan="2" class="text-secondary">No published references yet.</td></tr>'
+        rows = '<tr><td colspan="2" class="text-secondary">No daily references yet.</td></tr>'
 
     html = render_page(
         templates_dir,
@@ -6407,61 +6179,19 @@ def publish_home(site_dir: Path, templates_dir: Path, generated_at: str, latest:
             "</svg>"
         )
 
-    publication_meta = ""
-    publication_selection = latest.get("publication_selection")
-    same_as_previous_day = False
-    previous_day_fix: Optional[float] = None
-    delta_vs_previous_day: Optional[float] = None
-    delta_pct_vs_previous_day: Optional[float] = None
-    if isinstance(publication_selection, dict):
-        selected_ts = try_parse_datetime(publication_selection.get("selected_collected_at"))
-        selected_sample = selected_ts.strftime("%H:%M UTC") if selected_ts else None
-        used_fallback = bool(publication_selection.get("used_fallback"))
-        same_as_previous_day = bool(publication_selection.get("same_as_previous_day"))
-        previous_day_fix = parse_number(publication_selection.get("previous_day_fix"))
-        delta_vs_previous_day = parse_float(publication_selection.get("delta_vs_previous_day"))
-        delta_pct_vs_previous_day = parse_float(publication_selection.get("delta_pct_vs_previous_day"))
-        if selected_sample:
-            if publication_selection.get("selection_scope") == "same_day_repair":
-                publication_meta = f"Observed sample: {selected_sample} (same-day recovery outside publication window)"
-            elif used_fallback:
-                publication_meta = f"Observed sample: {selected_sample} (fallback from intraday window)"
-            else:
-                publication_meta = f"Observed sample: {selected_sample} (intraday window)"
-    if not publication_meta:
-        as_of_ts = try_parse_datetime(latest.get("as_of"))
-        if as_of_ts:
-            publication_meta = f"Observed sample: {as_of_ts.strftime('%H:%M UTC')} (intraday window)"
-    observation_timestamp = "N/A"
-    if isinstance(publication_selection, dict):
-        selected_ts = try_parse_datetime(publication_selection.get("selected_collected_at"))
-        if selected_ts is not None:
-            observation_timestamp = selected_ts.strftime("%H:%M UTC")
-    if observation_timestamp == "N/A":
-        as_of_ts = try_parse_datetime(latest.get("as_of"))
-        if as_of_ts is not None:
-            observation_timestamp = as_of_ts.strftime("%H:%M UTC")
-    primary_as_of_display = "N/A"
-    as_of_raw = latest.get("as_of")
-    as_of_ts = try_parse_datetime(as_of_raw)
-    if as_of_ts is not None:
-        primary_as_of_display = as_of_ts.strftime("%b %d, %Y %H:%M UTC")
-    elif isinstance(as_of_raw, str) and as_of_raw.strip():
-        primary_as_of_display = as_of_raw.strip()
+    publication_selection = latest.get("publication_selection") or {}
+    if not isinstance(publication_selection, dict):
+        publication_selection = {}
+    delta_vs_previous_day = parse_float(publication_selection.get("delta_vs_previous_day"))
+    delta_pct_vs_previous_day = parse_float(publication_selection.get("delta_pct_vs_previous_day"))
+    observation = try_parse_datetime(publication_selection.get("selected_collected_at"))
+    primary_as_of_display = display_timestamp(latest.get("as_of"))
 
-    source_medians = c.get("source_medians")
-    if isinstance(source_medians, dict):
-        street_source_count = len([k for k, v in source_medians.items() if parse_number(v) is not None])
-    else:
-        street_source_count = 0
-    street_source_count_text = f"{street_source_count} source" if street_source_count == 1 else f"{street_source_count} sources"
     publication_state = "Withheld" if withheld else "Published"
 
     prior_day_change_text = "History building"
     if delta_vs_previous_day is None or delta_pct_vs_previous_day is None:
         delta_meta = compute_previous_day_delta_metadata(site_dir, latest_day, street)
-        same_as_previous_day = bool(delta_meta.get("same_as_previous_day"))
-        previous_day_fix = parse_number(delta_meta.get("previous_day_fix"))
         delta_vs_previous_day = parse_float(delta_meta.get("delta_vs_previous_day"))
         delta_pct_vs_previous_day = parse_float(delta_meta.get("delta_pct_vs_previous_day"))
     if delta_vs_previous_day is not None and delta_pct_vs_previous_day is not None:
@@ -6469,16 +6199,6 @@ def publish_home(site_dir: Path, templates_dir: Path, generated_at: str, latest:
             f'{delta_vs_previous_day:+,.0f} <span class="inline-unit-label">IRR per USD</span> '
             f"({delta_pct_vs_previous_day:+.1f}%)"
         )
-
-    publication_change_meta = ""
-    if publication_state == "Published" and same_as_previous_day:
-        publication_change_meta = "Freshly selected, unchanged vs previous reference."
-    elif publication_state == "Published" and previous_day_fix is not None:
-        publication_change_meta = "Freshly selected from today's intraday samples."
-    primary_publication_basis = publication_meta if publication_meta else "N/A"
-    primary_selection_note = publication_change_meta if publication_change_meta else (
-        "Withheld by methodology checks." if publication_state == "Withheld" else "N/A"
-    )
 
     def comparison_value_text(value: Optional[float], unit_label: str = "IRR per USD") -> str:
         if value is None:
@@ -6526,7 +6246,7 @@ def publish_home(site_dir: Path, templates_dir: Path, generated_at: str, latest:
                 '<div class="primary-rate-unit">IRR per USD</div></div>'
             )
             last_valid_note = (
-                f'<div class="text-secondary small mt-1">Last valid daily fix: {html_lib.escape(last_valid_public_date)}</div>'
+                f'<div class="text-secondary small mt-1">Last valid daily fix: {display_date(dt.date.fromisoformat(last_valid_public_date))}</div>'
                 if last_valid_public_date
                 else ""
             )
@@ -6580,14 +6300,10 @@ def publish_home(site_dir: Path, templates_dir: Path, generated_at: str, latest:
         status_class=css_class(status),
         withheld="Yes" if withheld else "No",
         publication_state=publication_state,
-        publication_meta=publication_meta,
-        publication_change_meta=publication_change_meta,
         primary_prior_day_change=prior_day_change_text,
-        primary_street_sources=street_source_count_text,
-        primary_observation_timestamp=observation_timestamp,
+        primary_timestamp_label="Observed" if observation else "As of",
+        primary_observation_timestamp=display_timestamp(observation) if observation else primary_as_of_display,
         primary_as_of_display=primary_as_of_display,
-        primary_publication_basis=primary_publication_basis,
-        primary_selection_note=primary_selection_note,
         withhold_reason_short=withhold_reason_text,
         reasons=reasons_html,
         official_value=benchmark_value_or_unavailable("official"),
@@ -6654,16 +6370,25 @@ def publish_daily_fix_page(site_dir: Path, templates_dir: Path, generated_at: st
     reasons = c.get("withhold_reasons", [])
 
     reasons_html = ""
-    if reasons:
-        reasons_html = '<ul class="mb-0">' + "".join(f"<li>{r}</li>" for r in reasons) + "</ul>"
+    if c.get("withheld"):
+        reasons_html = '<p class="text-warning">No daily benchmark available.</p>'
+        if reasons:
+            items = "".join(f"<li>{html_lib.escape(display_note_dates(str(reason)))}</li>" for reason in reasons)
+            reasons_html += f'<ul class="mb-0">{items}</ul>'
+    selected_at = (daily_out.get("publication_selection") or {}).get("selected_collected_at")
+    observation = try_parse_datetime(selected_at)
+    as_of = display_timestamp(daily_out.get("as_of"))
+    day_display = display_date(dt.date.fromisoformat(day))
 
     html = render_page(
         templates_dir,
         "fix.html",
-        title=f"Reference {day}",
+        title=f"Daily Reference · {day_display}",
         generated_at=generated_at,
         date=day,
-        as_of=daily_out.get("as_of", "N/A"),
+        date_display=day_display,
+        rate_label="Candidate Rate" if c.get("withheld") and parse_number(c.get("fix")) is not None else "Daily Fix",
+        observation_note=f"Observed {display_timestamp(observation)}" if observation else f"As of {as_of}",
         fix=fmt_rate(c.get("fix")),
         fix_unit_html=(
             '<div class="unit-label metric-unit">IRR per USD</div>' if parse_number(c.get("fix")) is not None else ""
@@ -6671,9 +6396,6 @@ def publish_daily_fix_page(site_dir: Path, templates_dir: Path, generated_at: st
         p25=fmt_rate(c.get("band", {}).get("p25")),
         p75=fmt_rate(c.get("band", {}).get("p75")),
         dispersion=(f"{c.get('dispersion', 0) * 100:.2f}%" if c.get("dispersion") is not None else "N/A"),
-        status=c.get("status", "N/A"),
-        status_class=css_class(str(c.get("status", "N/A"))),
-        withheld="Yes" if c.get("withheld") else "No",
         reasons=reasons_html,
         source_rows=render_source_table(daily_out),
         publication_quality_html=publication_quality_html(daily_out),
@@ -6723,10 +6445,10 @@ def render_source_table(daily: Dict[str, Any]) -> str:
         total_count = len(sample_rows)
         rows.append(
             "<tr>"
-            f"<td>{source}</td>"
+            f"<td>{html_lib.escape(source)}</td>"
             f"<td>{fmt_rate(median_val)}</td>"
             f"<td>{ok_count}/{total_count}</td>"
-            f"<td>{note}</td>"
+            f"<td>{html_lib.escape(display_note_dates(note))}</td>"
             "</tr>"
         )
     return "\n".join(rows)
@@ -7596,12 +7318,22 @@ def publication_quality(daily: Dict[str, Any]) -> Dict[str, Any]:
 
 
 def publication_quality_html(daily: Dict[str, Any]) -> str:
-    findings = publication_quality(daily)["findings"]
-    if not findings:
+    codes = {item["code"] for item in publication_quality(daily)["findings"]}
+    notes = []
+    window = f"{WINDOW_START:%H:%M}–{WINDOW_END:%H:%M} UTC"
+    if "outside_publication_window" in codes:
+        notes.append(f"The observation was outside the usual {window} window.")
+    elif "missing_publication_window" in codes:
+        notes.append(f"No observation was available from the usual {window} window.")
+    if "single_street_source" in codes:
+        notes.append("Only one street source provided a usable rate.")
+    if "premature_publication" in codes:
+        notes.append(f"This rate was issued before the usual {PUBLISH_AT:%H:%M} UTC cutoff.")
+    if "invalid_selection_scope" in codes:
+        notes.append("The observation time conflicts with the date or window recorded for this rate.")
+    if not notes:
         return ""
-    return '<p class="text-secondary small publication-quality">' + html_lib.escape(
-        " ".join(item["message"] for item in findings)
-    ) + '</p>'
+    return '<p class="text-secondary small publication-quality">' + html_lib.escape(" ".join(notes)) + '</p>'
 
 
 def filter_samples_to_publication_window(
@@ -8056,7 +7788,6 @@ def run_build_only(site_dir: Path, templates_dir: Path, generated_at: str, day: 
                 f"Build-only mode: revised withheld {iso_date(day)} daily fix from a valid same-day intraday read."
             )
         else:
-            publish_daily_fix_page(site_dir, templates_dir, generated_at, existing_for_day)
             latest = load_latest_official_daily_payload(site_dir) or existing_for_day
             status_title = "OK"
             status_detail = (
@@ -8066,7 +7797,6 @@ def run_build_only(site_dir: Path, templates_dir: Path, generated_at: str, day: 
         latest_official = load_latest_official_daily_payload(site_dir)
         if latest_official is not None:
             latest = latest_official
-            publish_daily_fix_page(site_dir, templates_dir, generated_at, latest)
             status_title = "OK"
             status_detail = (
                 "Build-only mode: reused latest official daily fix and did not create a new daily reference."
@@ -8098,7 +7828,12 @@ def run_build_only(site_dir: Path, templates_dir: Path, generated_at: str, day: 
     publish_public_series_artifacts(site_dir)
     publish_intraday_latest(site_dir, day)
     publish_home(site_dir, templates_dir, generated_at, latest)
-    publish_archive(site_dir, templates_dir, generated_at, load_existing_days(site_dir))
+    days = load_existing_days(site_dir)
+    for archive_day in days:
+        record = load_daily_fix_payload(site_dir, archive_day)
+        if record is not None:
+            publish_daily_fix_page(site_dir, templates_dir, generated_at, record)
+    publish_archive(site_dir, templates_dir, generated_at, days)
     publish_mapping_audit(site_dir)
     return 0
 

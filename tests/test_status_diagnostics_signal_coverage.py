@@ -14,7 +14,7 @@ class StatusDiagnosticsSignalCoverageTests(unittest.TestCase):
         cls.template_text = (cls.templates_dir / "status.html").read_text(encoding="utf-8")
 
     def test_status_template_has_diagnostics_signal_section(self) -> None:
-        self.assertIn("Diagnostics Signal Coverage", self.template_text)
+        self.assertIn("Regional Coverage", self.template_text)
         self.assertIn("Source Coverage", self.template_text)
         self.assertIn("$diagnostics_source_note", self.template_text)
         self.assertIn("$diagnostics_source_rows", self.template_text)
@@ -74,12 +74,12 @@ class StatusDiagnosticsSignalCoverageTests(unittest.TestCase):
             )
 
             rendered = (site_dir / "status" / "index.html").read_text(encoding="utf-8")
-            self.assertIn("Diagnostics Signal Coverage", rendered)
-            self.assertIn("2/3 locality signals active. 1 publish, 1 monitor.", rendered)
+            self.assertIn("Regional Coverage", rendered)
+            self.assertIn("2 of 3 markets have current data.", rendered)
             self.assertIn("UAE — Dubai settlement signal", rendered)
             self.assertIn("Iraq — Sulaymaniyah market (monitoring)", rendered)
             self.assertIn("Germany — Exchange network signal", rendered)
-            self.assertIn("Diagnostics signal available.", rendered)
+            self.assertIn("Rates available.", rendered)
             self.assertIn("Monitoring: limited coverage.", rendered)
             self.assertIn("Hidden: no usable records.", rendered)
             self.assertIn("2 fresh / 3 used / 5 remembered", rendered)
@@ -126,8 +126,8 @@ class StatusDiagnosticsSignalCoverageTests(unittest.TestCase):
             )
 
             rendered = (site_dir / "status" / "index.html").read_text(encoding="utf-8")
-            self.assertIn("0/1 locality signals active. 0 publish, 0 monitor, 1 stale.", rendered)
-            self.assertIn("Stale diagnostics artifact; last refreshed May 09, 2026, 05:19 UTC.", rendered)
+            self.assertIn("0 of 1 markets have current data. 1 awaiting updates.", rendered)
+            self.assertIn("Last data received May 9, 2026 · 05:19 UTC.", rendered)
             self.assertIn("0 fresh / 29 used", rendered)
 
     def test_publish_status_does_not_show_historical_withheld_day_note(self) -> None:
@@ -156,42 +156,6 @@ class StatusDiagnosticsSignalCoverageTests(unittest.TestCase):
             rendered = (site_dir / "status" / "index.html").read_text(encoding="utf-8")
             self.assertNotIn("historical day(s) remain withheld", rendered)
             self.assertNotIn("publication-quality rules", rendered)
-
-    def test_latest_benchmark_value_separates_number_from_unit(self) -> None:
-        with tempfile.TemporaryDirectory() as tmp_dir:
-            site_dir = Path(tmp_dir) / "site"
-            api_dir = site_dir / "api"
-            api_dir.mkdir(parents=True, exist_ok=True)
-            (api_dir / "regional_market_signals_card.json").write_text('{"cards": []}', encoding="utf-8")
-
-            pipeline.publish_status(
-                site_dir=site_dir,
-                templates_dir=self.templates_dir,
-                generated_at="2026-04-28T15:12:00Z",
-                status_title="OK",
-                status_detail="Published daily benchmark.",
-                latest={
-                    "as_of": "2026-04-28T15:12:00Z",
-                    "computed": {
-                        "fix": 1_679_500.0,
-                        "withheld": False,
-                        "source_medians": {"street": 1_679_500.0},
-                    },
-                    "sources": {},
-                    "publication_selection": {
-                        "valid_candidate_count": 3,
-                        "street_source_count_used": 2,
-                    },
-                },
-            )
-
-            rendered = (site_dir / "status" / "index.html").read_text(encoding="utf-8")
-            start = rendered.index("Latest Benchmark Value")
-            end = rendered.index("Publication State", start)
-            value_block = rendered[start:end]
-            self.assertIn("<div class=\"h4 mb-0\">1,679,500</div>", value_block)
-            self.assertIn("<div class=\"unit-label\">IRR per USD</div>", value_block)
-            self.assertNotIn("1,679,500 IRR", value_block)
 
     def test_public_commercial_status_row_hides_unselected_official_staleness(self) -> None:
         with tempfile.TemporaryDirectory() as tmp_dir:
@@ -358,9 +322,9 @@ class StatusDiagnosticsSignalCoverageTests(unittest.TestCase):
             self.assertIn("Commercial Market Feed (Official)", rendered)
             self.assertNotIn("Commercial Market Feed (Auxiliary A)", rendered)
             self.assertNotIn("Commercial Market Feed (Profile Transfer)", rendered)
-            self.assertIn("5/6 sources online.", rendered)
-            self.assertIn("1 market feed is currently degraded.", rendered)
-            self.assertNotIn("6 market feeds are currently degraded.", rendered)
+            feeds = rendered.split("Benchmark Feeds", 1)[1].split("Regional Coverage", 1)[0]
+            self.assertEqual(feeds.count('class="status-light status-online"'), 5)
+            self.assertEqual(feeds.count('class="status-light status-degraded"'), 1)
 
     def test_recent_official_history_fallback_restores_short_outage_quote(self) -> None:
         with tempfile.TemporaryDirectory() as tmp_dir:

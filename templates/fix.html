@@ -1,6 +1,5 @@
 <div class="mb-3">
-  <h1 class="page-title">Reference Day $date</h1>
-  <p class="text-secondary mb-0">Immutable daily snapshot.</p>
+  <h1 class="page-title">Daily Reference · $date_display</h1>
 </div>
 
 <div class="terminal-grid">
@@ -8,16 +7,16 @@
     <div class="card-body">
       <div class="d-flex justify-content-between align-items-start mb-3">
         <div>
-          <div class="text-secondary text-uppercase small">Daily Fix</div>
+          <div class="text-secondary text-uppercase small">$rate_label</div>
           <div class="value-row">
             <div class="metric-value">$fix</div>
             $fix_unit_html
           </div>
-          <div class="metric-sub">As of $as_of</div>
+          <div class="metric-sub">$observation_note</div>
         </div>
-        <span class="status-pill status-$status_class">$status</span>
       </div>
 
+      $reasons
       $publication_quality_html
       <div class="row g-3">
         <div class="col-md-4">
@@ -28,10 +27,6 @@
           <div class="text-secondary text-uppercase small">Dispersion</div>
           <div class="fw-semibold">$dispersion</div>
         </div>
-        <div class="col-md-4">
-          <div class="text-secondary text-uppercase small">Withheld</div>
-          <div class="fw-semibold">$withheld</div>
-        </div>
       </div>
     </div>
   </section>
@@ -39,9 +34,7 @@
   <section class="card span-4">
     <div class="card-body">
       <h3 class="card-title">Daily JSON</h3>
-      <a href="/fix/$date.json">/fix/$date.json</a>
-      <div class="mt-3 text-secondary small">Withhold reasons</div>
-      <div class="small">$reasons</div>
+      <a href="/fix/$date.json">Download Data</a>
     </div>
   </section>
 

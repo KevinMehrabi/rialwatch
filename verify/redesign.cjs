@@ -118,6 +118,7 @@ const fixtures = {
   assert.match(await fixturePage.locator('.regional-mobile-detail').first().textContent(),/3 fresh \/ 4 used/);
   assert.doesNotMatch(await fixturePage.locator('.regional-mobile-detail').first().textContent(),/remembered/);
   assert.equal(await fixturePage.locator('.ledger-publication.withheld').count(),1);
+  assert.doesNotMatch(await fixturePage.locator('#recent-days').innerText(), /Published/i);
   await fixturePage.getByRole('button',{name:'30D',exact:true}).click();
   assert.equal(Number(await fixturePage.locator('#historyRangeLeftHandle').getAttribute('aria-valuenow')),11,'presets use calendar days across gaps');
   await fixturePage.getByRole('button',{name:'1D',exact:true}).click();
@@ -176,7 +177,7 @@ const fixtures = {
      assert.equal(await tooltip.isVisible(),true,`${width} ${theme}: hover tooltip must appear`);
      assert.match(await fixturePage.locator('#tooltip-date').textContent(),new RegExp(date));
      assert.equal(await fixturePage.locator('#tooltip-value').textContent(),value);
-     assert.match(await tooltip.textContent(),recovered ? /Recovered quote[\s\S]*Bonbast archive/ : /Published reference/);
+     assert.match(await tooltip.textContent(),recovered ? /Recovered quote[\s\S]*Bonbast archive/ : /Daily benchmark/);
      assert.equal(await fixturePage.locator('#tooltip-value').textContent(),await fixturePage.locator('#readout-value').textContent());
      const box=await tooltip.boundingBox();
      assert.ok(box.x>=plot.x && box.x+box.width<=plot.x+plot.width+1 && box.y>=plot.y && box.y+box.height<=plot.y+plot.height+1,'tooltip stays inside the chart');
@@ -265,6 +266,7 @@ const fixtures = {
     }
    }
    assert.equal(await ledgerPage.locator('#ledger-more').isVisible(),false);
+   assert.doesNotMatch(await ledgerPage.locator('#recent-days').innerText(), /Published/i);
    assert.equal(await ledgerPage.locator('.ledger-publication.withheld').count(),1,'withheld entries retain their label and are counted as references');
    assert.match(await ledgerPage.locator('.ledger-date').last().textContent(),/2025/,'older years are explicit');
    assert.match(await ledgerPage.locator('.ledger-table tbody tr').last().textContent(),/1,000,000/);

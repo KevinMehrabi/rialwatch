@@ -38,7 +38,7 @@ const WIDTHS = [320, 360, 375, 390, 430, 768, 1024, 1280];
       title: page.getByText(/^RialWatch$/).first(),
       subtitle: page.getByText('Independent Iranian Rial (IRR) Benchmark').first(),
       methodology: page.getByRole('link', { name: /methodology/i }).first(),
-      status: page.getByRole('link', { name: /status/i }).first(),
+      sources: page.getByRole('link', { name: /sources/i }).first(),
       updated: page.getByText(/^(site )?updated$/i).first(),
       themeToggle: page.getByRole('button', { name: /switch to (light|dark) mode/i }).first(),
     };
@@ -46,7 +46,7 @@ const WIDTHS = [320, 360, 375, 390, 430, 768, 1024, 1280];
       const box = await loc.boundingBox().catch(() => null);
       if (!box || box.width === 0) { fail(w, `header element missing/hidden: ${k}`); continue; }
       if (box.x < -0.5 || box.x + box.width > w + 0.5) fail(w, `header element outside viewport: ${k}`);
-      if (['methodology', 'status', 'themeToggle'].includes(k) && box.height < 43.5) fail(w, `tap target < 44px: ${k} (${Math.round(box.height)}px)`);
+      if (['methodology', 'sources', 'themeToggle'].includes(k) && box.height < 43.5) fail(w, `tap target < 44px: ${k} (${Math.round(box.height)}px)`);
     }
     if (errors.length) fail(w, `page errors: ${errors.join(' | ')}`);
     await ctx.close();

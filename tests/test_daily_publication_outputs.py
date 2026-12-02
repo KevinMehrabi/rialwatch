@@ -686,7 +686,7 @@ class DailyPublicationOutputTests(unittest.TestCase):
             self.assertIn("WITHHELD TODAY", html)
             self.assertIn("Last valid official", html)
             self.assertIn("1,797,100", html)
-            self.assertIn("Last valid daily fix: 2026-05-18", html)
+            self.assertIn("Last valid daily fix: May 18, 2026", html)
             self.assertIn("Latest intraday pulse", html)
             self.assertIn("1,791,600", html)
             self.assertIn("not official daily fix", html)

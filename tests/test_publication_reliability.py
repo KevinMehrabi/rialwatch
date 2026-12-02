@@ -111,10 +111,9 @@ class PublicationReliabilityTests(unittest.TestCase):
             homepage = (site / "index.html").read_text()
             self.assertNotIn("no cross-source confirmation", homepage)
             self.assertNotIn("outside the publication window", homepage)
-            for page in ("fix/2026-11-01/index.html", "status/index.html"):
-                html = (site / page).read_text()
-                self.assertIn("no cross-source confirmation", html)
-                self.assertIn("outside the publication window", html)
+            detail = (site / "fix/2026-11-01/index.html").read_text()
+            self.assertIn("Only one street source provided a usable rate.", detail)
+            self.assertIn("The observation was outside the usual 13:45–14:15 UTC window.", detail)
             self.assertEqual(fix_path.read_bytes(), original)
 
     def test_premature_immutable_fix_is_flagged_and_not_replaced_by_later_read(self):
@@ -158,31 +157,39 @@ class PublicationReliabilityTests(unittest.TestCase):
         self.assertEqual(quality["findings"], [])
         self.assertTrue(quality["cross_source_confirmation"])
 
-    def test_publication_card_reserves_timing_label_for_current_confirmed_recovery(self):
+    def test_source_page_omits_publication_and_build_status(self):
         now = timestamp(14, 38)
-        recovery = stored_fix(now)
-        withheld = pipeline.build_placeholder_payload(DAY, pipeline.iso_ts(now), "WITHHOLD", "no valid sources")
-        cases = [
-            (recovery, now, "degraded", "Published with Off-Window Data"),
-            (stored_fix(now, scope="publication_window"), now, "online", "Online"),
-            (stored_fix(now, sources={"bonbast": 2_700_000}), now, "degraded", "Degraded"),
-            (stored_fix(timestamp(0, 27)), now, "degraded", "Degraded"),
-            (recovery, now + dt.timedelta(days=1), "degraded", "Degraded"),
-            (withheld, now, "degraded", "Degraded"),
-        ]
         with tempfile.TemporaryDirectory() as tmp:
             site = Path(tmp)
-            for daily, build_time, color, label in cases:
-                with self.subTest(label=label, build_time=build_time, daily=daily["as_of"]):
-                    pipeline.publish_status(site, ROOT / "templates", pipeline.iso_ts(build_time), "OK", "", latest=daily)
-                    status = (site / "status/index.html").read_text()
-                    card = status.split(">Latest Publication</div>", 1)[1].split('class="status-overview-card"', 1)[0]
-                    self.assertIn(f'status-{color}"></span>{label}</span>', card)
-                    if label == "Published with Off-Window Data":
-                        self.assertIn("2 street feeds observed at 00:25 UTC, outside the 13:45–14:15 UTC window.", card)
-                        self.assertNotIn("candidates", card)
-                        self.assertIn("No observations from the 13:45-14:15 UTC publication window", status)
-                        self.assertIn("2026-11-01T00:25:00Z", status)
+            pipeline.publish_status(site, ROOT / "templates", pipeline.iso_ts(now), "OK", "Built", latest=stored_fix(now))
+            page = (site / "status/index.html").read_text()
+            self.assertIn("Benchmark Feeds", page)
+            for label in ("System Overview", "Site Build", "Latest Publication", "Publication State", "Published", "recovery candidates"):
+                self.assertNotIn(label, page)
+
+    def test_release_reformats_older_reference_pages_and_preserves_source_json(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            site = Path(tmp)
+            record = stored_fix(timestamp(14, 38))
+            record["sources"] = {"street": {"note": "Quote from 2026-11-01T03:25:00+03:00", "samples": []}}
+            raw = site / "fix/2026-11-01.json"
+            pipeline.write_json(raw, record)
+            original = raw.read_bytes()
+            old_page = site / "fix/2026-11-01/index.html"
+            pipeline.write_text(old_page, "Reference Day 2026-11-01")
+            newer = stored_fix(timestamp(14, 38) + dt.timedelta(days=1))
+            newer["date"] = "2026-11-02"
+            newer["publication_selection"]["selected_collected_at"] = "2026-11-02T11:56:08Z"
+            pipeline.write_json(site / "fix/2026-11-02.json", newer)
+            now = timestamp(21, 46, 58) + dt.timedelta(days=1)
+            pipeline.run_build_only(site, ROOT / "templates", pipeline.iso_ts(now), now.date())
+            html = old_page.read_text()
+            self.assertIn("Daily Reference · Nov 1, 2026", html)
+            self.assertIn("Quote from Nov 1, 2026 · 00:25 UTC", html)
+            self.assertIn('datetime="2026-11-02T21:46:58Z">Nov 2, 2026 · 21:46 UTC', html)
+            self.assertNotIn("Withhold reasons", html)
+            self.assertIn('href="/fix/2026-11-01/">Nov 1, 2026</a>', (site / "archive/index.html").read_text())
+            self.assertEqual(raw.read_bytes(), original)
 
     def test_next_day_rebuild_refreshes_daily_page_and_preserves_overdue_quality_warnings(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -197,11 +204,9 @@ class PublicationReliabilityTests(unittest.TestCase):
             homepage = (site / "index.html").read_text()
             self.assertNotIn("No observations from the 13:45-14:15 UTC publication window", homepage)
             self.assertNotIn("outside the publication window", homepage)
-            for page in ("fix/2026-11-01/index.html", "status/index.html"):
-                html = (site / page).read_text()
-                self.assertIn("No observations from the 13:45-14:15 UTC publication window", html)
-                self.assertIn("outside the publication window", html)
-            self.assertIn("expected 2026-11-02", (site / "status/index.html").read_text())
+            detail = (site / "fix/2026-11-01/index.html").read_text()
+            self.assertIn("The observation was outside the usual 13:45–14:15 UTC window.", detail)
+            self.assertIn("Observed Nov 1, 2026 · 00:25 UTC", detail)
             self.assertEqual(fix_path.read_bytes(), original)
             self.assertFalse((site / "fix/2026-11-02.json").exists())
 
