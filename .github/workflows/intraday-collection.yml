@@ -10,9 +10,9 @@ on:
     # daily publisher with zero same-day intraday artifacts.
     - cron: "0 13 * * *"
     - cron: "30 13 * * *"
-    # Independent observations across the UTC day preserve recoverable reads
-    # even when the main publication window or Pages deployment is missed.
-    - cron: "37 5,9,17,21 * * *"
+    # Spread starts across the full UTC day. Any of them can cover the window
+    # when GitHub delivers the three targeted schedules at a different hour.
+    - cron: "37 */3 * * *"
   workflow_dispatch:
 
 permissions:
@@ -25,7 +25,9 @@ concurrency:
 jobs:
   collect_intraday:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    # Up to 179 minutes from standby opening to the final checkpoint, plus
+    # checkout, browser setup, source reads, artifact upload and persistence.
+    timeout-minutes: 210
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -68,11 +70,11 @@ jobs:
           NAVASAN_PUBLIC_URL: ${{ vars.NAVASAN_PUBLIC_URL }}
           ALANCHAND_API_URL: ${{ secrets.ALANCHAND_API_URL }}
         run: |
-          # A trigger delayed past midnight belongs to a missed window, not
-          # tomorrow's window. Keep a real observation instead of sleeping for
-          # hours until the job times out without capturing or backing up data.
+          # Use the actual UTC time for every schedule. A runner delivered
+          # within one three-hour cadence of window close can cover today.
           now_hhmm="$(date -u +%H%M)"
-          if [ "$COLLECTION_SCHEDULE" = "37 5,9,17,21 * * *" ] || [ "${{ github.event_name }}" = "workflow_dispatch" ] || (( 10#$now_hhmm < 1230 || 10#$now_hhmm > 1415 )); then
+          echo "Collection schedule: $COLLECTION_SCHEDULE; ready at $now_hhmm UTC"
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || (( 10#$now_hhmm < 1115 || 10#$now_hhmm > 1415 )); then
             collection_args=(--allow-outside-window)
           else
             collection_args=(--collect-sample-times --sample-times-utc 13:50,14:05,14:14)

@@ -15,12 +15,20 @@ def step_script(name: str) -> str:
 
 
 class FeedDurabilityWorkflowTests(unittest.TestCase):
-    def test_distributed_and_manual_collections_do_not_wait_for_the_daily_window(self) -> None:
+    def test_scheduled_collections_use_actual_utc_time_and_manual_runs_are_immediate(self) -> None:
+        self.assertIn('cron: "37 */3 * * *"', WORKFLOW.read_text())
         with tempfile.TemporaryDirectory() as tmp:
             capture = Path(tmp) / "args"
             for event, schedule, actual_hhmm, immediate in [
-                ("schedule", "37 5,9,17,21 * * *", "0537", True),
+                ("schedule", "37 */3 * * *", "0337", True),
                 ("workflow_dispatch", "", "1350", True),
+                ("schedule", "37 */3 * * *", "1114", True),
+                ("schedule", "37 */3 * * *", "1115", False),
+                ("schedule", "37 */3 * * *", "1337", False),
+                # Actual ready times of the three December 2 window jobs.
+                ("schedule", "30 12 * * *", "1100", True),
+                ("schedule", "0 13 * * *", "1130", False),
+                ("schedule", "30 13 * * *", "1156", False),
                 ("schedule", "30 12 * * *", "1230", False),
                 ("schedule", "0 13 * * *", "1350", False),
                 ("schedule", "30 13 * * *", "1415", False),
@@ -28,7 +36,6 @@ class FeedDurabilityWorkflowTests(unittest.TestCase):
                 # Replays the delayed trigger that started after midnight,
                 # waited for the next window and hit the two-hour job limit.
                 ("schedule", "30 13 * * *", "0006", True),
-                ("schedule", "30 12 * * *", "1229", True),
             ]:
                 with self.subTest(event=event, schedule=schedule, actual_hhmm=actual_hhmm):
                     script = step_script("Collect one intraday attempt").replace("${{ github.event_name }}", event)
