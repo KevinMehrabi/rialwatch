@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T01:48:13Z",
+  "generated_at": "2026-12-05T16:54:08Z",
   "diagnostics_only": true,
   "benchmark_weighted_rate": 3021000.0,
   "baskets": [
@@ -28,22 +28,24 @@
     },
     {
       "basket_name": "Turkey",
-      "weighted_rate": 3003185.71,
-      "median_rate": 3003550.0,
-      "trimmed_mean_rate": 3003162.5,
-      "spread_vs_benchmark_pct": -0.5897,
-      "usable_record_count": 14,
+      "weighted_rate": 2950488.89,
+      "median_rate": 2951800.0,
+      "trimmed_mean_rate": 2950750.0,
+      "spread_vs_benchmark_pct": -2.334,
+      "usable_record_count": 18,
       "contributing_channel_count": 1,
-      "fresh_contributing_channel_count": 0,
-      "fresh_contributing_channels": [],
-      "basket_confidence": 69.54,
+      "fresh_contributing_channel_count": 1,
+      "fresh_contributing_channels": [
+        "istanbulexchange_com"
+      ],
+      "basket_confidence": 71.8,
       "publishable": false,
       "suppression_reason": "single_channel_concentration",
-      "dispersion_cv": 0.000465,
+      "dispersion_cv": 0.001703,
       "top_channel_share": 1.0,
       "outliers_removed": 0,
       "source_category_mix": {
-        "regional_market_channel": 14
+        "regional_market_channel": 18
       },
       "channels": [
         "istanbulexchange_com"
@@ -51,37 +53,40 @@
     },
     {
       "basket_name": "UAE",
-      "weighted_rate": 1823149.49,
-      "median_rate": 1836250.0,
-      "trimmed_mean_rate": 1804376.57,
-      "spread_vs_benchmark_pct": -39.6508,
-      "usable_record_count": 23,
-      "contributing_channel_count": 6,
-      "fresh_contributing_channel_count": 5,
+      "weighted_rate": 1940715.44,
+      "median_rate": 1836617.25,
+      "trimmed_mean_rate": 1927984.04,
+      "spread_vs_benchmark_pct": -35.7592,
+      "usable_record_count": 41,
+      "contributing_channel_count": 8,
+      "fresh_contributing_channel_count": 6,
       "fresh_contributing_channels": [
+        "uae:arzbin.com",
         "uae:ciphoenix.com",
+        "uae:etcurrency.com",
         "uae:gooyadubai.ae",
         "uae:hiemarat.com",
-        "uae:iran2dubai.com",
-        "uae:tomanxe.com"
+        "uae:iran2dubai.com"
       ],
-      "basket_confidence": 88.85,
+      "basket_confidence": 83.67,
       "publishable": true,
       "suppression_reason": "",
-      "dispersion_cv": 0.050072,
-      "top_channel_share": 0.4636,
-      "outliers_removed": 8,
+      "dispersion_cv": 0.09043,
+      "top_channel_share": 0.264306,
+      "outliers_removed": 4,
       "source_category_mix": {
-        "direct_shop": 13,
-        "settlement_exchange": 10
+        "direct_shop": 22,
+        "settlement_exchange": 19
       },
       "channels": [
+        "uae:angelindubai.com",
+        "uae:arzbin.com",
         "uae:ciphoenix.com",
+        "uae:etcurrency.com",
         "uae:gooyadubai.ae",
         "uae:hiemarat.com",
         "uae:ir-europe.com",
-        "uae:iran2dubai.com",
-        "uae:tomanxe.com"
+        "uae:iran2dubai.com"
       ]
     },
     {

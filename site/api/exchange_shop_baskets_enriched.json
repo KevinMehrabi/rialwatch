@@ -1,31 +1,34 @@
 {
-  "generated_at": "2026-12-05T02:11:54Z",
+  "generated_at": "2026-12-05T17:17:58Z",
   "diagnostics_only": true,
   "benchmark_weighted_rate": 3021000.0,
   "baskets": [
     {
       "basket_name": "Iran",
       "signal_type_used": "regional_market_channel",
-      "weighted_rate": 3001118.41,
-      "median_rate": 3000340.0,
-      "spread_vs_benchmark_pct": -0.6581,
-      "usable_record_count": 182,
-      "contributing_source_count": 15,
-      "basket_confidence": 92.12,
-      "freshness_score": 88.0,
+      "weighted_rate": 2963538.88,
+      "median_rate": 2961500.0,
+      "spread_vs_benchmark_pct": -1.9021,
+      "usable_record_count": 221,
+      "contributing_source_count": 18,
+      "basket_confidence": 93.83,
+      "freshness_score": 100.0,
       "freshness_status": "fresh",
       "publishable": true,
       "suppression_reason": "",
-      "dispersion_cv": 0.00844,
-      "outliers_removed": 83,
+      "dispersion_cv": 0.007404,
+      "outliers_removed": 86,
       "top_sources": [
         "dollarferdowsi",
         "dollar_tehran3bze",
-        "arzdolar"
+        "bonbast_tehran_harat"
       ],
       "contributing_sources": [
         "ahanborhanii",
+        "ahanmarketco",
+        "akhbardoiar",
         "altingcm",
+        "arz_tala_online",
         "arzdolar",
         "banehdollar",
         "bonbast_tehran_harat",
@@ -40,13 +43,18 @@
         "ir_dolar",
         "new_onlin"
       ],
-      "fresh_contributing_source_count": 11,
+      "fresh_contributing_source_count": 16,
       "fresh_contributing_sources": [
+        "ahanmarketco",
+        "akhbardoiar",
+        "altingcm",
+        "arz_tala_online",
         "arzdolar",
         "banehdollar",
         "bonbast_tehran_harat",
         "do_l4",
         "dolareseleimani",
+        "dolarrates",
         "dollar_tehran3bze",
         "dollarferdowsi",
         "dollarsprice22",
@@ -74,21 +82,21 @@
     {
       "basket_name": "Turkey",
       "signal_type_used": "regional_market_channel",
-      "weighted_rate": 2990581.87,
-      "median_rate": 2976500.0,
-      "spread_vs_benchmark_pct": -1.0069,
-      "usable_record_count": 34,
+      "weighted_rate": 2942572.47,
+      "median_rate": 2927500.0,
+      "spread_vs_benchmark_pct": -2.5961,
+      "usable_record_count": 39,
       "contributing_source_count": 3,
-      "basket_confidence": 93.45,
-      "freshness_score": 88.0,
+      "basket_confidence": 95.97,
+      "freshness_score": 100.0,
       "freshness_status": "fresh",
       "publishable": true,
       "suppression_reason": "",
-      "dispersion_cv": 0.010823,
+      "dispersion_cv": 0.010934,
       "outliers_removed": 18,
       "top_sources": [
-        "bonbast_tehran_harat",
         "istanbulexchange_com",
+        "bonbast_tehran_harat",
         "aksoygold"
       ],
       "contributing_sources": [
@@ -96,26 +104,27 @@
         "bonbast_tehran_harat",
         "istanbulexchange_com"
       ],
-      "fresh_contributing_source_count": 2,
+      "fresh_contributing_source_count": 3,
       "fresh_contributing_sources": [
         "aksoygold",
-        "bonbast_tehran_harat"
+        "bonbast_tehran_harat",
+        "istanbulexchange_com"
       ]
     },
     {
       "basket_name": "Iraq",
       "signal_type_used": "regional_market_channel",
-      "weighted_rate": 2974578.95,
-      "median_rate": 2976000.0,
-      "spread_vs_benchmark_pct": -1.5366,
-      "usable_record_count": 19,
+      "weighted_rate": 2927400.0,
+      "median_rate": 2927500.0,
+      "spread_vs_benchmark_pct": -3.0983,
+      "usable_record_count": 20,
       "contributing_source_count": 1,
-      "basket_confidence": 81.18,
-      "freshness_score": 88.0,
+      "basket_confidence": 83.42,
+      "freshness_score": 100.0,
       "freshness_status": "fresh",
       "publishable": true,
       "suppression_reason": "",
-      "dispersion_cv": 0.000806,
+      "dispersion_cv": 0.000102,
       "outliers_removed": 0,
       "top_sources": [
         "bonbast_tehran_harat"
@@ -131,18 +140,18 @@
     {
       "basket_name": "Afghanistan",
       "signal_type_used": "regional_market_channel",
-      "weighted_rate": 2970232.37,
-      "median_rate": 2974000.0,
-      "spread_vs_benchmark_pct": -1.6805,
-      "usable_record_count": 64,
+      "weighted_rate": 2928787.25,
+      "median_rate": 2927500.0,
+      "spread_vs_benchmark_pct": -3.0524,
+      "usable_record_count": 60,
       "contributing_source_count": 5,
-      "basket_confidence": 91.89,
-      "freshness_score": 88.0,
+      "basket_confidence": 93.53,
+      "freshness_score": 100.0,
       "freshness_status": "fresh",
       "publishable": true,
       "suppression_reason": "",
-      "dispersion_cv": 0.008429,
-      "outliers_removed": 14,
+      "dispersion_cv": 0.009433,
+      "outliers_removed": 13,
       "top_sources": [
         "bonbast_tehran_harat",
         "doolarharat",
@@ -155,9 +164,10 @@
         "doolarharat",
         "haratdollar"
       ],
-      "fresh_contributing_source_count": 4,
+      "fresh_contributing_source_count": 5,
       "fresh_contributing_sources": [
         "akhbrdolar1",
+        "altingcm",
         "bonbast_tehran_harat",
         "doolarharat",
         "haratdollar"
@@ -166,96 +176,98 @@
     {
       "basket_name": "UK",
       "signal_type_used": "regional_market_channel",
-      "weighted_rate": 3045961.09,
-      "median_rate": 3026500.0,
-      "spread_vs_benchmark_pct": 0.8263,
-      "usable_record_count": 62,
-      "contributing_source_count": 9,
-      "basket_confidence": 87.99,
-      "freshness_score": 73.9,
-      "freshness_status": "recent",
+      "weighted_rate": 2972921.55,
+      "median_rate": 2974000.0,
+      "spread_vs_benchmark_pct": -1.5915,
+      "usable_record_count": 73,
+      "contributing_source_count": 6,
+      "basket_confidence": 94.88,
+      "freshness_score": 100.0,
+      "freshness_status": "fresh",
       "publishable": true,
       "suppression_reason": "",
-      "dispersion_cv": 0.035226,
-      "outliers_removed": 42,
+      "dispersion_cv": 0.003816,
+      "outliers_removed": 54,
       "top_sources": [
         "navasanchannel",
-        "sarafha_com",
-        "arzyabi_tehran"
-      ],
-      "contributing_sources": [
-        "abshenasaniha",
-        "arzyabi_tehran",
-        "as_plus_shopping",
-        "do_l4",
-        "moneytransfersarafi",
-        "navasanchannel",
-        "nerkh_uk",
-        "nerkhsarafionline",
+        "sarafha_rate",
         "sarafha_com"
       ],
-      "fresh_contributing_source_count": 3,
-      "fresh_contributing_sources": [
+      "contributing_sources": [
+        "arz_tala_online",
         "arzyabi_tehran",
-        "do_l4",
-        "navasanchannel"
+        "as_plus_shopping",
+        "navasanchannel",
+        "sarafha_com",
+        "sarafha_rate"
+      ],
+      "fresh_contributing_source_count": 6,
+      "fresh_contributing_sources": [
+        "arz_tala_online",
+        "arzyabi_tehran",
+        "as_plus_shopping",
+        "navasanchannel",
+        "sarafha_com",
+        "sarafha_rate"
       ]
     },
     {
       "basket_name": "Germany",
       "signal_type_used": "settlement_channel",
-      "weighted_rate": 2682798.02,
-      "median_rate": 2800000.0,
-      "spread_vs_benchmark_pct": -11.195,
-      "usable_record_count": 46,
-      "contributing_source_count": 4,
-      "basket_confidence": 78.95,
+      "weighted_rate": 3009169.03,
+      "median_rate": 2965000.0,
+      "spread_vs_benchmark_pct": -0.3916,
+      "usable_record_count": 34,
+      "contributing_source_count": 3,
+      "basket_confidence": 87.54,
       "freshness_score": 88.0,
       "freshness_status": "fresh",
       "publishable": true,
       "suppression_reason": "",
-      "dispersion_cv": 0.161913,
-      "outliers_removed": 2,
+      "dispersion_cv": 0.061834,
+      "outliers_removed": 4,
       "top_sources": [
         "hmtransfer",
-        "eurobazaar",
-        "berlin_pay"
+        "berlin_pay",
+        "koln_euro"
       ],
       "contributing_sources": [
         "berlin_pay",
-        "eurobazaar",
         "hmtransfer",
         "koln_euro"
       ],
       "fresh_contributing_source_count": 2,
       "fresh_contributing_sources": [
-        "eurobazaar",
+        "berlin_pay",
         "hmtransfer"
       ]
     },
     {
       "basket_name": "Qatar",
       "signal_type_used": "regional_market_channel",
-      "weighted_rate": 5288500.0,
-      "median_rate": 5288500.0,
-      "spread_vs_benchmark_pct": 75.0579,
-      "usable_record_count": 1,
-      "contributing_source_count": 1,
-      "basket_confidence": 53.9,
-      "freshness_score": 88.0,
+      "weighted_rate": 4693877.11,
+      "median_rate": 4669700.5,
+      "spread_vs_benchmark_pct": 55.3749,
+      "usable_record_count": 2,
+      "contributing_source_count": 2,
+      "basket_confidence": 54.68,
+      "freshness_score": 100.0,
       "freshness_status": "fresh",
       "publishable": false,
       "suppression_reason": "insufficient_usable_records",
-      "dispersion_cv": 0.0,
+      "dispersion_cv": 0.111527,
       "outliers_removed": 0,
       "top_sources": [
-        "arz_tala_online"
+        "arz_tala_online",
+        "aa_persian"
       ],
       "contributing_sources": [
+        "aa_persian",
         "arz_tala_online"
       ],
-      "fresh_contributing_source_count": 1,
+      "fresh_contributing_source_count": 2,
       "fresh_contributing_sources": [
+        "aa_persian",
         "arz_tala_online"
       ]
     },

@@ -1,23 +1,31 @@
 {
-  "generated_at": "2026-12-05T01:37:55Z",
+  "generated_at": "2026-12-05T16:29:04Z",
   "diagnostics_only": true,
   "locality": "UAE",
   "status": "watchlist_only",
   "sources": [
-    {
-      "source_name": "خرید تفریحات دبی با بهترین قیمت",
-      "website": "https://dubaifarda.ae/",
-      "signal_type": "website_rate_board",
-      "freshness_status": "stale",
-      "last_seen": "2025-12-01T16:04:45+03:30",
-      "notes": "Stale numeric public signal; keep tracked but do not render UAE locality card until fresh public quotes reappear. Latest sampled surface: rate_page."
-    },
     {
       "source_name": "قیمت درهم امارات امروز به تومان",
       "website": "https://iranrebate.com/prices/aed",
       "signal_type": "website_rate_board",
       "freshness_status": "stale",
       "last_seen": "2026-09-15T16:46:40+03:30",
+      "notes": "Stale numeric public signal; keep tracked but do not render UAE locality card until fresh public quotes reappear. Latest sampled surface: website."
+    },
+    {
+      "source_name": "حواله درهم با بهترین نرخ و تحویل نقدی در دبی! پرداخت 1 ساعته",
+      "website": "https://fnxshipping.com/aed-transfer",
+      "signal_type": "remittance_quote",
+      "freshness_status": "stale",
+      "last_seen": "2026-09-02T09:27:09+03:30",
+      "notes": "Stale numeric public signal; keep tracked but do not render UAE locality card until fresh public quotes reappear. Latest sampled surface: website."
+    },
+    {
+      "source_name": "صرافی امرالد",
+      "website": "https://emeraldxe.com/",
+      "signal_type": "numeric_quote_page",
+      "freshness_status": "stale",
+      "last_seen": "2025-12-09T12:00:00Z",
       "notes": "Stale numeric public signal; keep tracked but do not render UAE locality card until fresh public quotes reappear. Latest sampled surface: website."
     }
   ]
