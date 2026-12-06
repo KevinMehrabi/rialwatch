@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-05T16:54:08Z",
+  "generated_at": "2026-12-06T16:33:44Z",
   "diagnostics_only": true,
-  "benchmark_weighted_rate": 3021000.0,
-  "total_usable_records": 79,
-  "total_contributing_channels": 12,
+  "benchmark_weighted_rate": 2954000.0,
+  "total_usable_records": 76,
+  "total_contributing_channels": 14,
   "publishable_basket_count": 1,
   "added_p1_candidates": [
     {
@@ -36,10 +36,10 @@
     }
   ],
   "source_category_mix": {
-    "direct_shop": 38,
+    "direct_shop": 46,
     "market_channel": 1,
     "regional_market_channel": 18,
-    "settlement_exchange": 22
+    "settlement_exchange": 11
   },
   "locality_internal_status": {
     "UAE": "active"
@@ -48,9 +48,9 @@
     {
       "basket_name": "Iran",
       "publishable": false,
-      "usable_record_count": 8,
+      "usable_record_count": 16,
       "contributing_channel_count": 1,
-      "basket_confidence": 70.44,
+      "basket_confidence": 75.92,
       "suppression_reason": "single_channel_concentration",
       "internal_status": ""
     },
@@ -59,16 +59,16 @@
       "publishable": false,
       "usable_record_count": 18,
       "contributing_channel_count": 1,
-      "basket_confidence": 71.8,
+      "basket_confidence": 71.76,
       "suppression_reason": "single_channel_concentration",
       "internal_status": ""
     },
     {
       "basket_name": "UAE",
       "publishable": true,
-      "usable_record_count": 41,
-      "contributing_channel_count": 8,
-      "basket_confidence": 83.67,
+      "usable_record_count": 24,
+      "contributing_channel_count": 7,
+      "basket_confidence": 87.44,
       "suppression_reason": "",
       "internal_status": "active"
     },
@@ -149,6 +149,17 @@
       "from_new_p1": true
     },
     {
+      "handle": "mazanehnet",
+      "title": "مظنه ارز در بازار تهران",
+      "locality": "Iran",
+      "source_category": "direct_shop",
+      "source_priority": "P2",
+      "usable_record_count": 16,
+      "average_quality": 65.0,
+      "average_freshness": 45.0,
+      "from_new_p1": false
+    },
+    {
       "handle": "uae:ciphoenix.com",
       "title": "قیمت روز درهم امارات به تومان|تبدیل انلاین درهم به تومان",
       "locality": "UAE",
@@ -157,28 +168,6 @@
       "usable_record_count": 10,
       "average_quality": 74.0,
       "average_freshness": 92.0,
-      "from_new_p1": false
-    },
-    {
-      "handle": "uae:angelindubai.com",
-      "title": "Best Way to Send Money from UAE: Remittance Rates (2026)",
-      "locality": "UAE",
-      "source_category": "settlement_exchange",
-      "source_priority": "uae_review",
-      "usable_record_count": 9,
-      "average_quality": 74.0,
-      "average_freshness": 70.0,
-      "from_new_p1": false
-    },
-    {
-      "handle": "mazanehnet",
-      "title": "مظنه ارز در بازار تهران",
-      "locality": "Iran",
-      "source_category": "direct_shop",
-      "source_priority": "P2",
-      "usable_record_count": 8,
-      "average_quality": 65.0,
-      "average_freshness": 45.0,
       "from_new_p1": false
     },
     {
@@ -193,12 +182,23 @@
       "from_new_p1": false
     },
     {
-      "handle": "uae:arzbin.com",
-      "title": "قیمت درهم امروز به تومان؛ نرخ خرید و فروش",
+      "handle": "uae:tomanxe.com",
+      "title": "قیمت درهم امارات امروز و حواله درهم به امارات",
       "locality": "UAE",
       "source_category": "direct_shop",
       "source_priority": "uae_review",
-      "usable_record_count": 6,
+      "usable_record_count": 5,
+      "average_quality": 74.0,
+      "average_freshness": 92.0,
+      "from_new_p1": false
+    },
+    {
+      "handle": "uae:hiemarat.com",
+      "title": "نرخ لحظه ای درهم طلا و نقره در دبی به تومان، های امارات",
+      "locality": "UAE",
+      "source_category": "direct_shop",
+      "source_priority": "uae_review",
+      "usable_record_count": 4,
       "average_quality": 74.0,
       "average_freshness": 92.0,
       "from_new_p1": false
@@ -209,30 +209,19 @@
       "locality": "UAE",
       "source_category": "settlement_exchange",
       "source_priority": "uae_review",
-      "usable_record_count": 6,
+      "usable_record_count": 4,
       "average_quality": 74.0,
       "average_freshness": 70.0,
       "from_new_p1": false
     },
     {
-      "handle": "uae:hiemarat.com",
-      "title": "نرخ لحظه ای درهم طلا و نقره در دبی به تومان، های امارات",
+      "handle": "uae:economicexchangecentre.com",
+      "title": "Online Money Transfer From UAE - Economic Exchange Centre",
       "locality": "UAE",
-      "source_category": "direct_shop",
+      "source_category": "settlement_exchange",
       "source_priority": "uae_review",
-      "usable_record_count": 5,
+      "usable_record_count": 3,
       "average_quality": 74.0,
-      "average_freshness": 92.0,
-      "from_new_p1": false
-    },
-    {
-      "handle": "uae:etcurrency.com",
-      "title": "Send Money to UAE 2026 — Best Rates & What Your Recipient Gets in AED",
-      "locality": "UAE",
-      "source_category": "direct_shop",
-      "source_priority": "uae_review",
-      "usable_record_count": 4,
-      "average_quality": 79.5,
       "average_freshness": 92.0,
       "from_new_p1": false
     },
@@ -248,8 +237,8 @@
       "from_new_p1": false
     },
     {
-      "handle": "uae:gooyadubai.ae",
-      "title": "قیمت طلا در دبی و امارات امروز",
+      "handle": "uae:hamrate.com",
+      "title": "قیمت درهم امروز",
       "locality": "UAE",
       "source_category": "direct_shop",
       "source_priority": "uae_review",
@@ -267,6 +256,39 @@
       "usable_record_count": 1,
       "average_quality": 72.0,
       "average_freshness": 88.0,
+      "from_new_p1": false
+    },
+    {
+      "handle": "uae:arzbin.com",
+      "title": "قیمت درهم امروز به تومان؛ نرخ خرید و فروش",
+      "locality": "UAE",
+      "source_category": "direct_shop",
+      "source_priority": "uae_review",
+      "usable_record_count": 1,
+      "average_quality": 74.0,
+      "average_freshness": 92.0,
+      "from_new_p1": false
+    },
+    {
+      "handle": "uae:bitpin.ir",
+      "title": "ماشین حساب تبدیل درهم امارات به تومان آنلاین",
+      "locality": "UAE",
+      "source_category": "direct_shop",
+      "source_priority": "uae_review",
+      "usable_record_count": 1,
+      "average_quality": 74.0,
+      "average_freshness": 92.0,
+      "from_new_p1": false
+    },
+    {
+      "handle": "uae:ezrate.me",
+      "title": "قیمت دلار دبی امروز",
+      "locality": "UAE",
+      "source_category": "direct_shop",
+      "source_priority": "uae_review",
+      "usable_record_count": 1,
+      "average_quality": 74.0,
+      "average_freshness": 92.0,
       "from_new_p1": false
     }
   ]
