@@ -1,21 +1,25 @@
 {
   "date": "2026-12-06",
-  "collected_at": "2026-12-06T00:31:25Z",
+  "collected_at": "2026-12-06T08:04:48Z",
   "in_publication_window": false,
   "valid": true,
-  "primary_open_market_value": 2969000.0,
-  "p25": 2961500.0,
-  "p75": 2976500.0,
-  "dispersion": 0.005052206130010104,
+  "primary_open_market_value": 2955000.0,
+  "p25": 2954875.0,
+  "p75": 2956750.0,
+  "dispersion": 0.0006345177664974619,
   "status": "Green",
-  "source_count_used": 2,
+  "source_count_used": 4,
   "source_medians": {
-    "bonbast": 2954000.0,
-    "alanchand_street": 2984000.0
+    "bonbast": 2955000.0,
+    "alanchand_street": 2962000.0,
+    "navasan": 2955000.0,
+    "tgju_street": 2954500.0
   },
   "source_units": {
     "bonbast": "rial",
-    "alanchand_street": "rial"
+    "alanchand_street": "rial",
+    "navasan": "rial",
+    "tgju_street": "rial"
   },
   "related_official_fix_date": "2026-12-05",
   "related_official_fix_value": 2954000.0,
@@ -25,20 +29,20 @@
   },
   "normalized_unit": "rial",
   "benchmarks": {
-    "open_market": 2969000.0,
+    "open_market": 2955000.0,
     "official": 1971463.0,
-    "regional_transfer": 3005400.0,
-    "crypto_usdt": 2996000.0,
-    "emami_gold_coin": 2640000000.0
+    "regional_transfer": 2980350.0,
+    "crypto_usdt": 3000000.0,
+    "emami_gold_coin": 2620000000.0
   },
   "computed": {
-    "fix": 2969000.0,
+    "fix": 2955000.0,
     "status": "Green",
     "withheld": false,
     "band": {
-      "p25": 2961500.0,
-      "p75": 2976500.0
+      "p25": 2954875.0,
+      "p75": 2956750.0
     },
-    "dispersion": 0.005052206130010104
+    "dispersion": 0.0006345177664974619
   }
 }
