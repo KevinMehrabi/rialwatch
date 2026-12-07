@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-06T16:33:44Z",
+  "generated_at": "2026-12-07T20:44:43Z",
   "diagnostics_only": true,
-  "benchmark_weighted_rate": 2954000.0,
-  "total_usable_records": 76,
-  "total_contributing_channels": 14,
+  "benchmark_weighted_rate": 2977000.0,
+  "total_usable_records": 58,
+  "total_contributing_channels": 8,
   "publishable_basket_count": 1,
   "added_p1_candidates": [
     {
@@ -36,10 +36,10 @@
     }
   ],
   "source_category_mix": {
-    "direct_shop": 46,
+    "direct_shop": 31,
     "market_channel": 1,
     "regional_market_channel": 18,
-    "settlement_exchange": 11
+    "settlement_exchange": 8
   },
   "locality_internal_status": {
     "UAE": "active"
@@ -48,9 +48,9 @@
     {
       "basket_name": "Iran",
       "publishable": false,
-      "usable_record_count": 16,
+      "usable_record_count": 15,
       "contributing_channel_count": 1,
-      "basket_confidence": 75.92,
+      "basket_confidence": 76.22,
       "suppression_reason": "single_channel_concentration",
       "internal_status": ""
     },
@@ -59,16 +59,16 @@
       "publishable": false,
       "usable_record_count": 18,
       "contributing_channel_count": 1,
-      "basket_confidence": 71.76,
+      "basket_confidence": 70.71,
       "suppression_reason": "single_channel_concentration",
       "internal_status": ""
     },
     {
       "basket_name": "UAE",
       "publishable": true,
-      "usable_record_count": 24,
-      "contributing_channel_count": 7,
-      "basket_confidence": 87.44,
+      "usable_record_count": 17,
+      "contributing_channel_count": 4,
+      "basket_confidence": 80.68,
       "suppression_reason": "",
       "internal_status": "active"
     },
@@ -144,8 +144,8 @@
       "source_category": "regional_market_channel",
       "source_priority": "P1",
       "usable_record_count": 18,
-      "average_quality": 96.0,
-      "average_freshness": 100.0,
+      "average_quality": 91.0,
+      "average_freshness": 88.0,
       "from_new_p1": true
     },
     {
@@ -154,20 +154,9 @@
       "locality": "Iran",
       "source_category": "direct_shop",
       "source_priority": "P2",
-      "usable_record_count": 16,
+      "usable_record_count": 15,
       "average_quality": 65.0,
       "average_freshness": 45.0,
-      "from_new_p1": false
-    },
-    {
-      "handle": "uae:ciphoenix.com",
-      "title": "قیمت روز درهم امارات به تومان|تبدیل انلاین درهم به تومان",
-      "locality": "UAE",
-      "source_category": "direct_shop",
-      "source_priority": "uae_review",
-      "usable_record_count": 10,
-      "average_quality": 74.0,
-      "average_freshness": 92.0,
       "from_new_p1": false
     },
     {
@@ -182,23 +171,12 @@
       "from_new_p1": false
     },
     {
-      "handle": "uae:tomanxe.com",
-      "title": "قیمت درهم امارات امروز و حواله درهم به امارات",
-      "locality": "UAE",
-      "source_category": "direct_shop",
-      "source_priority": "uae_review",
-      "usable_record_count": 5,
-      "average_quality": 74.0,
-      "average_freshness": 92.0,
-      "from_new_p1": false
-    },
-    {
       "handle": "uae:hiemarat.com",
       "title": "نرخ لحظه ای درهم طلا و نقره در دبی به تومان، های امارات",
       "locality": "UAE",
       "source_category": "direct_shop",
       "source_priority": "uae_review",
-      "usable_record_count": 4,
+      "usable_record_count": 7,
       "average_quality": 74.0,
       "average_freshness": 92.0,
       "from_new_p1": false
@@ -226,23 +204,12 @@
       "from_new_p1": false
     },
     {
-      "handle": "uae:iran2dubai.com",
-      "title": "انتقال پول و تسویه ارزی بین ایران و امارات از مسیرهای قانونی - مجله تجارت و صادرات به دبی",
+      "handle": "uae:tomanxe.com",
+      "title": "قیمت درهم امارات امروز و حواله درهم به امارات",
       "locality": "UAE",
-      "source_category": "direct_shop",
+      "source_category": "settlement_exchange",
       "source_priority": "uae_review",
       "usable_record_count": 3,
-      "average_quality": 74.0,
-      "average_freshness": 92.0,
-      "from_new_p1": false
-    },
-    {
-      "handle": "uae:hamrate.com",
-      "title": "قیمت درهم امروز",
-      "locality": "UAE",
-      "source_category": "direct_shop",
-      "source_priority": "uae_review",
-      "usable_record_count": 2,
       "average_quality": 74.0,
       "average_freshness": 92.0,
       "from_new_p1": false
@@ -256,39 +223,6 @@
       "usable_record_count": 1,
       "average_quality": 72.0,
       "average_freshness": 88.0,
-      "from_new_p1": false
-    },
-    {
-      "handle": "uae:arzbin.com",
-      "title": "قیمت درهم امروز به تومان؛ نرخ خرید و فروش",
-      "locality": "UAE",
-      "source_category": "direct_shop",
-      "source_priority": "uae_review",
-      "usable_record_count": 1,
-      "average_quality": 74.0,
-      "average_freshness": 92.0,
-      "from_new_p1": false
-    },
-    {
-      "handle": "uae:bitpin.ir",
-      "title": "ماشین حساب تبدیل درهم امارات به تومان آنلاین",
-      "locality": "UAE",
-      "source_category": "direct_shop",
-      "source_priority": "uae_review",
-      "usable_record_count": 1,
-      "average_quality": 74.0,
-      "average_freshness": 92.0,
-      "from_new_p1": false
-    },
-    {
-      "handle": "uae:ezrate.me",
-      "title": "قیمت دلار دبی امروز",
-      "locality": "UAE",
-      "source_category": "direct_shop",
-      "source_priority": "uae_review",
-      "usable_record_count": 1,
-      "average_quality": 74.0,
-      "average_freshness": 92.0,
       "from_new_p1": false
     }
   ]
