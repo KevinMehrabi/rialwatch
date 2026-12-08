@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-07T20:44:43Z",
+  "generated_at": "2026-12-08T19:44:10Z",
   "diagnostics_only": true,
-  "benchmark_weighted_rate": 2977000.0,
-  "total_usable_records": 58,
-  "total_contributing_channels": 8,
+  "benchmark_weighted_rate": 2955000.0,
+  "total_usable_records": 62,
+  "total_contributing_channels": 7,
   "publishable_basket_count": 1,
   "added_p1_candidates": [
     {
@@ -36,10 +36,10 @@
     }
   ],
   "source_category_mix": {
-    "direct_shop": 31,
+    "direct_shop": 34,
     "market_channel": 1,
     "regional_market_channel": 18,
-    "settlement_exchange": 8
+    "settlement_exchange": 9
   },
   "locality_internal_status": {
     "UAE": "active"
@@ -48,9 +48,9 @@
     {
       "basket_name": "Iran",
       "publishable": false,
-      "usable_record_count": 15,
+      "usable_record_count": 16,
       "contributing_channel_count": 1,
-      "basket_confidence": 76.22,
+      "basket_confidence": 75.92,
       "suppression_reason": "single_channel_concentration",
       "internal_status": ""
     },
@@ -59,16 +59,16 @@
       "publishable": false,
       "usable_record_count": 18,
       "contributing_channel_count": 1,
-      "basket_confidence": 70.71,
+      "basket_confidence": 70.78,
       "suppression_reason": "single_channel_concentration",
       "internal_status": ""
     },
     {
       "basket_name": "UAE",
       "publishable": true,
-      "usable_record_count": 17,
-      "contributing_channel_count": 4,
-      "basket_confidence": 80.68,
+      "usable_record_count": 20,
+      "contributing_channel_count": 3,
+      "basket_confidence": 79.84,
       "suppression_reason": "",
       "internal_status": "active"
     },
@@ -144,8 +144,8 @@
       "source_category": "regional_market_channel",
       "source_priority": "P1",
       "usable_record_count": 18,
-      "average_quality": 91.0,
-      "average_freshness": 88.0,
+      "average_quality": 91.28,
+      "average_freshness": 88.67,
       "from_new_p1": true
     },
     {
@@ -154,9 +154,20 @@
       "locality": "Iran",
       "source_category": "direct_shop",
       "source_priority": "P2",
-      "usable_record_count": 15,
+      "usable_record_count": 16,
       "average_quality": 65.0,
       "average_freshness": 45.0,
+      "from_new_p1": false
+    },
+    {
+      "handle": "uae:hiemarat.com",
+      "title": "نرخ لحظه ای درهم طلا و نقره در دبی به تومان، های امارات",
+      "locality": "UAE",
+      "source_category": "direct_shop",
+      "source_priority": "uae_review",
+      "usable_record_count": 8,
+      "average_quality": 74.0,
+      "average_freshness": 92.0,
       "from_new_p1": false
     },
     {
@@ -171,36 +182,14 @@
       "from_new_p1": false
     },
     {
-      "handle": "uae:hiemarat.com",
-      "title": "نرخ لحظه ای درهم طلا و نقره در دبی به تومان، های امارات",
-      "locality": "UAE",
-      "source_category": "direct_shop",
-      "source_priority": "uae_review",
-      "usable_record_count": 7,
-      "average_quality": 74.0,
-      "average_freshness": 92.0,
-      "from_new_p1": false
-    },
-    {
       "handle": "uae:ir-europe.com",
       "title": "حواله درهم دبی امارات",
       "locality": "UAE",
       "source_category": "settlement_exchange",
       "source_priority": "uae_review",
-      "usable_record_count": 4,
+      "usable_record_count": 6,
       "average_quality": 74.0,
       "average_freshness": 70.0,
-      "from_new_p1": false
-    },
-    {
-      "handle": "uae:economicexchangecentre.com",
-      "title": "Online Money Transfer From UAE - Economic Exchange Centre",
-      "locality": "UAE",
-      "source_category": "settlement_exchange",
-      "source_priority": "uae_review",
-      "usable_record_count": 3,
-      "average_quality": 74.0,
-      "average_freshness": 92.0,
       "from_new_p1": false
     },
     {
@@ -209,7 +198,7 @@
       "locality": "UAE",
       "source_category": "settlement_exchange",
       "source_priority": "uae_review",
-      "usable_record_count": 3,
+      "usable_record_count": 6,
       "average_quality": 74.0,
       "average_freshness": 92.0,
       "from_new_p1": false
