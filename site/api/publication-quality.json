@@ -1,27 +1,11 @@
 {
-  "date": "2026-12-08",
-  "as_of": "2026-12-08T23:40:33Z",
+  "date": "2026-12-09",
+  "as_of": "2026-12-09T14:20:00Z",
   "revision": 0,
-  "selected_collected_at": "2026-12-08T23:39:42Z",
-  "selection_scope": "same_day_repair",
-  "street_source_count_used": 1,
-  "cross_source_confirmation": false,
+  "selected_collected_at": "2026-12-09T14:14:00Z",
+  "selection_scope": "publication_window",
+  "street_source_count_used": 3,
+  "cross_source_confirmation": true,
   "dispersion_status": "Green",
-  "findings": [
-    {
-      "code": "single_street_source",
-      "severity": "warning",
-      "message": "One usable street source; no cross-source confirmation. Zero dispersion does not establish high confidence."
-    },
-    {
-      "code": "missing_publication_window",
-      "severity": "warning",
-      "message": "No observations from the 13:45-14:15 UTC publication window were available at selection."
-    },
-    {
-      "code": "outside_publication_window",
-      "severity": "warning",
-      "message": "Same-day recovery observation at 2026-12-08T23:39:42Z; outside the publication window."
-    }
-  ]
+  "findings": []
 }
