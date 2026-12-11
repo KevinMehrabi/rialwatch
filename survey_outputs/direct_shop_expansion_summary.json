@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T19:39:41+00:00",
+  "generated_at": "2026-12-11T10:19:38+00:00",
   "search_debug": {
     "query_stats": {
       "site:t.me صرافی": {
@@ -78,10 +78,10 @@
         "candidate_hits": 0
       },
       "site:t.me/s صرافی تهران دلار": {
-        "candidate_hits": 0
+        "candidate_hits": 39
       },
       "site:t.me/s نرخ دلار صرافی تهران": {
-        "candidate_hits": 0
+        "candidate_hits": 8
       },
       "site:t.me/s خرید فروش دلار تهران صرافی": {
         "candidate_hits": 0
@@ -93,7 +93,7 @@
         "candidate_hits": 0
       },
       "site:t.me/s صرافی منوچهری": {
-        "candidate_hits": 0
+        "candidate_hits": 39
       },
       "site:t.me/s تابلوی صرافی دلار": {
         "candidate_hits": 0
@@ -129,72 +129,72 @@
         "candidate_hits": 0
       },
       "site:t.me/s صرافی اصفهان دلار": {
-        "candidate_hits": 0
+        "candidate_hits": 8
       },
       "site:t.me/s صرافی شیراز دلار": {
-        "candidate_hits": 0
+        "candidate_hits": 40
       },
       "site:t.me/s صرافی تبریز دلار": {
-        "candidate_hits": 0
+        "candidate_hits": 8
       },
       "site:t.me/s صرافی کرج دلار": {
         "candidate_hits": 0
       }
     },
-    "successful_requests": 0,
-    "failed_requests": 92
+    "successful_requests": 67,
+    "failed_requests": 25
   },
-  "existing_registry_handles": 501,
+  "existing_registry_handles": 503,
   "channel_survey_handles": 208,
-  "known_registry_handles": 329,
-  "known_handles_skipped_as_sufficiently_tracked": 203,
+  "known_registry_handles": 331,
+  "known_handles_skipped_as_sufficiently_tracked": 207,
   "durable_source_registry": {
-    "total_sources": 329,
-    "active_sources": 319,
+    "total_sources": 333,
+    "active_sources": 322,
     "sources_by_country": {
-      "Afghanistan": 8,
+      "Afghanistan": 10,
       "Armenia": 1,
       "Germany": 15,
-      "Iran": 169,
+      "Iran": 170,
       "Iraq": 9,
       "Qatar": 2,
       "Turkey": 10,
       "UAE": 25,
       "UK": 24,
-      "unknown": 66
+      "unknown": 67
     },
     "sources_by_kind": {
       "aggregator": 21,
-      "exchange_shop": 141,
-      "regional_fx_board": 22,
-      "regional_market_channel": 113,
+      "exchange_shop": 145,
+      "regional_fx_board": 24,
+      "regional_market_channel": 111,
       "settlement_channel": 8,
       "unknown": 24
     },
     "sources_by_signal_family": {
-      "direct_shop_expansion": 79,
-      "regional_fx_board": 241,
+      "direct_shop_expansion": 81,
+      "regional_fx_board": 243,
       "regional_market_signal": 231
     },
-    "active_iran_sources": 165
+    "active_iran_sources": 166
   },
   "existing_inside_iran_likely_shop_channels": 5,
-  "new_channels_discovered": 0,
-  "known_suspect_channels_rescored": 80,
+  "new_channels_discovered": 10,
+  "known_suspect_channels_rescored": 81,
   "previously_seen_unproven_channels_selected_for_rescoring": 80,
-  "channels_selected_for_scoring": 80,
-  "channels_scored": 80,
-  "new_channels_retained_after_scoring": 32,
+  "channels_selected_for_scoring": 91,
+  "channels_scored": 91,
+  "new_channels_retained_after_scoring": 34,
   "rejection_reasons": {
     "commentary_heavy": 2,
     "missing_shop_identity": 22,
     "not_inside_iran_or_contactable": 10,
-    "too_few_quote_posts": 46
+    "too_few_quote_posts": 55
   },
-  "likely_direct_shop_channels": 0,
-  "inside_iran_likely_direct_shop_channels": 0,
-  "channels_with_buy_sell_quotes": 7,
-  "total_inside_iran_shop_channels_now_known": 5,
-  "estimated_additional_usable_records_if_ingested": 0,
+  "likely_direct_shop_channels": 2,
+  "inside_iran_likely_direct_shop_channels": 1,
+  "channels_with_buy_sell_quotes": 8,
+  "total_inside_iran_shop_channels_now_known": 6,
+  "estimated_additional_usable_records_if_ingested": 15,
   "target_progress_note": "aiming toward 80-150 usable inside-Iran dealer records"
 }
