@@ -11065,6 +11065,42 @@
         "selected_attempt_file": "intraday/2026-12-13/14-14-00.json",
         "selection_scope": "publication_window"
       }
+    },
+    {
+      "date": "2026-12-14",
+      "as_of": "2026-12-15T02:35:57Z",
+      "revision": 0,
+      "street_usd_irr": 2920000.0,
+      "p25": 2920000.0,
+      "p75": 2920000.0,
+      "dispersion": 0.0,
+      "status": "Green",
+      "withheld": false,
+      "withhold_reasons": [],
+      "source_count": 1,
+      "source_medians": {
+        "bonbast": 2920000.0
+      },
+      "source_units": {
+        "bonbast": "toman"
+      },
+      "official_commercial_usd_irr": 2015272.0,
+      "regional_transfer_usd_irr": 2992100.0,
+      "crypto_usdt_irr": 2934000.0,
+      "emami_coin_irr": 2560000000.0,
+      "gold_implied_usd_irr": 3631205.6737588653,
+      "street_official_gap_pct": 44.893592527460314,
+      "street_transfer_gap_pct": -2.4096788208950235,
+      "street_crypto_gap_pct": 0.4794520547945206,
+      "street_gold_gap_pct": 24.3563586903721,
+      "official_commercial_trend_7d": 2.222156844942056,
+      "methodology_fingerprint": "d4621c83d176",
+      "publication_selection": {
+        "rule": "historical backfill: reconstruct missing or withheld daily fix from captured same-day intraday source reads; no carry-forward",
+        "selected_collected_at": "2026-12-14T05:53:10Z",
+        "selected_attempt_file": "intraday/2026-12-14/05-53-10.json",
+        "selection_scope": "historical_intraday_backfill"
+      }
     }
   ]
 }
