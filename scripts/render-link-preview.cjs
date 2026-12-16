@@ -12,67 +12,88 @@ function embed(file, type) {
 async function render() {
   const browser = await chromium.launch();
   try {
-    const page = await browser.newPage({ viewport: { width: 1600, height: 320 } });
+    const viewport = { width: 1760, height: 320 };
+    const page = await browser.newPage({ viewport });
     await page.setContent(`<!doctype html>
       <style>
         @font-face { font-family: Fraunces; src: url("${embed('fonts/fraunces-latin.woff2', 'font/woff2')}"); font-weight: 600 700; }
         @font-face { font-family: Plex; src: url("${embed('fonts/ibm-plex-sans-latin.woff2', 'font/woff2')}"); font-weight: 400 700; }
         body {
-          margin: 0; height: 100vh; padding-inline: 80px; display: grid;
-          grid-template-columns: 1fr 720px 1fr; place-items: center; white-space: nowrap;
-          background: radial-gradient(ellipse at 45% 0%, #143a31, #0a241e 68%, #071812);
-          color: #fbf8ea;
+          margin: 0; height: 100vh; display: grid; align-items: center;
+          grid-template-columns: 1fr 644px 1fr; white-space: nowrap;
+          background: radial-gradient(ellipse at 47% 0%, #153a32, #08271e 68%, #061d15);
+          color: #fff9eb;
         }
-        canvas { position: absolute; inset: 0; z-index: -1; opacity: .75; }
+        canvas { position: absolute; inset: 0; z-index: -1; }
         .coin {
-          width: 200px; height: 200px;
+          justify-self: end; width: 228px; height: 228px;
           mask: url("${embed('rwicon_white.svg', 'image/svg+xml')}") no-repeat center / contain;
-          background: linear-gradient(145deg, #edb962 10%, #ffe6a3 44%, #e6ab4d 90%);
+          background: linear-gradient(145deg, #eab252 10%, #ffe7a9 44%, #e6ab4d 90%);
         }
-        .brand {
-          justify-self: stretch; text-align: center; border-inline: 2px solid #ffdc9160;
-          font: 700 120px/84px Fraunces; letter-spacing: -.01em;
+        .brand { justify-self: center; font: 700 133px/1 Fraunces; letter-spacing: -.027em; }
+        .pair {
+          justify-self: start; font: 560 84px/1 Plex; letter-spacing: -.032em;
+          color: #a8e3d0; transform: translateY(7px);
         }
-        .pair { font: 600 72px/1 Plex; color: #a3e3ce; }
+        .pair span { color: #eec671; margin: 0 .025em; }
       </style>
-      <canvas width="1600" height="320"></canvas>
+      <canvas width="${viewport.width}" height="${viewport.height}"></canvas>
       <div class="coin"></div>
-      <div class="brand"><span>RialWatch</span></div>
-      <div class="pair">USD/IRR</div>`);
+      <div class="brand">RialWatch</div>
+      <div class="pair">USD<span>/</span>IRR</div>`);
 
     await page.evaluate(async () => {
       await document.fonts.ready;
-      // Keep the entire name inside a centered 16:9 crop.
-      const name = document.querySelector('.brand span').getBoundingClientRect();
+      // Show the full wordmark alone when a client crops the banner to 16:9 or 2:1.
+      const bounds = selector => document.querySelector(selector).getBoundingClientRect();
+      const name = bounds('.brand');
       const inset = (innerWidth - innerHeight * 16 / 9) / 2;
-      if (name.left < inset || name.right > innerWidth - inset) {
-        throw new Error('RialWatch would be clipped in a landscape preview');
+      if (name.left < inset || name.right > innerWidth - inset ||
+          bounds('.coin').right > innerWidth / 2 - innerHeight ||
+          bounds('.pair').left < innerWidth / 2 + innerHeight) {
+        throw new Error('A landscape preview would clip the lettering or show a partial coin');
       }
 
-      // Overlapping twelve-lobed curves form the banknote rosettes at either edge.
+      // Fine engraved lines sweep around the coin and under the lettering.
       const ctx = document.querySelector('canvas').getContext('2d');
-      const halfPetal = Math.PI / 12;
-      function rosette(radius, amplitude, lines, color, width, phase = 0) {
-        ctx.beginPath();
+      const ink = ctx.createLinearGradient(0, 0, innerWidth, 0);
+      ink.addColorStop(0, '#75dcba99');
+      ink.addColorStop(.28, '#66deb94a');
+      ink.addColorStop(.51, '#65dfb924');
+      ink.addColorStop(.78, '#65dfb949');
+      ink.addColorStop(1, '#68dfb89c');
+
+      // Each control point gives x, y, and the vertical spread of the lines there.
+      function engrave(color, width, count, points) {
         ctx.strokeStyle = color;
         ctx.lineWidth = width;
-        for (let k = 0; k < lines; k++) {
-          const angle = phase + halfPetal * .53 * (2 * k / (lines - 1) - 1);
-          for (let j = 0; j <= 720; j++) {
-            const t = j * Math.PI / 360;
-            const x = radius * Math.cos(t + angle) + amplitude * Math.cos(angle - 11 * t);
-            const y = radius * Math.sin(t + angle) + amplitude * Math.sin(angle - 11 * t);
-            if (j === 0) ctx.moveTo(x, y);
-            else ctx.lineTo(x, y);
+        for (let i = 0; i < count; i++) {
+          const offset = i / (count - 1) - .5;
+          const curve = points.map(([x, y, spread]) => [x, y + spread * offset]);
+          ctx.beginPath();
+          ctx.moveTo(...curve[0]);
+          for (let j = 1; j < curve.length; j += 3) {
+            ctx.bezierCurveTo(...curve[j], ...curve[j + 1], ...curve[j + 2]);
           }
+          ctx.stroke();
         }
-        ctx.stroke();
       }
-      for (const x of [-210, ctx.canvas.width + 210]) {
-        ctx.setTransform(1, 0, 0, 1, x, ctx.canvas.height / 2);
-        rosette(223, 58, 15, '#53c3a06d', 1.45);
-        rosette(202, 32, 11, '#64dab84a', 1.3, halfPetal);
-      }
+      engrave(ink, 1.8, 25, [
+        [-30, 205, 420], [195, -85, 216], [270, 377, -124], [620, 301, -105],
+        [970, 225, -86], [1080, 293, 100], [1340, 285, 96],
+        [1600, 277, 92], [1630, 156, -158], [1800, 75, -310],
+      ]);
+      engrave('#f7c55668', 1.9, 4, [
+        [-20, 204, 75], [171, -15, 28], [272, 340, -75], [624, 300, -26],
+        [976, 260, 23], [1050, 265, 30], [1360, 305, -40],
+        [1670, 345, -110], [1610, 100, 40], [1820, 90, 126],
+      ]);
+      ctx.globalAlpha = .33;
+      engrave(ink, 1.6, 21, [
+        [-30, 280, 350], [204, 158, -215], [218, -30, 14], [540, 14, 107],
+        [862, 58, 200], [955, 62, -154], [1230, 17, -115],
+        [1505, -28, -76], [1675, 96, 72], [1840, 270, 380],
+      ]);
     });
     await page.screenshot({ path: path.join(assets, 'rialwatch-banner.jpg'), quality: 93 });
   } finally {

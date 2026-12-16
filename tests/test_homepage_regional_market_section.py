@@ -66,6 +66,7 @@ class HomepageRegionalMarketSectionTests(unittest.TestCase):
     def test_shared_preview_uses_a_wide_image_and_preserves_each_permalink(self) -> None:
         image = "assets/rialwatch-banner.jpg"
         self.assertTrue((ROOT / image).is_file())
+        image_url = f"https://rialwatch.com/{image}?v=2"
         for template, path in (
             ("index.html", "/"), ("status.html", "/status/"), ("archive.html", "/archive/"),
             ("methodology.html", "/methodology/"), ("governance.html", "/governance/"),
@@ -81,11 +82,11 @@ class HomepageRegionalMarketSectionTests(unittest.TestCase):
                 self.assertIn(f'property="og:title" content="{share_title}"', head)
                 self.assertIn(f'name="twitter:title" content="{share_title}"', head)
                 self.assertEqual(head.count('property="og:image"'), 1)
-                self.assertIn(f'property="og:image" content="https://rialwatch.com/{image}"', head)
-                self.assertIn('property="og:image:width" content="1600"', head)
+                self.assertIn(f'property="og:image" content="{image_url}"', head)
+                self.assertIn('property="og:image:width" content="1760"', head)
                 self.assertIn('property="og:image:height" content="320"', head)
                 self.assertIn('name="twitter:card" content="summary_large_image"', head)
-                self.assertIn(f'name="twitter:image" content="https://rialwatch.com/{image}"', head)
+                self.assertIn(f'name="twitter:image" content="{image_url}"', head)
                 self.assertNotIn('${', head)
 
     def test_reading_timestamps_preserve_quote_and_collection_dates(self) -> None:
