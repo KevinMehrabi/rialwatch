@@ -5038,7 +5038,7 @@ def display_note_dates(note: str) -> str:
 
 
 SHARE_DESCRIPTIONS = {
-    "index.html": "Daily Iranian rial rates and charts.",
+    "index.html": "Daily USD/IRR rates and charts.",
     "archive.html": "Browse past USD/IRR rates by date.",
     "fix.html": "Daily USD/IRR benchmark and sources.",
     "governance.html": "How RialWatch handles revisions.",
@@ -5056,6 +5056,7 @@ def render_page(templates_dir: Path, page_template: str, title: str, generated_a
     return layout.safe_substitute(
         title=html_lib.escape(title), content=content, generated_at=generated_at,
         generated_at_display=display_timestamp(generated_at), page_path=html_lib.escape(page_path),
+        share_title="Iranian Rial Benchmark" if page_template == "index.html" else html_lib.escape(title),
         share_description=html_lib.escape(SHARE_DESCRIPTIONS[page_template]),
     )
 
