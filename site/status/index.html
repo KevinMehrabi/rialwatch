@@ -3,8 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Independent daily Iranian rial benchmark, market indicators, and regional diagnostics.">
+<meta name="description" content="Sources for the daily USD/IRR benchmark in Iranian rials per U.S. dollar.">
 <title>Market Sources — RialWatch</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RialWatch">
+<meta property="og:url" content="https://rialwatch.com/status/">
+<meta property="og:title" content="Market Sources">
+<meta property="og:description" content="Sources for the daily USD/IRR benchmark in Iranian rials per U.S. dollar.">
+<meta property="og:image" content="https://rialwatch.com/assets/rialwatch-banner.jpg?v=2">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1760">
+<meta property="og:image:height" content="320">
+<meta property="og:image:alt" content="RialWatch — USD/IRR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Market Sources">
+<meta name="twitter:description" content="Sources for the daily USD/IRR benchmark in Iranian rials per U.S. dollar.">
+<meta name="twitter:image" content="https://rialwatch.com/assets/rialwatch-banner.jpg?v=2">
+<meta name="twitter:image:alt" content="RialWatch — USD/IRR">
 <script>
 (() => {
   try {
@@ -17,7 +32,7 @@
 <link rel="preload" href="/assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/ibm-plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/tabler/tabler.min.css">
-<link rel="stylesheet" href="/assets/css/dashboard.css?v=20261202-market-data">
+<link rel="stylesheet" href="/assets/css/dashboard.css?v=20261216-quotes">
 <script src="/assets/js/site-shell.js?v=20261012-history" defer></script>
 </head>
 <body>
@@ -34,8 +49,8 @@
       <a href="/methodology/">Methodology</a>
       <a href="/status/">Sources</a>
     </nav>
-    <div class="site-updated" id="site-last-update" data-ts="2026-12-16T02:48:54Z" title="Site update time. Individual benchmark observations may be older.">
-      <span class="updated-label">Site updated</span><time datetime="2026-12-16T02:48:54Z">Dec 16, 2026 · 02:48 UTC</time>
+    <div class="site-updated" id="site-last-update" data-ts="2026-12-16T19:09:55Z" title="Site update time. Individual benchmark observations may be older.">
+      <span class="updated-label">Site updated</span><time datetime="2026-12-16T19:09:55Z">Dec 16, 2026 · 19:09 UTC</time>
     </div>
     <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to light mode">
       <span class="theme-toggle-track" aria-hidden="true"><span class="theme-toggle-thumb">
@@ -61,12 +76,12 @@
           </tr>
         </thead>
         <tbody>
-          <tr><td>Regional Market Feed</td><td><span class="status-label"><span class="status-light status-online"></span>Online</span></td><td>Dec 15, 2026 · 23:44 UTC</td><td>Reachability online. Served via backup market feed.</td></tr>
+          <tr><td>Regional Market Feed</td><td><span class="status-label"><span class="status-light status-online"></span>Online</span></td><td>Dec 16, 2026 · 14:14 UTC</td><td>Reachability online. Served via backup market feed.</td></tr>
 <tr><td>Street Market Feed</td><td><span class="status-label"><span class="status-light status-offline"></span>Offline</span></td><td>N/A</td><td>Reachability offline. Source request failed.</td></tr>
-<tr><td>Street Market Feed (Secondary)</td><td><span class="status-label"><span class="status-light status-online"></span>Online</span></td><td>Dec 15, 2026 · 23:44 UTC</td><td>Reachability online. Out-of-window observation.</td></tr>
-<tr><td>Commercial Market Feed (Official)</td><td><span class="status-label"><span class="status-light status-online"></span>Online</span></td><td>Dec 15, 2026 · 23:44 UTC</td><td>Reachability online. Official commercial feed available.</td></tr>
-<tr><td>Commercial Market Feed (Public)</td><td><span class="status-label"><span class="status-light status-online"></span>Online</span></td><td>Dec 15, 2026 · 23:44 UTC</td><td>Reachability online. No valid benchmark-window sample today.</td></tr>
-<tr><td>Street Market Feed (Tertiary)</td><td><span class="status-label"><span class="status-light status-degraded"></span>Degraded</span></td><td>Dec 13, 2026 · 14:14 UTC</td><td>Reachability offline. Intermittent source availability. Last successful update Dec 13, 2026 · 14:14 UTC.</td></tr>
+<tr><td>Street Market Feed (Secondary)</td><td><span class="status-label"><span class="status-light status-online"></span>Online</span></td><td>Dec 16, 2026 · 14:14 UTC</td><td>Reachability online. Collecting normally.</td></tr>
+<tr><td>Commercial Market Feed (Official)</td><td><span class="status-label"><span class="status-light status-online"></span>Online</span></td><td>Dec 16, 2026 · 14:14 UTC</td><td>Reachability online. Official commercial feed available.</td></tr>
+<tr><td>Commercial Market Feed (Public)</td><td><span class="status-label"><span class="status-light status-online"></span>Online</span></td><td>Dec 16, 2026 · 14:14 UTC</td><td>Reachability online. No valid benchmark-window sample today.</td></tr>
+<tr><td>Street Market Feed (Tertiary)</td><td><span class="status-label"><span class="status-light status-online"></span>Online</span></td><td>Dec 16, 2026 · 14:14 UTC</td><td>Reachability online. Collecting normally.</td></tr>
         </tbody>
       </table>
     </div>
@@ -91,15 +106,15 @@
           </tr>
         </thead>
         <tbody>
-          <tr><td>Iran — Exchange network signal</td><td><span class="status-label"><span class="status-light status-online"></span>Online</span></td><td>27 fresh / 43 used / 173 remembered</td><td>495</td><td>Rates available.</td></tr>
-<tr><td>UAE — Dubai settlement signal</td><td><span class="status-label"><span class="status-light status-online"></span>Online</span></td><td>22 fresh / 29 used</td><td>205</td><td>Rates available.</td></tr>
-<tr><td>Turkey — Exchange network signal</td><td><span class="status-label"><span class="status-light status-online"></span>Online</span></td><td>18 fresh / 23 used</td><td>197</td><td>Rates available.</td></tr>
-<tr><td>Afghanistan — Herat market signal</td><td><span class="status-label"><span class="status-light status-online"></span>Online</span></td><td>7 fresh / 9 used / 10 remembered</td><td>99</td><td>Rates available.</td></tr>
-<tr><td>UK — Exchange network signal</td><td><span class="status-label"><span class="status-light status-online"></span>Online</span></td><td>21 fresh / 30 used</td><td>250</td><td>Rates available.</td></tr>
-<tr><td>Iraq — Sulaymaniyah market signal</td><td><span class="status-label"><span class="status-light status-online"></span>Online</span></td><td>8 fresh / 11 used</td><td>117</td><td>Rates available.</td></tr>
-<tr><td>Germany — EUR settlement signal</td><td><span class="status-label"><span class="status-light status-online"></span>Online</span></td><td>3 fresh / 7 used / 15 remembered</td><td>83</td><td>Rates available.</td></tr>
-<tr><td>Qatar — Qatar riyal signal</td><td><span class="status-label"><span class="status-light status-online"></span>Online</span></td><td>11 fresh / 12 used</td><td>73</td><td>Rates available.</td></tr>
-<tr><td>Armenia — Armenia dram signal</td><td><span class="status-label"><span class="status-light status-online"></span>Online</span></td><td>6 fresh / 10 used</td><td>62</td><td>Rates available.</td></tr>
+          <tr><td>Iran — Exchange network signal</td><td><span class="status-label"><span class="status-light status-online"></span>Online</span></td><td>25 fresh / 43 used / 177 remembered</td><td>457</td><td>Rates available.</td></tr>
+<tr><td>UAE — Dubai settlement signal</td><td><span class="status-label"><span class="status-light status-online"></span>Online</span></td><td>20 fresh / 28 used</td><td>203</td><td>Rates available.</td></tr>
+<tr><td>Turkey — Exchange network signal</td><td><span class="status-label"><span class="status-light status-online"></span>Online</span></td><td>14 fresh / 21 used</td><td>195</td><td>Rates available.</td></tr>
+<tr><td>Afghanistan — Herat market signal</td><td><span class="status-label"><span class="status-light status-online"></span>Online</span></td><td>6 fresh / 10 used</td><td>93</td><td>Rates available.</td></tr>
+<tr><td>UK — Exchange network signal</td><td><span class="status-label"><span class="status-light status-online"></span>Online</span></td><td>16 fresh / 25 used</td><td>226</td><td>Rates available.</td></tr>
+<tr><td>Iraq — Sulaymaniyah market signal</td><td><span class="status-label"><span class="status-light status-online"></span>Online</span></td><td>9 fresh / 11 used</td><td>118</td><td>Rates available.</td></tr>
+<tr><td>Germany — EUR settlement signal</td><td><span class="status-label"><span class="status-light status-online"></span>Online</span></td><td>6 fresh / 10 used / 15 remembered</td><td>114</td><td>Rates available.</td></tr>
+<tr><td>Qatar — Qatar riyal signal</td><td><span class="status-label"><span class="status-light status-online"></span>Online</span></td><td>10 fresh / 12 used</td><td>76</td><td>Rates available.</td></tr>
+<tr><td>Armenia — Armenia dram signal</td><td><span class="status-label"><span class="status-light status-online"></span>Online</span></td><td>7 fresh / 11 used</td><td>65</td><td>Rates available.</td></tr>
         </tbody>
       </table>
     </div>
@@ -107,7 +122,7 @@
 </section>
 </main>
 <footer class="site-footer">
-  <div class="site-generated-at">Site updated <time datetime="2026-12-16T02:48:54Z">Dec 16, 2026 · 02:48 UTC</time></div>
+  <div class="site-generated-at">Site updated <time datetime="2026-12-16T19:09:55Z">Dec 16, 2026 · 19:09 UTC</time></div>
   <div class="site-footer-credit">A Kevin Mehrabi Production</div>
   <div class="site-footer-contact">Contact: <a href="https://linktr.ee/kmehrabi" target="_blank" rel="noopener noreferrer">@KMehrabi</a></div>
 </footer>
