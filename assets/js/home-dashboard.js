@@ -2,7 +2,7 @@
   'use strict';
   const $ = id => document.getElementById(id);
   const desktop = matchMedia('(min-width: 900px)');
-  const svgNS = 'http://www.w3.org/2000/svg';
+  const quote = RialQuote;
   const numeric = value => value !== null && value !== undefined && value !== '' && Number.isFinite(Number(value)) ? Number(value) : null;
   const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
   const fmt = value => numeric(value) === null ? 'Unavailable' : Number(value).toLocaleString('en-US', { maximumFractionDigits:0 });
@@ -20,8 +20,7 @@
     return `${day} · ${time} UTC`;
   };
   const humanize = (value, fallback = 'Unavailable') => String(value || fallback).replace(/_/g, ' ');
-  const textNumber = value => numeric(String(value).trim().replace(/,/g, '').replace(/−/g, '-'));
-  const rateNumber = element => element ? textNumber(element.firstChild?.textContent || '') : null;
+  const rateNumber = element => quote.rate(element?.querySelector('[data-rate]')?.dataset.rate);
   const fetchJSON = async url => {
     // A new homepage must not reuse the previous release's cached chart/data.
     const endpoint = new URL(url, document.baseURI);
@@ -33,40 +32,61 @@
   };
 
   function enhancePrimary() {
-    const card = $('primary-benchmark');
     document.querySelectorAll('[data-format-timestamp]').forEach(element => {
       element.textContent = timestamp(element.dateTime);
     });
-    const asOf = Date.parse(card.dataset.asOf);
+    const asOf = Date.parse(primary.dataset.asOf);
     const wholeDays = Math.floor((Date.now() - asOf) / 86400000);
     if (Number.isFinite(wholeDays) && wholeDays >= 2) {
       const note = $('benchmark-age');
       note.textContent = `Benchmark data is ${wholeDays} days old. The site update time does not indicate a newer benchmark.`;
       note.hidden = false;
     }
-    const fix = textNumber(card.dataset.fix), p25 = textNumber(card.dataset.p25), p75 = textNumber(card.dataset.p75);
-    if (fix !== null && p25 !== null && p75 !== null) {
+  }
+
+  const primary = $('primary-benchmark');
+  let previous = numeric(primary.dataset.previous);
+  let timeline, refreshLedger, refreshRegional;
+
+  function renderPrimary({fix, p25, p75}) {
+    $('band-fix').textContent = fix ? quote.format(fix) : 'N/A';
+    if (fix && p25 && p75) {
       $('band-gauge').hidden = false;
       $('band-gauge').querySelector('.band-marker').style.left = `${6 + 88 * (p75 === p25 ? .5 : clamp((fix - p25) / (p75 - p25), 0, 1))}%`;
     }
-    const change = $('primary-change');
-    const match = change.textContent.match(/([+−-]?[\d,]+)\s*IRR per USD\s*\(([+−-]?[\d.]+)%\)/);
-    if (match) renderPrimaryChange(textNumber(match[1]), Number(match[2].replace('−', '-')));
-    document.querySelectorAll('.indicator-value-main').forEach(element => {
-      element.textContent = element.textContent.replace(/^-/, '−');
-      element.classList.toggle('unavailable', !/[0-9]/.test(element.textContent));
-    });
-    document.querySelectorAll('.indicator-sparkline-svg').forEach(svg => {
-      const line = svg.querySelector('polyline');
-      if (line && !svg.querySelector('polygon')) {
-        const area = document.createElementNS(svgNS, 'polygon');
-        area.setAttribute('points', `3,41 ${line.getAttribute('points')} 217,41`);
-        svg.insertBefore(area, line);
-      }
-    });
+    const prior = quote.rate(previous);
+    if (fix && prior && primary.dataset.publication === 'Published') {
+      const delta = fix - prior, percent = delta / prior * 100;
+      $('primary-change').innerHTML = `<span class="change-pill direction-${direction(delta)}">${arrow(delta)} ${signed(percent, 1)}%</span><span><strong>${quote.change(delta)}</strong> ${quote.unit()} <span class="text-secondary">· previous reference</span></span>`;
+    }
+    if (!timeline) {
+      $('readout-value').textContent = fix ? quote.format(fix) : 'N/A';
+      $('readout-band').textContent = p25 && p75 ? `Band ${quote.format(p25)} – ${quote.format(p75)}` : 'Band unavailable';
+    }
   }
-  function renderPrimaryChange(delta, percent) {
-    $('primary-change').innerHTML = `<span class="change-pill direction-${direction(delta)}">${arrow(delta)} ${signed(percent, 1)}%</span><span><strong>${signed(delta)}</strong> IRR per USD <span class="text-secondary">· previous reference</span></span>`;
+
+  function renderIndicators() {
+    document.querySelectorAll('[data-gap]').forEach(node => {
+      node.textContent = `${signed(quote.gap(node.dataset.gap), 1)}%`;
+    });
+    document.querySelectorAll('[data-spread-peer]').forEach(peer => {
+      const card = peer.closest('.indicator-card');
+      const street = rateNumber(card.querySelector('.comparison-street')), other = rateNumber(peer);
+      if (!street || !other) return;
+      card.querySelector('.indicator-value-main').textContent = quote.change(street-other);
+      card.querySelector('.unit-label').textContent = quote.unit();
+    });
+    document.querySelectorAll('.indicator-value-main').forEach(node => {
+      node.classList.toggle('unavailable', !/[0-9]/.test(node.textContent));
+    });
+    document.querySelectorAll('svg[data-inverse-points]').forEach(svg => {
+      const line = svg.querySelector('polyline');
+      svg.dataset.directPoints ??= line.getAttribute('points');
+      const points = quote.inverse() ? svg.dataset.inversePoints : svg.dataset.directPoints;
+      line.setAttribute('points', points);
+      const {width, height} = svg.viewBox.baseVal;
+      svg.querySelector('polygon').setAttribute('points', `3,${height-3} ${points} ${width-3},${height-3}`);
+    });
   }
 
   function renderLadder() {
@@ -82,13 +102,16 @@
     const mobile = !desktop.matches, w = svg.clientWidth || 328, h = mobile ? 176 : 265;
     svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
     const pad = mobile ? 12 : 36, axis = mobile ? 78 : 134;
-    const lo = Math.min(1600000, Math.max(1, Math.floor(Math.min(...available) / 500000) * 500000));
-    const hi = Math.max(4000000, Math.ceil(Math.max(...available) / 500000) * 500000);
+    // Mirror the same logarithmic domain. Use a million rials for compact inverse axis labels.
+    const raw = quote.inverse() ? available.map(v => 1 / v) : available;
+    const low = Math.min(1600000, Math.max(1, Math.floor(Math.min(...raw) / 500000) * 500000));
+    const high = Math.max(4000000, Math.ceil(Math.max(...raw) / 500000) * 500000);
+    const [lo, hi] = quote.inverse() ? [1 / high, 1 / low] : [low, high];
     const x = v => pad + Math.log(v / lo) / Math.log(hi / lo) * (w - 2 * pad);
-    const short = (v, digits = 2) => `${(v / 1e6).toFixed(digits).replace(/0+$/, '').replace(/\.$/, '')}M`;
+    const short = (v, digits = 2) => quote.inverse() ? (v*1e6).toFixed(digits) : `${(v / 1e6).toFixed(digits).replace(/0+$/, '').replace(/\.$/, '')}M`;
     const tx = (px, y, text, anchor = 'middle', bold = false) => `<text x="${px}" y="${y}" text-anchor="${anchor}" font-size="${mobile ? 11 : 20}"${bold ? ' font-weight="700"' : ''}>${esc(text)}</text>`;
     let html = `<line x1="${pad}" x2="${w-pad}" y1="${axis}" y2="${axis}" stroke="var(--bd)" stroke-width="2"/>`;
-    const tickStep = Math.max(1, Math.ceil((hi - lo) / 5000000)) * 1000000;
+    const tickStep = quote.inverse() ? Math.ceil((hi - lo) / 5e-7) * 1e-7 : Math.max(1, Math.ceil((hi - lo) / 5000000)) * 1000000;
     for (let v = Math.ceil(lo / tickStep) * tickStep; v <= hi; v += tickStep) {
       html += `<line x1="${x(v)}" x2="${x(v)}" y1="${axis-5}" y2="${axis+5}" stroke="var(--bd)"/>${tx(x(v), axis+22, short(v, 1))}`;
     }
@@ -97,13 +120,19 @@
       const px = x(v);
       if (key === 'crypto' || key === 'transfer') html += `<line x1="${px}" y1="${axis-5}" x2="${labelX}" y2="${labelY+6}" stroke="var(--mut)"/>`;
       html += `<circle cx="${px}" cy="${axis}" r="${radius}" fill="${color}" stroke="${key==='street' ? 'var(--strong)' : 'var(--mut)'}" stroke-width="${key==='street' ? 2.5 : 1.5}"/>`;
-      html += tx(labelX, labelY, `${label} ${short(v, key==='street' ? 3 : 2)}`, anchor, key==='street');
+      html += tx(labelX, labelY, `${label} ${short(v, key==='street' || quote.inverse() ? 3 : 2)}`, anchor, key==='street');
     };
-    if (values.official > 0) marker('official','Official','var(--s3)',6, mobile ? pad : clamp(x(values.official), 80, w-80), axis+54, mobile ? 'start' : 'middle');
-    if (values.gold > 0) marker('gold','Gold-implied','var(--gold)',6, mobile ? w-pad : clamp(x(values.gold), 110, w-110), axis+(mobile ? 85 : 54), mobile ? 'end' : 'middle');
+    const reverse = quote.inverse();
+    const endLeft = reverse ? w-pad : pad, endRight = reverse ? pad : w-pad;
+    const leftAnchor = reverse ? 'end' : 'start', rightAnchor = reverse ? 'start' : 'end';
+    const streetX = values.street && (mobile
+      ? clamp(x(values.street), reverse ? 48 : 154, w-(reverse ? 154 : 48))
+      : clamp(x(values.street), 100, w-100));
+    if (values.official > 0) marker('official','Official','var(--s3)',6, mobile ? endLeft : clamp(x(values.official), 80, w-80), axis+54, mobile ? leftAnchor : 'middle');
+    if (values.gold > 0) marker('gold','Gold-implied','var(--gold)',6, mobile ? endRight : clamp(x(values.gold), 110, w-110), axis+(mobile ? 85 : 54), mobile ? rightAnchor : 'middle');
     if (values.crypto > 0) marker('crypto','Crypto','var(--s1)',5, clamp(x(values.crypto)-28, mobile ? 95 : 130, w*.55), axis-48,'end');
     if (values.transfer > 0) marker('transfer','Transfer','var(--s1)',5, clamp(x(values.transfer)+28, w*.45, w-(mobile ? 100 : 145)),axis-48,'start');
-    if (values.street > 0) marker('street','Street','var(--acc)',8, clamp(x(values.street), mobile ? 165 : 100, w-(mobile ? 55 : 100)),axis+54);
+    if (values.street > 0) marker('street','Street','var(--acc)',8, streetX,axis+54);
     for (const [a,b,pct] of [[values.official,values.street, values.street/values.official-1],[values.street,values.gold, values.gold/values.street-1]]) {
       if (!(a > 0 && b > 0)) continue;
       const chipWidth = mobile ? 58 : 84;
@@ -111,8 +140,8 @@
       html += `<rect x="${middle-chipWidth/2}" y="${y}" width="${chipWidth}" height="${mobile ? 22 : 30}" rx="15" fill="var(--gold-t)" stroke="var(--gold)"/><text x="${middle}" y="${y+(mobile ? 15 : 21)}" text-anchor="middle" style="fill:var(--gold)" font-size="${mobile ? 11 : 16}" font-weight="700">${signed(pct*100,1)}%</text>`;
     }
     svg.innerHTML = html;
-    svg.setAttribute('aria-label', `Rate ladder on a log scale, IRR per USD: ${Object.entries(values).map(([key,v]) => `${key === 'gold' ? 'gold-implied' : key} ${fmt(v)}`).join(', ')}`);
-    let caption = 'IRR per USD, log scale.';
+    svg.setAttribute('aria-label', `Rate ladder on a log scale, ${quote.unit()}: ${Object.entries(values).map(([key,v]) => `${key === 'gold' ? 'gold-implied' : key} ${quote.format(v)}`).join(', ')}`);
+    let caption = quote.inverse() ? 'USD per 1,000,000 IRR, log scale.' : 'IRR per USD, log scale.';
     if ([values.street, values.crypto, values.transfer].every(v => v > 0)) {
       const trio = [values.street, values.crypto, values.transfer];
       const difference = (Math.max(...trio) / Math.min(...trio) - 1) * 100;
@@ -166,11 +195,15 @@
         target.addEventListener('pointerdown', event => this.beginDrag(event, mode));
         if (mode !== 'pan') target.addEventListener('keydown', event => this.keyRange(event, mode));
       }
-      const all = rows.map(row => row.fix), min = Math.min(...all), span = Math.max(1, Math.max(...all)-min);
+      this.original = rows;
+      this.requote();
+      this.observer = new ResizeObserver(() => this.render()); this.observer.observe(this.svg);
+    }
+    requote() {
+      this.rows = this.original.map(quote.quoteRow);
+      const all = this.rows.map(row => row.fix), min = Math.min(...all), span = Math.max(...all)-min || 1;
       const points = all.map((v,i) => `${i && this.times[i]-this.times[i-1]===86400000 ? 'L' : 'M'}${this.fraction(i)*100},${36-(v-min)/span*32}`).join(' ');
       $('historyRangeOverviewLine').setAttribute('d', points);
-      $('historyRangeOverviewArea').setAttribute('d', '');
-      this.observer = new ResizeObserver(() => this.render()); this.observer.observe(this.svg);
       this.render();
     }
     fraction(index) {
@@ -193,10 +226,10 @@
     }
     render() {
       const w = this.svg.clientWidth || 320, h = this.svg.clientHeight || 224;
-      const left = desktop.matches ? 64 : 54, right = w-10, top = 14, bottom = h-30;
+      const left = quote.inverse() ? 88 : desktop.matches ? 64 : 54, right = w-10, top = 14, bottom = h-30;
       this.geometry = {w,h,left,right,top,bottom};
       const visible = this.rows.slice(this.start, this.end+1), values = visible.map(row => row.fix);
-      const min = Math.min(...values), max = Math.max(...values), pad = Math.max((max-min)*.1,8000);
+      const min = Math.min(...values), max = Math.max(...values), pad = Math.max((max-min)*.1,quote.inverse() ? max*.002 : 8000);
       const firstTime = this.preset && this.preset !== 'all' ? Math.max(this.times[0],this.times[this.end]-Number(this.preset)*86400000) : this.times[this.start];
       const lastTime = this.times[this.end];
       this.domain = {firstTime,lastTime};
@@ -208,7 +241,7 @@
       let html = '';
       for (let i=0; i<ticks; i++) {
         const value = max+pad-i/(ticks-1)*(max-min+2*pad), py = this.y(value);
-        html += `<line class="chart-grid" x1="${left}" x2="${right}" y1="${py}" y2="${py}"/><text x="${left-8}" y="${py+4}" text-anchor="end">${(value/1e6).toFixed(decimals)}M</text>`;
+        html += `<line class="chart-grid" x1="${left}" x2="${right}" y1="${py}" y2="${py}"/><text x="${left-8}" y="${py+4}" text-anchor="end">${quote.inverse() ? value.toFixed(max-min < 5e-8 ? 10 : 9) : (value/1e6).toFixed(decimals) + 'M'}</text>`;
       }
       const segments = [];
       visible.forEach((row,i) => {
@@ -219,14 +252,15 @@
       const path = segment => segment.map((index,i) => `${i ? 'L':'M'}${this.x(index).toFixed(2)},${this.y(this.rows[index].fix).toFixed(2)}`).join(' ');
       html += `<path class="chart-area" d="${segments.filter(part=>part.length>1).map(part=>`${path(part)} L${this.x(part.at(-1))},${bottom} L${this.x(part[0])},${bottom} Z`).join(' ')}"/><path class="chart-line" d="${segments.map(path).join(' ')}"/>`;
       segments.filter(part=>part.length===1 && part[0]!==this.end).forEach(part=>{ html += `<circle class="chart-end" cx="${this.x(part[0])}" cy="${this.y(this.rows[part[0]].fix)}" r="3"/>`; });
-      const labelTimes = [...new Set(Array.from({length:ticks}, (_,i) => firstTime+Math.round(i/(ticks-1)*(lastTime-firstTime)/86400000)*86400000))];
+      const dateTicks = Math.min(ticks, Math.max(2, Math.floor((right-left)/62)+1));
+      const labelTimes = [...new Set(Array.from({length:dateTicks}, (_,i) => firstTime+Math.round(i/(dateTicks-1)*(lastTime-firstTime)/86400000)*86400000))];
       for (const [i,time] of labelTimes.entries()) html += `<text x="${xTime(time)}" y="${h-6}" text-anchor="${i===0 ? 'start' : i===labelTimes.length-1 ? 'end' : 'middle'}">${date(new Date(time).toISOString().slice(0,10))}</text>`;
       $('timeline-message').hidden = true;
       $('timeline-message').textContent = '';
       if (this.end === this.rows.length-1) html += `<circle class="chart-pulse" cx="${this.x(this.end)}" cy="${this.y(this.rows[this.end].fix)}" r="5"/>`;
       html += `<circle class="chart-end" cx="${this.x(this.end)}" cy="${this.y(this.rows[this.end].fix)}" r="4.5"/><g id="chart-crosshair" visibility="hidden"><line class="chart-crosshair" y1="${top}" y2="${bottom}"/><circle class="chart-selection" r="5"/></g>`;
       this.svg.innerHTML = html;
-      this.svg.setAttribute('aria-label', `Street rate from ${date(this.rows[this.start].date, {year:'numeric'})} to ${date(this.rows[this.end].date, {year:'numeric'})}. Latest ${fmt(this.rows.at(-1).fix)} IRR per USD. Use left and right arrow keys to explore.`);
+      this.svg.setAttribute('aria-label', `Street rate from ${date(this.rows[this.start].date, {year:'numeric'})} to ${date(this.rows[this.end].date, {year:'numeric'})}. Latest ${quote.format(this.rows.at(-1).fix)} ${quote.unit()}. Use left and right arrow keys to explore.`);
       this.updateNavigator(); this.updateSelection();
     }
     updateSelection() {
@@ -240,21 +274,21 @@
       }
       const recovered = row.kind === 'historical_archive';
       $('readout-date').textContent = `${show ? 'Selected' : index===this.rows.length-1 ? 'Latest' : 'Range end'} · ${date(row.date, {year:'numeric'})}${recovered ? ' · Recovered' : ''}`;
-      $('readout-value').textContent = fmt(row.fix);
+      $('readout-value').textContent = quote.format(row.fix);
       const delta = prior ? row.fix-prior.fix : null;
       $('readout-change').className = `direction-${direction(delta)}`;
       const comparison = recovered || prior?.kind === 'historical_archive' ? 'previous chart point' : 'previous reference';
-      $('readout-change').textContent = delta === null ? 'First reference' : `${arrow(delta)} ${signed(delta)}${desktop.matches ? ` vs ${comparison}` : ''}`;
-      $('readout-band').textContent = recovered ? 'Bonbast archive · buy/sell midpoint' : numeric(row.p25) !== null && numeric(row.p75) !== null ? `Band ${fmt(row.p25)} – ${fmt(row.p75)}` : 'Band unavailable';
+      $('readout-change').textContent = delta === null ? 'First reference' : `${arrow(delta)} ${quote.change(delta)}${desktop.matches ? ` vs ${comparison}` : ''}`;
+      $('readout-band').textContent = recovered ? 'Bonbast archive · buy/sell midpoint' : numeric(row.p25) !== null && numeric(row.p75) !== null ? `Band ${quote.format(row.p25)} – ${quote.format(row.p75)}` : 'Band unavailable';
       const source = $('readout-source');
       source.hidden = !recovered;
       source.innerHTML = recovered ? `Historical market quote recovered after the fact; not a RialWatch daily fix. <a href="/history/backfills/${row.date}.json">Source record</a> · <a href="/methodology/#historical-recovery">Method</a>` : '';
       this.tooltip.hidden = !show;
       if (show) {
         $('tooltip-date').textContent = `${date(row.date, {year:'numeric'})} · ${recovered ? 'Recovered quote' : 'Daily benchmark'}`;
-        $('tooltip-value').textContent = fmt(row.fix);
+        $('tooltip-value').textContent = quote.format(row.fix);
         $('tooltip-change').className = `direction-${direction(delta)}`;
-        $('tooltip-change').textContent = delta === null ? 'First reference' : `${arrow(delta)} ${signed(delta)} vs ${comparison}`;
+        $('tooltip-change').textContent = delta === null ? 'First reference' : `${arrow(delta)} ${quote.change(delta)} vs ${comparison}`;
         $('tooltip-detail').textContent = $('readout-band').textContent;
         // Anchor to the selected point and flip at the plot edges, including after resize.
         const x = this.x(index), y = this.y(row.fix), {w,h} = this.geometry;
@@ -286,7 +320,7 @@
       if (this.selected !== index) { this.selected = index; this.updateSelection(); }
     }
     announce() {
-      $('chart-announcement').textContent = `${$('readout-date').textContent}: ${$('readout-value').textContent} IRR per USD. ${$('readout-change').textContent}. ${$('readout-band').textContent}. ${$('historyRangeSummary').textContent}.`;
+      $('chart-announcement').textContent = `${$('readout-date').textContent}: ${$('readout-value').textContent} ${quote.unit()}. ${$('readout-change').textContent}. ${$('readout-band').textContent}. ${$('historyRangeSummary').textContent}.`;
     }
     updateNavigator() {
       const max = this.rows.length-1, left = max ? this.fraction(this.start)*100 : 0, right = max ? this.fraction(this.end)*100 : 100;
@@ -349,13 +383,18 @@
   }
 
   function renderLedger(rows) {
-    const history = rows.map((row,index) => ({...row, delta: index && numeric(row.fix)!==null && numeric(rows[index-1].fix)!==null ? row.fix-rows[index-1].fix : null})).reverse();
+    let history, max;
+    function calculate() {
+      const quoted = rows.map(quote.quoteRow);
+      history = quoted.map((row,index) => ({...row, delta: row.fix && quoted[index-1]?.fix ? row.fix-quoted[index-1].fix : null})).reverse();
+      max = Math.max(...history.map(row=>Math.abs(row.delta || 0))) || 1;
+    }
     const holder = $('recent-days'), summary = $('recent-days-summary'), more = $('ledger-more');
     const batchSize = 30;
-    const max = Math.max(1,...history.map(row=>Math.abs(row.delta || 0)));
+    calculate();
     let shown = Math.min(history.length, desktop.matches ? batchSize : 10), expanded = false;
     const header = '<thead><tr><th scope="col">DATE</th><th scope="col">FIX</th><th scope="col">CHANGE</th></tr></thead>';
-    const renderRow = (row,max) => `<tr><td><a class="ledger-date" href="/fix/${esc(row.date)}/"><time datetime="${esc(row.date)}">${date(row.date,{year:'numeric'})}</time>${row.withheld ? '<span class="ledger-publication withheld">Withheld</span>' : ''}</a></td><td>${fmt(row.fix)}</td><td><div class="ledger-change direction-${direction(row.delta)}">${row.delta===null ? '–' : `${arrow(row.delta)} ${signed(row.delta)}`}<div class="ledger-change-track"><span style="width:${Math.abs(row.delta || 0)/max*100}%"></span></div></div></td></tr>`;
+    const renderRow = (row,max) => `<tr><td><a class="ledger-date" href="/fix/${esc(row.date)}/"><time datetime="${esc(row.date)}">${date(row.date,{year:'numeric'})}</time>${row.withheld ? '<span class="ledger-publication withheld">Withheld</span>' : ''}</a></td><td>${quote.format(row.fix)}</td><td><div class="ledger-change direction-${direction(row.delta)}">${row.delta===null ? '–' : `${arrow(row.delta)} ${quote.change(row.delta)}`}<div class="ledger-change-track"><span style="width:${Math.abs(row.delta || 0)/max*100}%"></span></div></div></td></tr>`;
     const render = () => {
       const batches = [];
       // Fixed batches keep earlier desktop columns in place as older rows are revealed.
@@ -382,6 +421,7 @@
       render();
     });
     render();
+    return () => { calculate(); render(); };
   }
 
   const alignmentClass = label => ({'aligned':'alignment-aligned','mild divergence':'alignment-mild','divergent':'alignment-divergent'})[String(label).toLowerCase()] || '';
@@ -397,8 +437,8 @@
     const dispersion = ({high:3,medium:2,low:1})[card.dispersion_level] || 0;
     return `<p class="diagnostic-intro">${card.display_state==='monitor' ? 'Monitoring' : 'Diagnostics signal available'} • Signal type: ${esc(card.signal_label || humanize(card.signal_type_used))}</p>
       <div class="diagnostic-grid ${alignmentClass(card.alignment_label)}">
-        <div><span class="diagnostic-label">Weighted rate</span><strong class="diagnostic-value">${fmt(card.weighted_rate)}</strong><div class="unit-label">IRR per USD</div></div>
-        <div><span class="diagnostic-label">Median</span><strong class="diagnostic-value">${fmt(card.median_rate)}</strong><div class="unit-label">IRR per USD</div></div>
+        <div><span class="diagnostic-label">Weighted rate</span><strong class="diagnostic-value">${quote.format(card.weighted_rate)}</strong><div class="unit-label">${quote.unit()}</div></div>
+        <div><span class="diagnostic-label">Median</span><strong class="diagnostic-value">${quote.format(card.median_rate)}</strong><div class="unit-label">${quote.unit()}</div></div>
         <div><span class="diagnostic-label">Spread vs benchmark</span><strong class="diagnostic-value signal-color">${numeric(card.spread_vs_benchmark_pct)===null ? 'Unavailable' : `${signed(card.spread_vs_benchmark_pct,2)}%`}</strong></div>
         <div><span class="diagnostic-label">Usable records</span><strong class="diagnostic-value">${fmt(card.usable_record_count)}</strong></div>
         <div class="diagnostic-wide"><div class="diagnostic-sources-heading"><span class="diagnostic-label">Sources</span><span>${coverage}</span></div><div class="meter sources-meter" aria-hidden="true"><span style="width:${fresh/total*100}%"></span><span class="used" style="width:${(used-fresh)/total*100}%"></span><span class="remembered" style="width:${remembered/total*100}%"></span></div></div>
@@ -409,18 +449,27 @@
       ${card.dispersion_level==='high' ? '<p class="diagnostic-warning">High dispersion — indicative signal only</p>' : ''}
       ${card.display_state==='monitor' ? `<p class="diagnostic-warning">Monitoring only. Reason: ${esc(humanize(card.suppression_reason,'limited coverage'))}</p>` : ''}`;
   }
+  let regionalSelection = 0, selectRegional;
+  desktop.addEventListener('change', () => selectRegional?.(regionalSelection < 0 && desktop.matches ? 0 : regionalSelection));
   function renderRegional(payload) {
     const generated = Date.parse(payload?.generated_at);
     const stale = Number.isFinite(generated) && Date.now()-generated > 30*60*60*1000;
     // Preserve the production filter: visible monitoring cards carry useful diagnostics too.
-    const cards = (Array.isArray(payload?.cards) ? payload.cards : []).filter(card=>card && card.display_state!=='hide' && card.render_on_homepage!==false).map(card=>stale ? {...card,display_state:'monitor',freshness_status:'stale',fresh_contributing_source_count:0,suppression_reason:'stale_diagnostics_artifact'} : card);
+    const rawCards = (Array.isArray(payload?.cards) ? payload.cards : []).filter(card=>card && card.display_state!=='hide' && card.render_on_homepage!==false).map(card=>stale ? {...card,display_state:'monitor',freshness_status:'stale',fresh_contributing_source_count:0,suppression_reason:'stale_diagnostics_artifact'} : card);
+    const cards = rawCards.map(card => {
+      const spread = quote.gap(card.spread_vs_benchmark_pct);
+      // Match the regional feed's 2% and 10% boundaries in the displayed direction.
+      const size = Math.abs(spread);
+      const alignment = spread === null ? 'Unknown' : size < 2 ? 'Aligned' : size <= 10 ? 'Mild divergence' : 'Divergent';
+      return {...card, weighted_rate:quote.rate(card.weighted_rate), median_rate:quote.rate(card.median_rate),
+        spread_vs_benchmark_pct:spread, alignment_label:quote.inverse() ? alignment : card.alignment_label};
+    });
     const holder = $('regional-market-cards');
     const context = $('regional-context');
     context.hidden = !cards.length;
     if (!cards.length) { holder.innerHTML='<div class="card empty-message">Regional signals unavailable</div>'; return; }
-    const primary = $('primary-benchmark');
-    const benchmark = textNumber(primary.dataset.fix);
-    const comparisons = cards.filter(card => numeric(card.weighted_rate)!==null && numeric(card.spread_vs_benchmark_pct)!==null);
+    const benchmark = numeric(primary.dataset.fix);
+    const comparisons = rawCards.filter(card => numeric(card.weighted_rate)!==null && numeric(card.spread_vs_benchmark_pct)!==null);
     // The regional export has no benchmark date. Name this page's benchmark only
     // when every published spread demonstrably uses that same rate.
     const matchesBenchmark = benchmark>0 && comparisons.length>0 && comparisons.every(card =>
@@ -428,7 +477,7 @@
     );
     context.textContent = `Diagnostics updated ${timestamp(payload.generated_at)}. ` + (
       matchesBenchmark && /^\d{4}-\d{2}-\d{2}$/.test(primary.dataset.date)
-        ? `Compared with the ${date(primary.dataset.date, {year:'numeric'})} benchmark: ${fmt(benchmark)} IRR per USD.`
+        ? `Compared with the ${date(primary.dataset.date, {year:'numeric'})} benchmark: ${quote.format(quote.rate(benchmark))} ${quote.unit()}.`
         : 'The comparison benchmark differs from the displayed daily reference, or its date is unavailable.'
     );
     const spreads = cards.map(card=>numeric(card.spread_vs_benchmark_pct)).filter(value=>value!==null);
@@ -438,24 +487,23 @@
       const end = pos(value||0), width = value===null || value===0 ? 0 : Math.max(.8,Math.abs(end-zero));
       return `<span class="spread-bar" aria-hidden="true"><span class="spread-tick" style="left:${pos(-10)}%"></span><span class="spread-tick" style="left:${pos(10)}%"></span><span class="spread-fill" style="left:${Math.min(zero,end)}%;width:${width}%"></span><span class="spread-zero" style="left:${zero}%"></span></span>`;
     };
-    holder.innerHTML = `<div class="card regional-list"><div class="regional-list-heading"><span>Markets</span><span>Spread vs benchmark</span></div>${cards.map((card,i)=>`<div class="regional-item"><button type="button" class="regional-row ${alignmentClass(card.alignment_label)}" id="regional-row-${i}" data-regional-index="${i}"><span class="regional-name">${esc(card.basket_name)}${card.display_state==='monitor' ? ' (monitoring)' : ''}<span class="regional-signal">${esc(card.signal_label || humanize(card.signal_type_used))}</span></span>${badge(card)}<span class="regional-rate">${fmt(card.weighted_rate)}<svg class="regional-chevron" viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg></span>${spreadBar(numeric(card.spread_vs_benchmark_pct))}<span class="regional-spread">${numeric(card.spread_vs_benchmark_pct)===null ? 'N/A' : `${signed(card.spread_vs_benchmark_pct,2)}%`}</span></button><div id="regional-panel-${i}" class="regional-mobile-detail" role="region" aria-labelledby="regional-row-${i}" hidden>${detail(card)}</div></div>`).join('')}</div><div class="card regional-detail" id="regional-detail" role="region" aria-label="Selected regional signal"></div>`;
-    let selected = 0;
+    holder.innerHTML = `<div class="card regional-list"><div class="regional-list-heading"><span>Markets · ${quote.unit()}</span><span>Spread vs benchmark</span></div>${cards.map((card,i)=>`<div class="regional-item"><button type="button" class="regional-row ${alignmentClass(card.alignment_label)}" id="regional-row-${i}" data-regional-index="${i}"><span class="regional-name">${esc(card.basket_name)}${card.display_state==='monitor' ? ' (monitoring)' : ''}<span class="regional-signal">${esc(card.signal_label || humanize(card.signal_type_used))}</span></span>${badge(card)}<span class="regional-rate">${quote.format(card.weighted_rate)}<svg class="regional-chevron" viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg></span>${spreadBar(numeric(card.spread_vs_benchmark_pct))}<span class="regional-spread">${numeric(card.spread_vs_benchmark_pct)===null ? 'N/A' : `${signed(card.spread_vs_benchmark_pct,2)}%`}</span></button><div id="regional-panel-${i}" class="regional-mobile-detail" role="region" aria-labelledby="regional-row-${i}" hidden>${detail(card)}</div></div>`).join('')}</div><div class="card regional-detail" id="regional-detail" role="region" aria-label="Selected regional signal"></div>`;
     const buttons = [...holder.querySelectorAll('.regional-row')];
     const select = index => {
-      selected = index;
+      regionalSelection = index;
       buttons.forEach((button,i)=> {
         button.removeAttribute(desktop.matches ? 'aria-expanded' : 'aria-pressed');
-        button.setAttribute(desktop.matches ? 'aria-pressed' : 'aria-expanded',String(i===selected));
+        button.setAttribute(desktop.matches ? 'aria-pressed' : 'aria-expanded',String(i===regionalSelection));
         button.setAttribute('aria-controls',desktop.matches ? 'regional-detail' : `regional-panel-${i}`);
-        $(`regional-panel-${i}`).hidden = desktop.matches || i!==selected;
+        $(`regional-panel-${i}`).hidden = desktop.matches || i!==regionalSelection;
       });
-      if (selected>=0) {
-        const card = cards[selected];
+      if (regionalSelection>=0) {
+        const card = cards[regionalSelection];
         $('regional-detail').innerHTML = `<div class="regional-detail-heading"><h3>${esc(card.basket_name)}</h3>${badge(card)}</div>${detail(card)}`;
       }
     };
     buttons.forEach((button,i)=> {
-      button.addEventListener('click',()=>select(!desktop.matches && selected===i ? -1 : i));
+      button.addEventListener('click',()=>select(!desktop.matches && regionalSelection===i ? -1 : i));
       button.addEventListener('keydown',event=> {
         if (!['ArrowUp','ArrowDown','Home','End'].includes(event.key)) return;
         event.preventDefault();
@@ -463,11 +511,20 @@
         buttons[next].focus(); select(next);
       });
     });
-    desktop.addEventListener('change',()=>select(selected<0 && desktop.matches ? 0 : selected));
-    select(0);
+    selectRegional = select;
+    select(regionalSelection);
   }
 
   enhancePrimary();
+  quote.start(row => {
+    renderPrimary(row);
+    renderIndicators();
+    renderLadder();
+    timeline?.requote();
+    refreshLedger?.();
+    refreshRegional?.();
+    $('chart-announcement').textContent = '';
+  });
   const ladderObserver = new ResizeObserver(renderLadder); ladderObserver.observe($('rate-ladder'));
   fetchJSON('/api/series.json').then(payload=> {
     const rows = (Array.isArray(payload) ? payload : Array.isArray(payload?.rows) ? payload.rows : []).filter(row=>row && /^\d{4}-\d{2}-\d{2}$/.test(row.date) && Number.isFinite(Date.parse(`${row.date}T00:00:00Z`))).sort((a,b)=>a.date.localeCompare(b.date));
@@ -482,20 +539,22 @@
       }
       return [...byDay.values()].sort((a,b)=>a.date.localeCompare(b.date));
     }).catch(()=>valid).then(chartRows=> {
-      if (chartRows.length) new Timeline(chartRows);
+      if (chartRows.length) timeline = new Timeline(chartRows);
       else { $('timeline-message').textContent='Timeline unavailable'; $('historyChart').hidden=true; }
     });
-    renderLedger(rows);
-    const primary = $('primary-benchmark');
-    const index = rows.findIndex(row=>row.date===primary.dataset.date);
-    if (index>0 && primary.dataset.publication==='Published' && numeric(rows[index-1].fix)>0 && textNumber(primary.dataset.fix)!==null) {
-      const delta = textNumber(primary.dataset.fix)-rows[index-1].fix;
-      renderPrimaryChange(delta,delta/rows[index-1].fix*100);
+    refreshLedger = renderLedger(rows);
+    const index = valid.findIndex(row=>row.date===primary.dataset.date);
+    if (index > 0) {
+      previous = valid[index-1].fix;
+      renderPrimary(quote.quoteRow(primary.dataset));
     }
   }).catch(()=> {
     $('timeline-message').textContent='Timeline unavailable'; $('historyChart').hidden=true;
     $('recent-days').innerHTML='<p class="empty-message">Daily references unavailable</p>';
     $('recent-days-summary').textContent='History is temporarily unavailable';
   });
-  fetchJSON('/api/regional_market_signals_card.json').then(renderRegional).catch(()=>renderRegional({cards:[]}));
+  fetchJSON('/api/regional_market_signals_card.json').then(payload => {
+    refreshRegional = () => renderRegional(payload);
+    refreshRegional();
+  }).catch(()=>renderRegional({cards:[]}));
 })();

@@ -121,6 +121,14 @@ class HomepageSpreadSparklineTests(unittest.TestCase):
             self.assertIn('<div class="unit-label">IRR per USD</div>', transfer_spread_card)
             self.assertNotIn("-20,350 IRR", transfer_spread_card)
             self.assertIn('aria-label="spread trend sparkline"', transfer_spread_card)
+            # Converting both legs gives a positive spread whose middle point
+            # is the minimum, even though all three canonical spreads are negative.
+            pairs = [(1556000, 1576700), (1572750, 1589400), (1593250, 1613600)]
+            inverse = [1 / street - 1 / transfer for street, transfer in pairs]
+            def y(v):
+                return 3 + 38 * (max(inverse) - v) / (max(inverse) - min(inverse))
+            expected = " ".join(f"{3+107*i:.1f},{y(v):.1f}" for i, v in enumerate(inverse))
+            self.assertIn(f'data-inverse-points="{expected}"', transfer_spread_card)
             self.assertNotIn("History building", transfer_spread_card)
 
 

@@ -5038,17 +5038,31 @@ def display_note_dates(note: str) -> str:
 
 
 SHARE_DESCRIPTIONS = {
-    "index.html": "Daily USD/IRR rates and charts.",
-    "archive.html": "Browse past USD/IRR rates by date.",
-    "fix.html": "Daily USD/IRR benchmark and sources.",
-    "governance.html": "How RialWatch handles revisions.",
-    "methodology.html": "How RialWatch calculates the daily rate.",
-    "status.html": "Sources for the USD/IRR benchmark.",
+    "index.html": "Daily open-market USD/IRR rates in Iranian rials per U.S. dollar. Switch to IRR/USD for dollars per rial.",
+    "archive.html": "Browse daily USD/IRR benchmarks in Iranian rials per U.S. dollar by date.",
+    "fix.html": "Daily USD/IRR benchmark in Iranian rials per U.S. dollar, with sources and the inverse IRR/USD rate.",
+    "governance.html": "How RialWatch handles revisions to the USD/IRR benchmark in Iranian rials per U.S. dollar.",
+    "methodology.html": "How RialWatch calculates USD/IRR in Iranian rials per U.S. dollar and displays IRR/USD in dollars per rial.",
+    "status.html": "Sources for the daily USD/IRR benchmark in Iranian rials per U.S. dollar.",
 }
+
+
+def quote_attributes(computed: Dict[str, Any]) -> str:
+    """Keep original precision for reciprocal rates and reversed percentile bounds."""
+    band = computed.get("band") or {}
+    values = {"fix": computed.get("fix"), "p25": band.get("p25"), "p75": band.get("p75")}
+    return " ".join(f'data-{key}="{parse_number(value) or ""}"' for key, value in values.items())
+
+
+def rate_html(value: Optional[float]) -> str:
+    rate = parse_number(value)
+    return f'<span data-rate="{rate}">{fmt_rate(rate)}</span>' if rate else "N/A"
 
 
 def render_page(templates_dir: Path, page_template: str, title: str, generated_at: str, **kwargs: Any) -> str:
     layout = read_template(templates_dir, "layout.html")
+    if page_template in ("index.html", "fix.html"):
+        kwargs["quote_toggle"] = read_template(templates_dir, "quote-toggle.html").template
     content = read_template(templates_dir, page_template).safe_substitute(**kwargs)
     page_path = "/" if page_template == "index.html" else f"/{Path(page_template).stem}/"
     if page_template == "fix.html":
@@ -5890,7 +5904,9 @@ def publish_home(site_dir: Path, templates_dir: Path, generated_at: str, latest:
 
     def benchmark_value_main(key: str) -> str:
         value = benchmark_value_number(key)
-        return fmt_rate(value) if value is not None else "Unavailable"
+        if key == "emami_gold_coin":
+            return benchmark_value_or_unavailable(key)
+        return rate_html(value) if value is not None else "Unavailable"
 
     indicator_map = latest.get("indicators", {})
     if not isinstance(indicator_map, dict):
@@ -5972,7 +5988,7 @@ def publish_home(site_dir: Path, templates_dir: Path, generated_at: str, latest:
             if key == "street_official_gap_pct":
                 return "Awaiting official quote"
             return "Unavailable"
-        return f"{value:+.1f}%"
+        return f'<span data-gap="{value}">{value:+.1f}%</span>'
 
     sources_map = latest.get("sources", {})
     if not isinstance(sources_map, dict):
@@ -6026,72 +6042,44 @@ def publish_home(site_dir: Path, templates_dir: Path, generated_at: str, latest:
             return context
         return "No valid quote in publication window"
 
-    def benchmark_sparkline_html(key: str) -> str:
-        width = 160.0
-        height = 32.0
-        pad = 3.0
-        baseline_y = height / 2.0
+    def sparkline_html(values: List[float], inverse: List[float], label: str) -> str:
+        reading = label == "mini line chart"
+        width, height = (160, 32) if reading else (220, 44)
+        css = "sparkline-svg" if reading else "indicator-sparkline-svg"
 
-        if latest_day is None:
-            return (
-                f'<svg class="sparkline-svg" viewBox="0 0 {int(width)} {int(height)}" preserveAspectRatio="none" '
-                'role="img" aria-label="mini line chart">'
-                f'<polyline fill="none" stroke="rgba(148,163,184,0.45)" stroke-width="1.5" '
-                f'points="{pad:.1f},{baseline_y:.1f} {width-pad:.1f},{baseline_y:.1f}"></polyline>'
-                "</svg>"
-            )
-        current = benchmark_value_number(key)
-        if current is None:
-            return (
-                f'<svg class="sparkline-svg" viewBox="0 0 {int(width)} {int(height)}" preserveAspectRatio="none" '
-                'role="img" aria-label="mini line chart">'
-                f'<polyline fill="none" stroke="rgba(148,163,184,0.45)" stroke-width="1.5" '
-                f'points="{pad:.1f},{baseline_y:.1f} {width-pad:.1f},{baseline_y:.1f}"></polyline>'
-                "</svg>"
-            )
+        def points(series: List[float]) -> str:
+            high = max(series)
+            span = high - min(series)
+            pairs = []
+            for i, value in enumerate(series):
+                x = 3 + i * (width - 6) / (len(series) - 1)
+                y = 3 + (high - value) / span * (height - 6) if span else height / 2
+                pairs.append(f"{x:.1f},{y:.1f}")
+            return " ".join(pairs)
 
-        history = load_benchmark_fix_history(site_dir, key)
-        by_day: Dict[dt.date, float] = {day: fix for day, fix in history if fix > 0}
-        by_day[latest_day] = current
-        ordered_values = [fix for _day, fix in sorted(by_day.items())][-7:]
-
-        if len(ordered_values) < 2:
-            return (
-                f'<svg class="sparkline-svg" viewBox="0 0 {int(width)} {int(height)}" preserveAspectRatio="none" '
-                'role="img" aria-label="mini line chart">'
-                f'<polyline fill="none" stroke="rgba(148,163,184,0.45)" stroke-width="1.5" '
-                f'points="{pad:.1f},{baseline_y:.1f} {width-pad:.1f},{baseline_y:.1f}"></polyline>'
-                "</svg>"
-            )
-
-        min_val = min(ordered_values)
-        max_val = max(ordered_values)
-        span = max_val - min_val
-
-        points: List[str] = []
-        for idx, value in enumerate(ordered_values):
-            x = pad + (idx * (width - 2 * pad) / (len(ordered_values) - 1))
-            if span <= 0:
-                y = baseline_y
-            else:
-                y = pad + ((max_val - value) / span) * (height - 2 * pad)
-            points.append(f"{x:.1f},{y:.1f}")
-
-        polyline = " ".join(points)
-        fill_points = f"{pad:.1f},{height - pad:.1f} {polyline} {width - pad:.1f},{height - pad:.1f}"
+        line = points(values)
+        alternate = f' data-inverse-points="{points(inverse)}"' if inverse else ""
         return (
-            f'<svg class="sparkline-svg" viewBox="0 0 {int(width)} {int(height)}" preserveAspectRatio="none" '
-            'role="img" aria-label="mini line chart">'
-            f'<polygon points="{fill_points}" fill="rgba(59,130,246,0.12)"></polygon>'
-            f'<polyline fill="none" stroke="#3b82f6" stroke-width="2.2" points="{polyline}"></polyline>'
+            f'<svg class="{css}" viewBox="0 0 {width} {height}" preserveAspectRatio="none" '
+            f'role="img" aria-label="{label}"{alternate}>'
+            f'<polygon points="3,{height-3} {line} {width-3},{height-3}"></polygon>'
+            f'<polyline fill="none" stroke-width="{2.2 if reading else 2.4}" points="{line}"></polyline>'
             "</svg>"
         )
 
-    def indicator_gap_sparkline_html(key: str) -> str:
-        width = 220.0
-        height = 44.0
-        pad = 3.0
+    def benchmark_sparkline_html(key: str) -> str:
+        current = benchmark_value_number(key)
+        if latest_day is None or current is None:
+            return '<span class="text-secondary small">History unavailable</span>'
+        by_day = {day: fix for day, fix in load_benchmark_fix_history(site_dir, key) if fix > 0}
+        by_day[latest_day] = current
+        values = [fix for _day, fix in sorted(by_day.items())][-7:]
+        if len(values) < 2:
+            return '<span class="text-secondary small">History building</span>'
+        inverse = [] if key == "emami_gold_coin" else [1 / v for v in values]
+        return sparkline_html(values, inverse, "mini line chart")
 
+    def indicator_gap_sparkline_html(key: str) -> str:
         current = indicator_value_number(key)
         if latest_day is None or current is None:
             unavailable_text = "History building"
@@ -6099,34 +6087,13 @@ def publish_home(site_dir: Path, templates_dir: Path, generated_at: str, latest:
                 unavailable_text = benchmark_unavailable_context("official") or "Awaiting official quote"
             return f'<div class="text-secondary small">{html_lib.escape(unavailable_text)}</div>'
 
-        history = load_indicator_gap_history(site_dir, key)
-        by_day: Dict[dt.date, float] = {day: value for day, value in history}
+        by_day = dict(load_indicator_gap_history(site_dir, key))
         by_day[latest_day] = current
-        ordered_values = [value for _day, value in sorted(by_day.items())][-14:]
-        if len(ordered_values) < 2:
+        values = [v for _day, v in sorted(by_day.items()) if v > -100][-14:]
+        if len(values) < 2:
             return '<div class="text-secondary small">History building</div>'
-
-        min_val = min(ordered_values)
-        max_val = max(ordered_values)
-        span = max_val - min_val
-        if span <= 0:
-            span = 1.0
-
-        points: List[str] = []
-        for idx, value in enumerate(ordered_values):
-            x = pad + (idx * (width - 2 * pad) / (len(ordered_values) - 1))
-            y = pad + ((max_val - value) / span) * (height - 2 * pad)
-            points.append(f"{x:.1f},{y:.1f}")
-
-        polyline = " ".join(points)
-        fill_points = f"{pad:.1f},{height - pad:.1f} {polyline} {width - pad:.1f},{height - pad:.1f}"
-        return (
-            f'<svg class="indicator-sparkline-svg" viewBox="0 0 {int(width)} {int(height)}" preserveAspectRatio="none" '
-            'role="img" aria-label="gap trend sparkline">'
-            f'<polygon points="{fill_points}" fill="rgba(59,130,246,0.18)"></polygon>'
-            f'<polyline fill="none" stroke="#60a5fa" stroke-width="2.4" points="{polyline}"></polyline>'
-            "</svg>"
-        )
+        # A gap g represents a ratio of 1 + g/100. Invert the ratio, then take the gap.
+        return sparkline_html(values, [-100 * g / (100 + g) for g in values], "gap trend sparkline")
 
     def spread_value_or_unavailable(base: Optional[float], peer: Optional[float]) -> str:
         if base is None or peer is None:
@@ -6137,64 +6104,21 @@ def publish_home(site_dir: Path, templates_dir: Path, generated_at: str, latest:
             return "Unavailable"
         return f"{base - peer:+,.0f}"
 
-    def spread_value_number(base: Optional[float], peer: Optional[float]) -> Optional[float]:
-        if base is None or peer is None:
-            return None
-        return base - peer
-
-    def derived_spread_sparkline_html(peer_key: str, current_spread: Optional[float]) -> str:
-        width = 220.0
-        height = 44.0
-        pad = 3.0
-
-        if latest_day is None or current_spread is None:
+    def derived_spread_sparkline_html(peer_key: str, peer: Optional[float]) -> str:
+        if latest_day is None or street is None or peer is None:
             if peer_key == "official":
                 context = benchmark_unavailable_context("official") or "Awaiting official quote"
                 return f'<div class="text-secondary small">{html_lib.escape(context)}</div>'
             return '<div class="text-secondary small">History building</div>'
 
-        street_history = load_benchmark_fix_history(site_dir, "open_market")
-        peer_history = load_benchmark_fix_history(site_dir, peer_key)
-        if not street_history or not peer_history:
+        streets = dict(load_benchmark_fix_history(site_dir, "open_market"))
+        peers = dict(load_benchmark_fix_history(site_dir, peer_key))
+        streets[latest_day], peers[latest_day] = street, peer
+        days = sorted(streets.keys() & peers.keys())[-14:]
+        pairs = [(streets[d], peers[d]) for d in days if streets[d] > 0 and peers[d] > 0]
+        if len(pairs) < 2:
             return '<div class="text-secondary small">History building</div>'
-
-        street_by_day = {day: value for day, value in street_history}
-        peer_by_day = {day: value for day, value in peer_history}
-        common_days = sorted(set(street_by_day) & set(peer_by_day))
-        if not common_days:
-            return '<div class="text-secondary small">History building</div>'
-
-        by_day: Dict[dt.date, float] = {}
-        for day in common_days:
-            spread = street_by_day.get(day, 0.0) - peer_by_day.get(day, 0.0)
-            by_day[day] = spread
-        by_day[latest_day] = current_spread
-
-        ordered_values = [value for _day, value in sorted(by_day.items())][-14:]
-        if len(ordered_values) < 2:
-            return '<div class="text-secondary small">History building</div>'
-
-        min_val = min(ordered_values)
-        max_val = max(ordered_values)
-        span = max_val - min_val
-        if span <= 0:
-            span = 1.0
-
-        points: List[str] = []
-        for idx, value in enumerate(ordered_values):
-            x = pad + (idx * (width - 2 * pad) / (len(ordered_values) - 1))
-            y = pad + ((max_val - value) / span) * (height - 2 * pad)
-            points.append(f"{x:.1f},{y:.1f}")
-
-        polyline = " ".join(points)
-        fill_points = f"{pad:.1f},{height - pad:.1f} {polyline} {width - pad:.1f},{height - pad:.1f}"
-        return (
-            f'<svg class="indicator-sparkline-svg" viewBox="0 0 {int(width)} {int(height)}" preserveAspectRatio="none" '
-            'role="img" aria-label="spread trend sparkline">'
-            f'<polygon points="{fill_points}" fill="rgba(59,130,246,0.18)"></polygon>'
-            f'<polyline fill="none" stroke="#60a5fa" stroke-width="2.4" points="{polyline}"></polyline>'
-            "</svg>"
-        )
+        return sparkline_html([a - b for a, b in pairs], [1 / a - 1 / b for a, b in pairs], "spread trend sparkline")
 
     publication_selection = latest.get("publication_selection") or {}
     if not isinstance(publication_selection, dict):
@@ -6211,16 +6135,16 @@ def publish_home(site_dir: Path, templates_dir: Path, generated_at: str, latest:
         delta_meta = compute_previous_day_delta_metadata(site_dir, latest_day, street)
         delta_vs_previous_day = parse_float(delta_meta.get("delta_vs_previous_day"))
         delta_pct_vs_previous_day = parse_float(delta_meta.get("delta_pct_vs_previous_day"))
-    if delta_vs_previous_day is not None and delta_pct_vs_previous_day is not None:
+    if street and delta_vs_previous_day is not None and delta_pct_vs_previous_day is not None:
         prior_day_change_text = (
             f'{delta_vs_previous_day:+,.0f} <span class="inline-unit-label">IRR per USD</span> '
             f"({delta_pct_vs_previous_day:+.1f}%)"
         )
 
-    def comparison_value_text(value: Optional[float], unit_label: str = "IRR per USD") -> str:
+    def comparison_value_text(value: Optional[float]) -> str:
         if value is None:
             return "Unavailable"
-        return f'{fmt_rate(value)} <span class="inline-unit-label">{html_lib.escape(unit_label)}</span>'
+        return f'{rate_html(value)} <span class="inline-unit-label" data-quote-unit>IRR per USD</span>'
 
     withhold_reason_text = ""
     if withheld:
@@ -6247,20 +6171,26 @@ def publish_home(site_dir: Path, templates_dir: Path, generated_at: str, latest:
             )
             intraday_pulse_html = (
                 '<div class="text-secondary small mt-2">'
-                f'Latest intraday pulse: <span class="fw-semibold">{fmt_rate(intraday_pulse_value)}</span> IRR per USD'
+                f'Latest intraday pulse: <span class="fw-semibold">{rate_html(intraday_pulse_value)}</span> <span data-quote-unit>IRR per USD</span>'
                 "</div>"
                 '<div class="text-secondary small mt-1">'
                 f'Observed {html_lib.escape(pulse_time_text)}; {html_lib.escape(pulse_scope)}; not official daily fix'
                 "</div>"
             )
 
+    def primary_rate_html(value: Optional[float], candidate: bool = False) -> str:
+        style = "primary-rate-value primary-rate-value-candidate" if candidate else "primary-rate-value"
+        return (
+            f'<div class="primary-value-row mb-1"><div class="{style}">{rate_html(value)}</div>'
+            '<div class="primary-rate-unit"><span data-quote-unit>IRR per USD</span> <span data-million></span></div></div>'
+        )
+
     if status_upper == "WITHHOLD":
         if fix is None and last_valid_public_fix is not None:
             primary_value_html = (
                 '<div class="text-warning fw-bold mb-1">WITHHELD TODAY</div>'
                 '<div class="h5 mb-1">Last valid official</div>'
-                f'<div class="primary-value-row mb-1"><div class="primary-rate-value primary-rate-value-candidate">{fmt_rate(last_valid_public_fix)}</div>'
-                '<div class="primary-rate-unit">IRR per USD</div></div>'
+                + primary_rate_html(last_valid_public_fix, candidate=True)
             )
             last_valid_note = (
                 f'<div class="text-secondary small mt-1">Last valid daily fix: {display_date(dt.date.fromisoformat(last_valid_public_date))}</div>'
@@ -6271,8 +6201,7 @@ def publish_home(site_dir: Path, templates_dir: Path, generated_at: str, latest:
             primary_value_html = (
                 '<div class="text-warning fw-bold mb-1">WITHHELD</div>'
                 '<div class="h5 mb-1">Candidate value</div>'
-                f'<div class="primary-value-row mb-1"><div class="primary-rate-value primary-rate-value-candidate">{fmt_rate(fix)}</div>'
-                '<div class="primary-rate-unit">IRR per USD</div></div>'
+                + primary_rate_html(fix, candidate=True)
             )
             last_valid_note = ""
         primary_reason_html = ""
@@ -6281,21 +6210,18 @@ def publish_home(site_dir: Path, templates_dir: Path, generated_at: str, latest:
         primary_reason_html += last_valid_note
         primary_reason_html += intraday_pulse_html
     else:
-        primary_value_html = (
-            f'<div class="primary-value-row mb-1"><div class="primary-rate-value">{fmt_rate(fix)}</div>'
-            '<div class="primary-rate-unit">IRR per USD</div></div>'
-        )
+        primary_value_html = primary_rate_html(fix)
         primary_reason_html = ""
 
     official_gap_available = indicator_value_number("street_official_gap_pct") is not None
     official_gap_note = (
-        "Premium to official market"
+        "Street vs. official commercial"
         if official_gap_available
         else (benchmark_unavailable_context("official") or "Gap resumes when a fresh official quote is available")
     )
     official_spread_available = street is not None and official is not None
     official_spread_note = (
-        "Street minus official (absolute spread)"
+        "Street minus official"
         if official_spread_available
         else (benchmark_unavailable_context("official") or "Spread resumes when a fresh official quote is available")
     )
@@ -6306,6 +6232,8 @@ def publish_home(site_dir: Path, templates_dir: Path, generated_at: str, latest:
         title="USD/IRR Dashboard",
         generated_at=generated_at,
         dashboard_release=generated_at,
+        quote_attributes=quote_attributes(c),
+        previous_rate=street - delta_vs_previous_day if street and delta_vs_previous_day is not None else "",
         date=latest.get("date", "N/A"),
         as_of=latest.get("as_of", "N/A"),
         fix=fmt_rate(fix),
@@ -6345,17 +6273,17 @@ def publish_home(site_dir: Path, templates_dir: Path, generated_at: str, latest:
         street_official_peer_value=comparison_value_text(official),
         street_official_gap_sparkline=indicator_gap_sparkline_html("street_official_gap_pct"),
         street_transfer_gap_value=indicator_value_or_unavailable("street_transfer_gap_pct"),
-        street_transfer_gap_note="Premium/discount to transfer market",
+        street_transfer_gap_note="Street vs. regional transfer",
         street_transfer_street_value=comparison_value_text(street),
         street_transfer_peer_value=comparison_value_text(transfer),
         street_transfer_gap_sparkline=indicator_gap_sparkline_html("street_transfer_gap_pct"),
         street_crypto_gap_value=indicator_value_or_unavailable("street_crypto_gap_pct"),
-        street_crypto_gap_note="Premium/discount to crypto market",
+        street_crypto_gap_note="Crypto vs. street",
         street_crypto_street_value=comparison_value_text(street),
         street_crypto_peer_value=comparison_value_text(crypto),
         street_crypto_gap_sparkline=indicator_gap_sparkline_html("street_crypto_gap_pct"),
         street_gold_gap_value=indicator_value_or_unavailable("street_gold_gap_pct"),
-        street_gold_gap_note=f"Assumes gold at ${gold_usd_per_oz:,.0f}/oz; not a live gold quote" if gold_usd_per_oz else "Gold basis unavailable",
+        street_gold_gap_note=f"Gold price assumption of ${gold_usd_per_oz:,.0f}/oz. No live gold quote." if gold_usd_per_oz else "Gold basis unavailable",
         street_gold_street_value=comparison_value_text(street),
         street_gold_peer_value=comparison_value_text(gold_implied_fx),
         street_gold_gap_sparkline=indicator_gap_sparkline_html("street_gold_gap_pct"),
@@ -6366,15 +6294,15 @@ def publish_home(site_dir: Path, templates_dir: Path, generated_at: str, latest:
         street_official_spread_note=official_spread_note,
         street_official_spread_street_value=comparison_value_text(street),
         street_official_spread_peer_value=comparison_value_text(official),
-        street_official_spread_sparkline=derived_spread_sparkline_html("official", spread_value_number(street, official)),
+        street_official_spread_sparkline=derived_spread_sparkline_html("official", official),
         street_transfer_spread_value=spread_value_or_unavailable(street, transfer),
         street_transfer_spread_unit_html=(
             '<div class="unit-label">IRR per USD</div>' if street is not None and transfer is not None else ""
         ),
-        street_transfer_spread_note="Street minus transfer (absolute spread)",
+        street_transfer_spread_note="Street minus transfer",
         street_transfer_spread_street_value=comparison_value_text(street),
         street_transfer_spread_peer_value=comparison_value_text(transfer),
-        street_transfer_spread_sparkline=derived_spread_sparkline_html("regional_transfer", spread_value_number(street, transfer)),
+        street_transfer_spread_sparkline=derived_spread_sparkline_html("regional_transfer", transfer),
     )
     write_text(site_dir / "index.html", html)
 
@@ -6406,9 +6334,10 @@ def publish_daily_fix_page(site_dir: Path, templates_dir: Path, generated_at: st
         date_display=day_display,
         rate_label="Candidate Rate" if c.get("withheld") and parse_number(c.get("fix")) is not None else "Daily Fix",
         observation_note=f"Observed {display_timestamp(observation)}" if observation else f"As of {as_of}",
-        fix=fmt_rate(c.get("fix")),
+        quote_attributes=quote_attributes(c),
+        fix=rate_html(c.get("fix")),
         fix_unit_html=(
-            '<div class="unit-label metric-unit">IRR per USD</div>' if parse_number(c.get("fix")) is not None else ""
+            '<div class="unit-label metric-unit"><span data-quote-unit>IRR per USD</span> <span data-million></span></div>' if parse_number(c.get("fix")) is not None else ""
         ),
         p25=fmt_rate(c.get("band", {}).get("p25")),
         p75=fmt_rate(c.get("band", {}).get("p75")),
@@ -6463,7 +6392,7 @@ def render_source_table(daily: Dict[str, Any]) -> str:
         rows.append(
             "<tr>"
             f"<td>{html_lib.escape(source)}</td>"
-            f"<td>{fmt_rate(median_val)}</td>"
+            f"<td>{rate_html(median_val)}</td>"
             f"<td>{ok_count}/{total_count}</td>"
             f"<td>{html_lib.escape(display_note_dates(note))}</td>"
             "</tr>"

@@ -76,7 +76,7 @@ window will be met. Every actual release now has its own public-content check.
 After PR #15 merged, [collection](https://github.com/KevinMehrabi/rialwatch/actions/runs/45472311651)
 succeeded and automatically triggered [publication](https://github.com/KevinMehrabi/rialwatch/actions/runs/45472513979).
 Both guardrail passes succeeded with the expected missing-window warnings. The
-November 24 reference was published at 2,842,000 IRR/USD from the 19:38:53 UTC
+November 24 reference was published at 2,842,000 IRR per USD from the 19:38:53 UTC
 observation. All 1,120 pre-existing immutable observation/publication records
 retained identical Git blob hashes; one observation and one daily fix were added.
 

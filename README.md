@@ -1,6 +1,6 @@
 # RialWatch: USD/IRR Open Market Reference
 
-Static daily USD/IRR reference site with an institutional dashboard UI and deterministic Python publishing pipeline.
+RialWatch quotes USD/IRR in Iranian rials per U.S. dollar. The dashboard and daily reference pages also show IRR/USD, the reciprocal in U.S. dollars per Iranian rial. The browser remembers the selected pair. Rate fields in the benchmark feeds and daily JSON remain in IRR per USD.
 
 ## Architecture
 

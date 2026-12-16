@@ -21,7 +21,7 @@ establish the internal GitHub root cause.
 
 [Deployment 45664384640](https://github.com/KevinMehrabi/rialwatch/actions/runs/45664384640)
 subsequently succeeded at 17:24 UTC. At investigation, the live manifest named that
-run, and the November 25 reference was 2,922,000 IRR/USD. The email correctly
+run, and the November 25 reference was 2,922,000 IRR per USD. The email correctly
 reported an earlier failed update; it did not mean the site remained down.
 
 ## Correction

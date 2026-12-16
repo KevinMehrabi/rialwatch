@@ -1,14 +1,15 @@
-<div class="mb-3">
+<div class="primary-heading mb-3">
   <h1 class="page-title">Daily Reference · $date_display</h1>
+  ${quote_toggle}
 </div>
 
 <div class="terminal-grid">
-  <section class="card span-8">
+  <section class="card span-8" id="daily-quote" ${quote_attributes}>
     <div class="card-body">
       <div class="d-flex justify-content-between align-items-start mb-3">
         <div>
           <div class="text-secondary text-uppercase small">$rate_label</div>
-          <div class="value-row">
+          <div class="value-row" aria-live="polite" aria-atomic="true">
             <div class="metric-value">$fix</div>
             $fix_unit_html
           </div>
@@ -21,11 +22,11 @@
       <div class="row g-3">
         <div class="col-md-4">
           <div class="text-secondary text-uppercase small">Band</div>
-          <div class="fw-semibold">$p25 - $p75</div>
+          <div class="fw-semibold" data-quote-band>$p25 – $p75</div>
         </div>
         <div class="col-md-4">
           <div class="text-secondary text-uppercase small">Dispersion</div>
-          <div class="fw-semibold">$dispersion</div>
+          <div class="fw-semibold" id="daily-dispersion">$dispersion</div>
         </div>
       </div>
     </div>
@@ -34,7 +35,7 @@
   <section class="card span-4">
     <div class="card-body">
       <h3 class="card-title">Daily JSON</h3>
-      <a href="/fix/$date.json">Download Data</a>
+      <a href="/fix/$date.json">Download Data</a> · IRR per USD
     </div>
   </section>
 
@@ -42,11 +43,11 @@
     <div class="card-body">
       <h3 class="card-title">Source Summary</h3>
       <div class="table-responsive">
-        <table class="table table-sm table-vcenter">
+        <table class="table table-sm table-vcenter source-summary">
           <thead>
             <tr>
               <th>Source</th>
-              <th>Median</th>
+              <th>Median <span data-quote-unit>IRR per USD</span></th>
               <th>Valid Samples</th>
               <th>Note</th>
             </tr>
