@@ -63,6 +63,28 @@ class HomepageRegionalMarketSectionTests(unittest.TestCase):
         self.assertNotIn('fonts.googleapis.com', shell)
         self.assertNotIn('chartjs-plugin-zoom', shell)
 
+    def test_shared_preview_uses_a_wide_image_and_preserves_each_permalink(self) -> None:
+        image = "assets/rialwatch-preview.jpg"
+        self.assertTrue((ROOT / image).is_file())
+        for template, path in (
+            ("index.html", "/"), ("status.html", "/status/"), ("archive.html", "/archive/"),
+            ("methodology.html", "/methodology/"), ("governance.html", "/governance/"),
+            ("fix.html", "/fix/2026-02-05/"),
+        ):
+            with self.subTest(template=template):
+                page = pipeline.render_page(ROOT / "templates", template, "Test", "2026-02-05T14:20:00Z",
+                                            date="2026-02-05")
+                head = page.split("</head>")[0]
+                self.assertIn(f'property="og:url" content="https://rialwatch.com{path}"', head)
+                self.assertIn('property="og:title" content="Test"', head)
+                self.assertEqual(head.count('property="og:image"'), 1)
+                self.assertIn(f'property="og:image" content="https://rialwatch.com/{image}"', head)
+                self.assertIn('property="og:image:width" content="1200"', head)
+                self.assertIn('property="og:image:height" content="600"', head)
+                self.assertIn('name="twitter:card" content="summary_large_image"', head)
+                self.assertIn(f'name="twitter:image" content="https://rialwatch.com/{image}"', head)
+                self.assertNotIn('${', head)
+
     def test_reading_timestamps_preserve_quote_and_collection_dates(self) -> None:
         latest = {
             "date": "2026-02-05", "as_of": "2026-02-05T14:20:00Z",

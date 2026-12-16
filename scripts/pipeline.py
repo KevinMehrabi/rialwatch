@@ -5037,11 +5037,27 @@ def display_note_dates(note: str) -> str:
     return re.sub(r"\b\d{4}-\d{2}-\d{2}(?:T\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?(?:Z|[+-]\d{2}:?\d{2})?)?\b", replace, note)
 
 
+SHARE_DESCRIPTIONS = {
+    "index.html": "Daily Iranian rial rates and charts.",
+    "archive.html": "Browse past USD/IRR rates by date.",
+    "fix.html": "Daily USD/IRR benchmark and sources.",
+    "governance.html": "How RialWatch handles revisions.",
+    "methodology.html": "How RialWatch calculates the daily rate.",
+    "status.html": "Sources for the USD/IRR benchmark.",
+}
+
+
 def render_page(templates_dir: Path, page_template: str, title: str, generated_at: str, **kwargs: Any) -> str:
     layout = read_template(templates_dir, "layout.html")
     content = read_template(templates_dir, page_template).safe_substitute(**kwargs)
-    return layout.safe_substitute(title=title, content=content, generated_at=generated_at,
-                                  generated_at_display=display_timestamp(generated_at))
+    page_path = "/" if page_template == "index.html" else f"/{Path(page_template).stem}/"
+    if page_template == "fix.html":
+        page_path += f"{kwargs['date']}/"
+    return layout.safe_substitute(
+        title=html_lib.escape(title), content=content, generated_at=generated_at,
+        generated_at_display=display_timestamp(generated_at), page_path=html_lib.escape(page_path),
+        share_description=html_lib.escape(SHARE_DESCRIPTIONS[page_template]),
+    )
 
 
 def publish_methodology(site_dir: Path, templates_dir: Path, generated_at: str) -> None:

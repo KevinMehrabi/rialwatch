@@ -23,6 +23,7 @@ OPTIONAL_FILES = (
     "api/regional_market_signals_card.json",
     "assets/js/home-dashboard.js",
     "assets/css/dashboard.css",
+    "assets/rialwatch-preview.jpg",
 )
 
 
