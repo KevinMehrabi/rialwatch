@@ -12,36 +12,41 @@ function embed(file, type) {
 async function render() {
   const browser = await chromium.launch();
   try {
-    const page = await browser.newPage({ viewport: { width: 1200, height: 600 } });
+    const page = await browser.newPage({ viewport: { width: 1600, height: 320 } });
     await page.setContent(`<!doctype html>
       <style>
         @font-face { font-family: Fraunces; src: url("${embed('fonts/fraunces-latin.woff2', 'font/woff2')}"); font-weight: 600 700; }
         @font-face { font-family: Plex; src: url("${embed('fonts/ibm-plex-sans-latin.woff2', 'font/woff2')}"); font-weight: 400 700; }
         body {
-          margin: 0; height: 100vh; display: grid; place-content: center; justify-items: center;
-          background: radial-gradient(ellipse at 50% 15%, #143a31, #0a241e 50%, #071812);
+          margin: 0; height: 100vh; padding-inline: 80px; display: grid;
+          grid-template-columns: 1fr 720px 1fr; place-items: center; white-space: nowrap;
+          background: radial-gradient(ellipse at 45% 0%, #143a31, #0a241e 68%, #071812);
           color: #fbf8ea;
         }
-        canvas { position: absolute; inset: 0; z-index: -1; opacity: .82; }
+        canvas { position: absolute; inset: 0; z-index: -1; opacity: .75; }
         .coin {
-          width: 190px; height: 190px; margin-bottom: 22px;
+          width: 200px; height: 200px;
           mask: url("${embed('rwicon_white.svg', 'image/svg+xml')}") no-repeat center / contain;
           background: linear-gradient(145deg, #edb962 10%, #ffe6a3 44%, #e6ab4d 90%);
         }
-        .brand { font: 700 124px/1.05 Fraunces; letter-spacing: -.8px; }
-        .subtitle { font: 500 47px/1.25 Plex; letter-spacing: 1px; color: #a3e3ce; margin-top: 6px; }
+        .brand {
+          justify-self: stretch; text-align: center; border-inline: 2px solid #ffdc9160;
+          font: 700 120px/84px Fraunces; letter-spacing: -.01em;
+        }
+        .pair { font: 600 72px/1 Plex; color: #a3e3ce; }
       </style>
-      <canvas width="1200" height="600"></canvas>
+      <canvas width="1600" height="320"></canvas>
       <div class="coin"></div>
-      <div class="brand">RialWatch</div>
-      <div class="subtitle">Iranian Rial Benchmark</div>`);
+      <div class="brand"><span>RialWatch</span></div>
+      <div class="pair">USD/IRR</div>`);
 
     await page.evaluate(async () => {
       await document.fonts.ready;
-      // Keep the lettering and coin inside the centered square some clients crop to.
-      for (const item of document.querySelectorAll('div')) {
-        const bounds = item.getBoundingClientRect();
-        if (bounds.left < 320 || bounds.right > 880) throw new Error('Preview exceeds the safe area');
+      // Keep the entire name inside a centered 16:9 crop.
+      const name = document.querySelector('.brand span').getBoundingClientRect();
+      const inset = (innerWidth - innerHeight * 16 / 9) / 2;
+      if (name.left < inset || name.right > innerWidth - inset) {
+        throw new Error('RialWatch would be clipped in a landscape preview');
       }
 
       // Overlapping twelve-lobed curves form the banknote rosettes at either edge.
@@ -63,17 +68,13 @@ async function render() {
         }
         ctx.stroke();
       }
-      for (const x of [0, 1200]) {
-        ctx.setTransform(1, 0, 0, 1, x, 300);
+      for (const x of [-210, ctx.canvas.width + 210]) {
+        ctx.setTransform(1, 0, 0, 1, x, ctx.canvas.height / 2);
         rosette(223, 58, 15, '#53c3a06d', 1.45);
         rosette(202, 32, 11, '#64dab84a', 1.3, halfPetal);
-        rosette(145, 50, 10, '#64dab845', 1.3);
-        rosette(128, 28, 10, '#edc37580', 1.3, halfPetal);
-        rosette(76, 39, 10, '#52e3b664', 1.2);
-        rosette(44, 25, 7, '#edc37575', 1.15, halfPetal);
       }
     });
-    await page.screenshot({ path: path.join(assets, 'rialwatch-preview.jpg'), quality: 93 });
+    await page.screenshot({ path: path.join(assets, 'rialwatch-banner.jpg'), quality: 93 });
   } finally {
     await browser.close();
   }

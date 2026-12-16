@@ -64,7 +64,7 @@ class HomepageRegionalMarketSectionTests(unittest.TestCase):
         self.assertNotIn('chartjs-plugin-zoom', shell)
 
     def test_shared_preview_uses_a_wide_image_and_preserves_each_permalink(self) -> None:
-        image = "assets/rialwatch-preview.jpg"
+        image = "assets/rialwatch-banner.jpg"
         self.assertTrue((ROOT / image).is_file())
         for template, path in (
             ("index.html", "/"), ("status.html", "/status/"), ("archive.html", "/archive/"),
@@ -76,11 +76,14 @@ class HomepageRegionalMarketSectionTests(unittest.TestCase):
                                             date="2026-02-05")
                 head = page.split("</head>")[0]
                 self.assertIn(f'property="og:url" content="https://rialwatch.com{path}"', head)
-                self.assertIn('property="og:title" content="Test"', head)
+                share_title = "Iranian Rial Benchmark" if path == "/" else "Test"
+                self.assertIn('<title>Test — RialWatch</title>', head)
+                self.assertIn(f'property="og:title" content="{share_title}"', head)
+                self.assertIn(f'name="twitter:title" content="{share_title}"', head)
                 self.assertEqual(head.count('property="og:image"'), 1)
                 self.assertIn(f'property="og:image" content="https://rialwatch.com/{image}"', head)
-                self.assertIn('property="og:image:width" content="1200"', head)
-                self.assertIn('property="og:image:height" content="600"', head)
+                self.assertIn('property="og:image:width" content="1600"', head)
+                self.assertIn('property="og:image:height" content="320"', head)
                 self.assertIn('name="twitter:card" content="summary_large_image"', head)
                 self.assertIn(f'name="twitter:image" content="https://rialwatch.com/{image}"', head)
                 self.assertNotIn('${', head)
