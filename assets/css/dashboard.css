@@ -74,7 +74,7 @@ p { margin:0 0 12px; }
 .benchmark-details { display:grid; gap:14px; }
 .benchmark-details .benchmark-age { grid-column:1/-1; }
 .section-heading .section-as-of { font-size:11px; margin-top:6px; }
-.primary-heading { display:flex; justify-content:space-between; align-items:flex-start; gap:8px; }
+.primary-heading { display:flex; justify-content:space-between; flex-wrap:wrap; align-items:center; gap:8px; }
 .primary-heading h2 { font-size:14px; font-weight:600; margin-top:3px; }
 .primary-value-row { display:flex; flex-direction:column; gap:4px; }
 .primary-rate-value { font:600 clamp(38px,12vw,48px)/1.02 Fraunces,Georgia,serif; color:var(--strong); white-space:nowrap; }
@@ -167,11 +167,10 @@ p { margin:0 0 12px; }
 .unit-label,.inline-unit-label { font-size:11px; font-weight:400; color:var(--mut); }
 .readings-and-signals { display:grid; gap:16px; }
 .readings-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
-.reading-card { padding:14px; display:flex; flex-direction:column; }
+.reading-card { container-type:inline-size; padding:14px; display:flex; flex-direction:column; }
 .reading-card h3 { font-size:13px; font-weight:700; }
 .reading-card p { font-size:11px; color:var(--mut); margin:8px 0 12px; flex-grow:1; }
-.reading-value { font:600 clamp(17px,5.5vw,22px)/1.15 Fraunces,Georgia,serif; color:var(--strong); overflow-wrap:anywhere; }
-.reading-card:last-child .reading-value { font-size:clamp(16px,5.1vw,22px); }
+.reading-value { font:600 min(26px,13cqi)/1.15 Fraunces,Georgia,serif; color:var(--strong); overflow-wrap:anywhere; }
 .reading-meta { color:var(--mut); font-size:10px; padding-top:10px; border-top:1px solid var(--dv); margin-top:12px; }
 .reading-sparkline { margin-top:6px; }
 .sparkline-svg { display:block; height:24px; width:100%; }
@@ -264,7 +263,7 @@ p { margin:0 0 12px; }
   .indicators-grid { grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr)); gap:16px; }
   .indicator-card { padding:20px; }.indicator-card h3 { font-size:15px; }.indicator-note { font-size:12px; }.indicator-value-main { font-size:40px; }
   .indicator-sparkline { width:150px; flex-basis:150px; }.indicator-sparkline-svg { height:48px; }.indicator-description { font-size:12px; }.indicator-compare { font-size:12px; }
-  .readings-and-signals { grid-template-columns:1fr 1fr; gap:24px; }.readings-grid { gap:16px; }.reading-card { padding:18px; }.reading-card h3 { font-size:14px; }.reading-card p { font-size:12px; }.reading-value,.reading-card:last-child .reading-value { font-size:28px; }.reading-meta { font-size:11px; }
+  .readings-and-signals { grid-template-columns:1fr 1fr; gap:24px; }.readings-grid { gap:16px; }.reading-card { padding:18px; }.reading-card h3 { font-size:14px; }.reading-card p { font-size:12px; }.reading-meta { font-size:11px; }
   .regional-layout { grid-template-columns:minmax(0,1.35fr) minmax(300px,1fr); gap:20px; }
   .regional-list { padding:16px; }.regional-list-heading { font-size:11px; }
   .regional-row { grid-template-columns:minmax(86px,1.1fr) minmax(65px,1fr) 57px minmax(95px,1fr) 76px; grid-template-areas:'name bar spread badge rate'; min-height:56px; gap:8px; padding:8px; border-radius:8px; border-bottom:0; }
@@ -279,3 +278,56 @@ p { margin:0 0 12px; }
   .regional-layout { grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); }
 }
 @media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation:none !important; transition:none !important; scroll-behavior:auto !important; }.chart-pulse { display:none; } }
+
+/* Quote direction is shared by the dashboard and daily references. */
+.quote-toggle { display:inline-flex; align-items:stretch; padding:3px; border:1px solid var(--bd); border-radius:10px; background:var(--bg); }
+.quote-toggle button { min-height:36px; padding:0 14px; background:transparent; color:var(--mut); border:1px solid transparent; border-radius:7px; font-size:13px; font-weight:600; transition:background-color .15s, color .15s; }
+.quote-toggle button:hover { color:var(--strong); background:var(--s2); }
+.quote-toggle button[aria-pressed='true'] { color:var(--acc); background:var(--acc-t); border-color:var(--acc); }
+[data-theme='light'] .quote-toggle button[aria-pressed='true'] { color:#075e52; }
+.quote-toggle button:focus-visible { position:relative; z-index:1; }
+.indicator-compare [data-rate] { color:var(--strong); }
+[data-million] { white-space:nowrap; }
+@media (min-width:390px) {
+  [data-million]:not(:empty)::before { content:'· '; }
+}
+html[data-pair='IRR/USD'] .primary-rate-value { font-size:clamp(26px,8.45vw,60px); }
+html[data-pair='IRR/USD'] .metric-value { font-size:clamp(24px,8vw,36px); }
+html[data-pair='IRR/USD'] .indicator-card:has([data-spread-peer]) .indicator-value-main { font-size:clamp(18px,6vw,23px); }
+html[data-pair='IRR/USD'] .reading-card .reading-value:has([data-rate]) { font-size:min(24px,11.2cqi); }
+[data-quote-unit], .readout-unit { white-space:nowrap; }
+#daily-quote [data-quote-band] { font-size:clamp(13px,4vw,15px); }
+#daily-quote .col-md-4:first-child { width:min(100%,320px); }
+#daily-quote .col-md-4:last-child { width:auto; }
+html[data-pair='IRR/USD'] .regional-row { column-gap:6px; }
+html[data-pair='IRR/USD'] .diagnostic-value { font-size:clamp(13px,4vw,17px); }
+@media (min-width:900px) {
+  html[data-pair='IRR/USD'] .regional-row { grid-template-columns:minmax(75px,1.1fr) minmax(45px,1fr) 57px minmax(95px,1fr) 97px; }
+}
+@media (max-width:480px) {
+  .quote-toggle button { padding:0 7px; font-size:12px; }
+  html[data-pair='IRR/USD'] .chart-readout { align-items:flex-start; flex-direction:column; }
+  html[data-pair='IRR/USD'] .readout-comparison { text-align:left; }
+  html[data-pair='IRR/USD'] .readout-unit { display:inline; }
+  html[data-pair='IRR/USD'] .ledger-table td { font-size:clamp(10px,3vw,13px); }
+  html[data-pair='IRR/USD'] .ledger-change { font-size:clamp(9px,2.8vw,12px); }
+}
+@media (max-width:389px) {
+  .quote-toggle { flex:1 0 100%; }
+  .quote-toggle button { flex:1; }
+  .readings-grid { grid-template-columns:1fr; }
+  .primary-rate-unit,.metric-unit { display:flex; flex-direction:column; gap:2px; }
+  .readout-value { display:flex; align-items:baseline; flex-wrap:wrap; }
+  .readout-unit { margin-left:0; padding-right:4px; }
+  .readout-value #readout-value { margin-right:6px; }
+  .history-range-presets { gap:4px; }
+  .history-range-presets button { padding:6px 6px; }
+  html[data-pair='IRR/USD'] .reading-card .reading-value:has([data-rate]) { font-size:20px; }
+}
+@media (max-width:600px) {
+  .source-summary th,.source-summary td { padding:8px 6px; font-size:12px; }
+  .source-summary td:first-child { max-width:116px; overflow-wrap:anywhere; }
+  .source-summary th:nth-child(2) { min-width:122px; white-space:nowrap; }
+  .source-summary th:nth-child(2) span { display:block; }
+  .source-summary td:nth-child(2) { white-space:nowrap; }
+}

@@ -22,6 +22,7 @@ OPTIONAL_FILES = (
     "api/intraday/latest.json",
     "api/regional_market_signals_card.json",
     "assets/js/home-dashboard.js",
+    "assets/js/quote-direction.js",
     "assets/css/dashboard.css",
     "assets/rialwatch-banner.jpg",
 )

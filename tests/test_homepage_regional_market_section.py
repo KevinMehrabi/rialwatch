@@ -88,6 +88,36 @@ class HomepageRegionalMarketSectionTests(unittest.TestCase):
                 self.assertIn('name="twitter:card" content="summary_large_image"', head)
                 self.assertIn(f'name="twitter:image" content="{image_url}"', head)
                 self.assertNotIn('${', head)
+                # Search snippets and both social previews describe the same canonical quote.
+                descriptions = re.findall(r'<meta (?:name|property)="(?:og:|twitter:)?description" content="([^"]+)"', head)
+                self.assertEqual(len(descriptions), 3)
+                self.assertEqual(len(set(descriptions)), 1)
+                self.assertIn("USD/IRR", descriptions[0])
+                self.assertIn("Iranian rials per U.S. dollar", descriptions[0])
+                self.assertEqual(head.count('image:alt" content="RialWatch — USD/IRR"'), 2)
+                if template in ("index.html", "fix.html"):
+                    self.assertIn('data-pair="USD/IRR" aria-pressed="true"', page)
+                    self.assertIn('data-pair="IRR/USD" aria-pressed="false"', page)
+                    self.assertIn("IRR/USD", descriptions[0])
+                else:
+                    self.assertNotIn('class="quote-toggle"', page)
+
+    def test_daily_page_retains_raw_precision_and_identifies_download_units(self) -> None:
+        day = "2026-12-15"
+        daily = {
+            "date": day, "as_of": f"{day}T14:15:00Z",
+            "computed": {"fix": 2_000_000.5, "band": {"p25": 1_999_999.75, "p75": 2_050_000}},
+            "sources": {"market": {"median": 2_001_250.25}, "absent": {"median": None}},
+        }
+        with tempfile.TemporaryDirectory() as directory:
+            site = Path(directory)
+            pipeline.publish_daily_fix_page(site, ROOT / "templates", daily["as_of"], daily)
+            page = (site / "fix" / day / "index.html").read_text()
+        self.assertIn('data-fix="2000000.5" data-p25="1999999.75" data-p75="2050000.0"', page)
+        self.assertIn('data-rate="2001250.25"', page)
+        self.assertIn('<td>N/A</td>', page)
+        self.assertIn('Download Data</a> · IRR per USD', page)
+        self.assertNotIn('${', page)
 
     def test_reading_timestamps_preserve_quote_and_collection_dates(self) -> None:
         latest = {

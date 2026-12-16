@@ -61,7 +61,7 @@ service cannot guarantee an exact collection window.
    the cutoff independently.
 4. With no window candidates yet, `select_daily_from_intraday` used the
    documented `same_day_repair` path. It reconstructed the early read as
-   2,708,000 IRR/USD from Bonbast (2,700,000) and Alanchand Street (2,716,000).
+   2,708,000 IRR per USD from Bonbast (2,700,000) and Alanchand Street (2,716,000).
    Dispersion was about 0.2954%, producing Green.
 5. Commit
    [`225256876bf51fc5844beb7f9e242f94bf4d20b1`](https://github.com/KevinMehrabi/rialwatch/commit/225256876bf51fc5844beb7f9e242f94bf4d20b1)
@@ -113,7 +113,7 @@ collection. Consequently the
 has a stored computation of 2,725,000 from Alanchand Street alone, but a replay
 under the existing recovery rules accepts four retained sources:
 
-| Source | Recovery-eligible IRR/USD |
+| Source | Recovery-eligible IRR per USD |
 | --- | ---: |
 | Bonbast | 2,718,000 |
 | Alanchand Street | 2,725,000 |

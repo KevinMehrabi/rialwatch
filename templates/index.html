@@ -1,16 +1,16 @@
 <div class="home-dashboard" data-release="${dashboard_release}">
-<h1 class="sr-only">USD/IRR Market Benchmark</h1>
+<h1 class="sr-only"><span data-quote-pair>USD/IRR</span> Market Benchmark</h1>
 <section class="top-grid" aria-label="Benchmark and timeline">
-  <article class="card primary-card" id="primary-benchmark" data-fix="${fix}" data-p25="${p25}" data-p75="${p75}" data-date="${date}" data-as-of="${as_of}" data-publication="${publication_state}">
-    <div class="primary-heading"><div><div class="eyebrow">Primary benchmark</div><h2>Open Market / Street Rate</h2></div></div>
-    <div>${primary_value_html}${primary_reason_html}</div>
+  <article class="card primary-card" id="primary-benchmark" ${quote_attributes} data-previous="${previous_rate}" data-date="${date}" data-as-of="${as_of}" data-publication="${publication_state}">
+    <div class="primary-heading"><div><div class="eyebrow">Primary Benchmark</div><h2>Open Market / Street Rate</h2></div>${quote_toggle}</div>
+    <div aria-live="polite" aria-atomic="true">${primary_value_html}${primary_reason_html}</div>
     <section class="chart-card" aria-label="Street rate timeline">
-      <h2 class="sr-only">Street rate timeline</h2>
+      <h2 class="sr-only">Street Rate Timeline</h2>
     <div class="history-chart-wrap">
       <svg id="historyChart" role="img" aria-label="Street rate history" aria-describedby="history-chart-tooltip" tabindex="0"></svg>
       <div class="chart-tooltip" id="history-chart-tooltip" role="tooltip" hidden>
         <div class="chart-tooltip-date" id="tooltip-date"></div>
-        <div class="chart-tooltip-value"><strong id="tooltip-value"></strong><span>IRR per USD</span></div>
+        <div class="chart-tooltip-value"><strong id="tooltip-value"></strong><span data-quote-unit>IRR per USD</span></div>
         <div id="tooltip-change"></div>
         <div class="chart-tooltip-detail" id="tooltip-detail"></div>
       </div>
@@ -35,16 +35,16 @@
       <div class="history-range-summary" id="historyRangeSummary">Full history</div>
       <button type="button" class="pill-button" id="historyRangeReset">Reset</button>
     </div>
-    <div class="chart-readout" id="chart-readout" aria-live="off"><div><div class="readout-date" id="readout-date">Latest daily reference</div><div class="readout-value"><span id="readout-value">${fix}</span><span class="readout-unit">IRR per USD</span></div></div><div class="readout-comparison"><div id="readout-change"></div><div id="readout-band">Band ${p25} – ${p75}</div></div></div>
+    <div class="chart-readout" id="chart-readout" aria-live="off"><div><div class="readout-date" id="readout-date">Latest daily reference</div><div class="readout-value"><span id="readout-value">${fix}</span> <span class="readout-unit" data-quote-unit>IRR per USD</span></div></div><div class="readout-comparison"><div id="readout-change"></div><div id="readout-band">Band ${p25} – ${p75}</div></div></div>
     <p class="readout-source" id="readout-source" hidden></p>
     <p class="sr-only" id="chart-announcement" aria-live="polite" aria-atomic="true"></p>
     </section>
     <div class="benchmark-details">
     <div class="primary-change" id="primary-change"><span class="sr-only">Previous reference </span>${primary_prior_day_change}</div>
     <div class="band-block">
-      <div class="band-heading"><span>Band (P25–P75)</span><strong>${p25} – ${p75}</strong></div>
+      <div class="band-heading"><span>Band (P25–P75)</span><strong data-quote-band>${p25} – ${p75}</strong></div>
       <div class="band-gauge" id="band-gauge" hidden aria-hidden="true"><span class="band-track"></span><span class="band-range"></span><span class="band-marker"></span></div>
-      <div class="band-labels"><span>P25</span><span>Fix ${fix}</span><span>P75</span></div>
+      <div class="band-labels"><span>P25</span><span>Fix <span id="band-fix">${fix}</span></span><span>P75</span></div>
     </div>
     <div class="primary-facts"><div><span>${primary_timestamp_label}</span><strong id="primary-observed">${primary_observation_timestamp}</strong></div></div>
     <p class="benchmark-age" id="benchmark-age" hidden></p>
@@ -52,58 +52,58 @@
   </article>
 </section>
 <section class="dashboard-section" aria-labelledby="indicators-heading">
-  <div class="section-heading"><h2 id="indicators-heading">Indicators</h2><p>Where the street rate sits against every other rate layer</p><p class="section-as-of">Benchmark snapshot: <time datetime="${as_of}" data-format-timestamp>${primary_as_of_display}</time></p></div>
+  <div class="section-heading"><h2 id="indicators-heading">Indicators</h2><p>Compare the street rate with other rates in <span data-quote-unit>IRR per USD</span>.</p><p class="section-as-of">Benchmark snapshot: <time datetime="${as_of}" data-format-timestamp>${primary_as_of_display}</time></p></div>
   <div class="card rate-ladder" id="rate-ladder"><svg role="img" aria-label="Rate ladder" id="rate-ladder-svg"></svg><p id="rate-ladder-caption">IRR per USD, log scale.</p></div>
   <div class="indicators-grid">
     <article class="card indicator-card">
       <h3>Street-Official Gap</h3><p class="indicator-note">${street_official_gap_note}</p>
       <div class="indicator-metric"><div><div class="indicator-value-main">${street_official_gap_value}</div></div><div class="indicator-sparkline">${street_official_gap_sparkline}</div></div>
       <div class="indicator-compare"><div><span>Street:</span> <strong class="comparison-street">${street_official_street_value}</strong></div><div><span>Official:</span> <strong data-rate-layer="official">${street_official_peer_value}</strong></div></div>
-      <p class="indicator-description">Percent difference between Street USD/IRR and Official Commercial USD/IRR.</p>
+      <p class="indicator-description">The street rate relative to the official commercial rate.</p>
     </article>
     <article class="card indicator-card">
       <h3>Street-Transfer Gap</h3><p class="indicator-note">${street_transfer_gap_note}</p>
       <div class="indicator-metric"><div><div class="indicator-value-main">${street_transfer_gap_value}</div></div><div class="indicator-sparkline">${street_transfer_gap_sparkline}</div></div>
       <div class="indicator-compare"><div><span>Street:</span> <strong class="comparison-street">${street_transfer_street_value}</strong></div><div><span>Transfer:</span> <strong data-rate-layer="transfer">${street_transfer_peer_value}</strong></div></div>
-      <p class="indicator-description">Percent difference between Street USD/IRR and Regional Transfer USD/IRR.</p>
+      <p class="indicator-description">The street rate relative to the regional transfer rate.</p>
     </article>
     <article class="card indicator-card">
       <h3>Street-Crypto Gap</h3><p class="indicator-note">${street_crypto_gap_note}</p>
       <div class="indicator-metric"><div><div class="indicator-value-main">${street_crypto_gap_value}</div></div><div class="indicator-sparkline">${street_crypto_gap_sparkline}</div></div>
       <div class="indicator-compare"><div><span>Street:</span> <strong class="comparison-street">${street_crypto_street_value}</strong></div><div><span>Crypto:</span> <strong data-rate-layer="crypto">${street_crypto_peer_value}</strong></div></div>
-      <p class="indicator-description">Percent difference between crypto USDT-implied USD/IRR and Street USD/IRR.</p>
+      <p class="indicator-description">The USDT-implied rate relative to the street rate.</p>
     </article>
     <article class="card indicator-card">
       <h3>Street-Gold Gap</h3><p class="indicator-note">${street_gold_gap_note}</p>
       <div class="indicator-metric"><div><div class="indicator-value-main">${street_gold_gap_value}</div></div><div class="indicator-sparkline">${street_gold_gap_sparkline}</div></div>
       <div class="indicator-compare"><div><span>Street:</span> <strong class="comparison-street">${street_gold_street_value}</strong></div><div><span>Gold-implied:</span> <strong data-rate-layer="gold">${street_gold_peer_value}</strong></div></div>
-      <p class="indicator-description">Percent difference between gold-implied USD/IRR and Street USD/IRR.</p>
+      <p class="indicator-description">The gold-implied rate relative to the street rate.</p>
     </article>
     <article class="card indicator-card">
       <h3>Street-Official Spread</h3><p class="indicator-note">${street_official_spread_note}</p>
       <div class="indicator-metric"><div><div class="indicator-value-main">${street_official_spread_value}</div>${street_official_spread_unit_html}</div><div class="indicator-sparkline">${street_official_spread_sparkline}</div></div>
-      <div class="indicator-compare"><div><span>Street:</span> <strong class="comparison-street">${street_official_spread_street_value}</strong></div><div><span>Official:</span> <strong data-rate-layer="">${street_official_spread_peer_value}</strong></div></div>
-      <p class="indicator-description">Absolute IRR difference between Street and Official Commercial rates.</p>
+      <div class="indicator-compare"><div><span>Street:</span> <strong class="comparison-street">${street_official_spread_street_value}</strong></div><div><span>Official:</span> <strong data-spread-peer>${street_official_spread_peer_value}</strong></div></div>
+      <p class="indicator-description">The street rate minus the official commercial rate.</p>
     </article>
     <article class="card indicator-card">
       <h3>Street-Transfer Spread</h3><p class="indicator-note">${street_transfer_spread_note}</p>
       <div class="indicator-metric"><div><div class="indicator-value-main">${street_transfer_spread_value}</div>${street_transfer_spread_unit_html}</div><div class="indicator-sparkline">${street_transfer_spread_sparkline}</div></div>
-      <div class="indicator-compare"><div><span>Street:</span> <strong class="comparison-street">${street_transfer_spread_street_value}</strong></div><div><span>Transfer:</span> <strong data-rate-layer="">${street_transfer_spread_peer_value}</strong></div></div>
-      <p class="indicator-description">Absolute IRR difference between Street and Regional Transfer rates.</p>
+      <div class="indicator-compare"><div><span>Street:</span> <strong class="comparison-street">${street_transfer_spread_street_value}</strong></div><div><span>Transfer:</span> <strong data-spread-peer>${street_transfer_spread_peer_value}</strong></div></div>
+      <p class="indicator-description">The street rate minus the regional transfer rate.</p>
     </article>
   </div>
 </section>
 <div class="readings-and-signals">
   <section class="dashboard-section"><h2>Additional Rial Readings</h2><div class="readings-grid">
-    <article class="card reading-card"><h3>Official Commercial USD Rate</h3><p>Iran Exchange Center USD remittance sell rate.</p><div class="reading-value">${official_value_main}</div><div class="unit-label">IRR per USD</div><div class="reading-meta">${official_as_of}</div><div class="reading-sparkline">${official_sparkline}</div></article>
-    <article class="card reading-card"><h3>Regional Transfer Rate</h3><p>Regional transfer-channel USD/IRR reading for cross-border settlement.</p><div class="reading-value">${regional_transfer_value_main}</div><div class="unit-label">IRR per USD</div><div class="reading-meta">${regional_transfer_as_of}</div><div class="reading-sparkline">${regional_transfer_sparkline}</div></article>
+    <article class="card reading-card"><h3>Official Commercial Rate</h3><p>Based on the Iran Exchange Center’s dollar remittance sell rate.</p><div class="reading-value">${official_value_main}</div><div class="unit-label" data-quote-unit>IRR per USD</div><div class="reading-meta">${official_as_of}</div><div class="reading-sparkline">${official_sparkline}</div></article>
+    <article class="card reading-card"><h3>Regional Transfer Rate</h3><p>Exchange rate for cross-border transfers.</p><div class="reading-value">${regional_transfer_value_main}</div><div class="unit-label" data-quote-unit>IRR per USD</div><div class="reading-meta">${regional_transfer_as_of}</div><div class="reading-sparkline">${regional_transfer_sparkline}</div></article>
   </div></section>
   <section class="dashboard-section"><h2>Market Signals</h2><div class="readings-grid">
-    <article class="card reading-card"><h3>Crypto Dollar (USDT)</h3><p>USDT-implied USD/IRR from crypto markets.</p><div class="reading-value">${crypto_usdt_value_main}</div><div class="unit-label">IRR per USD</div><div class="reading-meta">${crypto_usdt_as_of}</div><div class="reading-sparkline">${crypto_usdt_sparkline}</div></article>
+    <article class="card reading-card"><h3>Crypto Dollar (USDT)</h3><p>Exchange rate implied by USDT prices.</p><div class="reading-value">${crypto_usdt_value_main}</div><div class="unit-label" data-quote-unit>IRR per USD</div><div class="reading-meta">${crypto_usdt_as_of}</div><div class="reading-sparkline">${crypto_usdt_sparkline}</div></article>
     <article class="card reading-card"><h3>Emami Gold Coin</h3><p>IRR price of the standard Iranian gold coin.</p><div class="reading-value">${emami_gold_coin_value_main}</div><div class="unit-label">IRR per coin</div><div class="reading-meta">${emami_gold_coin_as_of}</div><div class="reading-sparkline">${emami_gold_coin_sparkline}</div></article>
   </div></section>
 </div>
 <section class="dashboard-section" aria-labelledby="regional-heading"><div class="section-heading"><h2 id="regional-heading">Regional Market Signals</h2><p>Best available public locality signals relative to the RialWatch benchmark. Diagnostic only.</p><p class="section-as-of" id="regional-context" hidden></p></div><div id="regional-market-cards" class="regional-layout"><div class="card empty-message">Loading regional market signals…</div></div></section>
-<section class="dashboard-section" aria-labelledby="recent-heading"><div class="section-heading"><h2 id="recent-heading">Recent Daily References</h2></div><div class="card ledger-card"><div id="recent-days" class="ledger-columns"><p class="empty-message">Loading daily references…</p></div><div class="ledger-footer"><span id="recent-days-summary" role="status" aria-atomic="true">Daily reference history</span><button type="button" class="pill-button" id="ledger-more" aria-controls="recent-days" hidden>View more</button></div></div></section>
+<section class="dashboard-section" aria-labelledby="recent-heading"><div class="section-heading"><h2 id="recent-heading">Recent Daily References</h2><p data-quote-unit>IRR per USD</p></div><div class="card ledger-card"><div id="recent-days" class="ledger-columns"><p class="empty-message">Loading daily references…</p></div><div class="ledger-footer"><span id="recent-days-summary" role="status" aria-atomic="true">Daily reference history</span><button type="button" class="pill-button" id="ledger-more" aria-controls="recent-days" hidden>View more</button></div></div></section>
 </div>
 <script src="/assets/js/home-dashboard.js?v=${dashboard_release}" defer></script>
