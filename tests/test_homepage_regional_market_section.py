@@ -1,5 +1,6 @@
 """Server-rendered content contracts; interactive coverage is in verify/redesign.cjs."""
 import re
+import struct
 import tempfile
 import unittest
 from pathlib import Path
@@ -64,9 +65,12 @@ class HomepageRegionalMarketSectionTests(unittest.TestCase):
         self.assertNotIn('chartjs-plugin-zoom', shell)
 
     def test_shared_preview_uses_a_wide_image_and_preserves_each_permalink(self) -> None:
-        image = "assets/rialwatch-banner.jpg"
-        self.assertTrue((ROOT / image).is_file())
-        image_url = f"https://rialwatch.com/{image}?v=2"
+        image = "assets/rialwatch-preview.png"
+        landscape = "assets/rialwatch-preview-landscape.png"
+        for asset, size in ((image, (1800, 396)), (landscape, (1200, 630))):
+            header = (ROOT / asset).read_bytes()[:24]
+            self.assertEqual(header[:8], b"\x89PNG\r\n\x1a\n")
+            self.assertEqual(struct.unpack(">II", header[16:24]), size)
         for template, path in (
             ("index.html", "/"), ("status.html", "/status/"), ("archive.html", "/archive/"),
             ("methodology.html", "/methodology/"), ("governance.html", "/governance/"),
@@ -82,11 +86,12 @@ class HomepageRegionalMarketSectionTests(unittest.TestCase):
                 self.assertIn(f'property="og:title" content="{share_title}"', head)
                 self.assertIn(f'name="twitter:title" content="{share_title}"', head)
                 self.assertEqual(head.count('property="og:image"'), 1)
-                self.assertIn(f'property="og:image" content="{image_url}"', head)
-                self.assertIn('property="og:image:width" content="1760"', head)
-                self.assertIn('property="og:image:height" content="320"', head)
+                self.assertIn(f'property="og:image" content="https://rialwatch.com/{image}"', head)
+                self.assertIn('property="og:image:type" content="image/png"', head)
+                self.assertIn('property="og:image:width" content="1800"', head)
+                self.assertIn('property="og:image:height" content="396"', head)
                 self.assertIn('name="twitter:card" content="summary_large_image"', head)
-                self.assertIn(f'name="twitter:image" content="{image_url}"', head)
+                self.assertIn(f'name="twitter:image" content="https://rialwatch.com/{landscape}"', head)
                 self.assertNotIn('${', head)
                 # Search snippets and both social previews describe the same canonical quote.
                 descriptions = re.findall(r'<meta (?:name|property)="(?:og:|twitter:)?description" content="([^"]+)"', head)

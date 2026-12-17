@@ -24,7 +24,8 @@ OPTIONAL_FILES = (
     "assets/js/home-dashboard.js",
     "assets/js/quote-direction.js",
     "assets/css/dashboard.css",
-    "assets/rialwatch-banner.jpg",
+    "assets/rialwatch-preview.png",
+    "assets/rialwatch-preview-landscape.png",
 )
 
 
