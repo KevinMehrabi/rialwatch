@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-16T18:44:30Z",
+  "generated_at": "2026-12-17T00:52:00Z",
   "diagnostics_only": true,
   "benchmark_weighted_rate": 2878650.0,
   "localities": [
     {
       "locality_name": "Iran",
       "signal_type_used": "regional_fx_board",
-      "usable_record_count": 265,
-      "contributing_source_count": 34,
+      "usable_record_count": 276,
+      "contributing_source_count": 35,
       "contributing_sources": [
         "ahan_online",
         "ahanborhanii",
@@ -37,6 +37,7 @@
         "gold_mesghal",
         "hiemarat",
         "ir_dolar",
+        "irancurrency",
         "navasan_public_currency_board",
         "pargarexchangegroup",
         "persianlondonexchange",
@@ -44,7 +45,7 @@
         "tahran_sabza",
         "tomandollar110"
       ],
-      "fresh_contributing_source_count": 16,
+      "fresh_contributing_source_count": 17,
       "fresh_contributing_sources": [
         "ahanborhanii",
         "akhbardoiar",
@@ -59,16 +60,17 @@
         "fardaei_tehran",
         "hiemarat",
         "ir_dolar",
+        "irancurrency",
         "persianlondonexchange",
         "sabzemaidan",
         "tahran_sabza"
       ],
-      "median_rate": 2893000.0,
-      "weighted_rate": 2897794.88,
-      "spread_vs_benchmark_pct": 0.6651,
+      "median_rate": 2895000.0,
+      "weighted_rate": 2908519.93,
+      "spread_vs_benchmark_pct": 1.0376,
       "freshness_status": "fresh",
       "dispersion_level": "high",
-      "basket_confidence": 77.63,
+      "basket_confidence": 77.46,
       "recommended_display_state": "publish",
       "suppression_reason": ""
     },
@@ -97,22 +99,23 @@
         "turan_ex"
       ],
       "median_rate": 2862000.0,
-      "weighted_rate": 2852544.16,
-      "spread_vs_benchmark_pct": -0.9069,
+      "weighted_rate": 2852048.54,
+      "spread_vs_benchmark_pct": -0.9241,
       "freshness_status": "fresh",
       "dispersion_level": "high",
-      "basket_confidence": 78.6,
+      "basket_confidence": 77.85,
       "recommended_display_state": "publish",
       "suppression_reason": ""
     },
     {
       "locality_name": "Iraq",
       "signal_type_used": "regional_fx_board",
-      "usable_record_count": 118,
-      "contributing_source_count": 11,
+      "usable_record_count": 120,
+      "contributing_source_count": 12,
       "contributing_sources": [
         "arz_tala_online",
         "bonbast_tehran_harat",
+        "commercial_and_investment_sama",
         "dollariraqi",
         "exchangeratescountries",
         "moneytransfersarafi",
@@ -136,18 +139,18 @@
         "sarafionlineuk"
       ],
       "median_rate": 2435290.0,
-      "weighted_rate": 2292452.33,
-      "spread_vs_benchmark_pct": -20.3636,
+      "weighted_rate": 2291896.04,
+      "spread_vs_benchmark_pct": -20.383,
       "freshness_status": "fresh",
       "dispersion_level": "high",
-      "basket_confidence": 79.2,
+      "basket_confidence": 78.89,
       "recommended_display_state": "publish",
       "suppression_reason": ""
     },
     {
       "locality_name": "UAE",
       "signal_type_used": "regional_fx_board",
-      "usable_record_count": 203,
+      "usable_record_count": 201,
       "contributing_source_count": 28,
       "contributing_sources": [
         "abshenasaniha",
@@ -203,18 +206,18 @@
         "sarafionlineuk"
       ],
       "median_rate": 2917434.0,
-      "weighted_rate": 2842510.91,
-      "spread_vs_benchmark_pct": -1.2554,
+      "weighted_rate": 2840742.22,
+      "spread_vs_benchmark_pct": -1.3169,
       "freshness_status": "fresh",
       "dispersion_level": "high",
-      "basket_confidence": 79.06,
+      "basket_confidence": 78.83,
       "recommended_display_state": "publish",
       "suppression_reason": ""
     },
     {
       "locality_name": "Turkey",
       "signal_type_used": "regional_fx_board",
-      "usable_record_count": 156,
+      "usable_record_count": 155,
       "contributing_source_count": 20,
       "contributing_sources": [
         "aksoygold",
@@ -254,12 +257,12 @@
         "sarafionline7groupuk",
         "sarafionlineuk"
       ],
-      "median_rate": 2596042.8,
-      "weighted_rate": 2728843.04,
-      "spread_vs_benchmark_pct": -5.2041,
+      "median_rate": 2597850.0,
+      "weighted_rate": 2730616.61,
+      "spread_vs_benchmark_pct": -5.1425,
       "freshness_status": "fresh",
       "dispersion_level": "high",
-      "basket_confidence": 79.06,
+      "basket_confidence": 78.7,
       "recommended_display_state": "publish",
       "suppression_reason": ""
     },
@@ -308,19 +311,19 @@
         "sarafionlineuk"
       ],
       "median_rate": 2829307.69,
-      "weighted_rate": 2597064.12,
-      "spread_vs_benchmark_pct": -9.7819,
+      "weighted_rate": 2597092.66,
+      "spread_vs_benchmark_pct": -9.7809,
       "freshness_status": "fresh",
       "dispersion_level": "high",
-      "basket_confidence": 78.19,
+      "basket_confidence": 78.08,
       "recommended_display_state": "publish",
       "suppression_reason": ""
     },
     {
       "locality_name": "Germany",
-      "signal_type_used": "regional_market_channel",
-      "usable_record_count": 76,
-      "contributing_source_count": 10,
+      "signal_type_used": "regional_fx_board",
+      "usable_record_count": 58,
+      "contributing_source_count": 9,
       "contributing_sources": [
         "anadoluagency_en",
         "berlin_pay",
@@ -330,31 +333,29 @@
         "eurobazaar",
         "hamburg_euro",
         "hmtransfer",
-        "irancurrency",
         "navasan_public_currency_board"
       ],
-      "fresh_contributing_source_count": 6,
+      "fresh_contributing_source_count": 5,
       "fresh_contributing_sources": [
         "anadoluagency_en",
         "berlin_pay",
         "berlinbfarsi",
         "eurobazaar",
-        "hmtransfer",
-        "irancurrency"
+        "hmtransfer"
       ],
-      "median_rate": 2644736.84,
-      "weighted_rate": 2712439.57,
-      "spread_vs_benchmark_pct": -5.7739,
+      "median_rate": 2600877.19,
+      "weighted_rate": 2700633.97,
+      "spread_vs_benchmark_pct": -6.184,
       "freshness_status": "fresh",
       "dispersion_level": "high",
-      "basket_confidence": 80.54,
+      "basket_confidence": 80.08,
       "recommended_display_state": "publish",
       "suppression_reason": ""
     },
     {
       "locality_name": "Qatar",
       "signal_type_used": "regional_fx_board",
-      "usable_record_count": 76,
+      "usable_record_count": 75,
       "contributing_source_count": 12,
       "contributing_sources": [
         "arz_tala_online",
@@ -383,21 +384,22 @@
         "sarafionline7groupuk",
         "sarafionlineuk"
       ],
-      "median_rate": 2892526.0,
-      "weighted_rate": 2901484.5,
-      "spread_vs_benchmark_pct": 0.7932,
+      "median_rate": 2894892.0,
+      "weighted_rate": 2901822.58,
+      "spread_vs_benchmark_pct": 0.805,
       "freshness_status": "fresh",
       "dispersion_level": "medium",
-      "basket_confidence": 83.64,
+      "basket_confidence": 83.4,
       "recommended_display_state": "publish",
       "suppression_reason": ""
     },
     {
       "locality_name": "Armenia",
       "signal_type_used": "regional_fx_board",
-      "usable_record_count": 65,
-      "contributing_source_count": 11,
+      "usable_record_count": 66,
+      "contributing_source_count": 12,
       "contributing_sources": [
+        "akademidergisi",
         "amd_official_channel",
         "arz_tala_online",
         "arzchande",
@@ -410,8 +412,9 @@
         "sarafionline7groupuk",
         "sarafionlineuk"
       ],
-      "fresh_contributing_source_count": 7,
+      "fresh_contributing_source_count": 8,
       "fresh_contributing_sources": [
+        "akademidergisi",
         "arz_tala_online",
         "exchangeratescountries",
         "moneytransfersarafi",
@@ -420,12 +423,12 @@
         "sarafionline7groupuk",
         "sarafionlineuk"
       ],
-      "median_rate": 3092700.0,
-      "weighted_rate": 3212941.29,
-      "spread_vs_benchmark_pct": 11.6128,
+      "median_rate": 3090750.0,
+      "weighted_rate": 3207709.81,
+      "spread_vs_benchmark_pct": 11.431,
       "freshness_status": "fresh",
       "dispersion_level": "high",
-      "basket_confidence": 76.83,
+      "basket_confidence": 76.81,
       "recommended_display_state": "publish",
       "suppression_reason": ""
     }
