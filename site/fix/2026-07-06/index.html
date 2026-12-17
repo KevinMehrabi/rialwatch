@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Independent daily Iranian rial benchmark, market indicators, and regional diagnostics.">
+<meta name="description" content="Daily USD/IRR benchmark in Iranian rials per U.S. dollar, with sources and the inverse IRR/USD rate.">
 <title>Daily Reference · Jul 6, 2026 — RialWatch</title>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="RialWatch">
 <meta property="og:url" content="https://rialwatch.com/fix/2026-07-06/">
 <meta property="og:title" content="Daily Reference · Jul 6, 2026">
-<meta property="og:description" content="Daily USD/IRR benchmark and sources.">
+<meta property="og:description" content="Daily USD/IRR benchmark in Iranian rials per U.S. dollar, with sources and the inverse IRR/USD rate.">
 <meta property="og:image" content="https://rialwatch.com/assets/rialwatch-banner.jpg?v=2">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1760">
@@ -17,7 +17,7 @@
 <meta property="og:image:alt" content="RialWatch — USD/IRR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Daily Reference · Jul 6, 2026">
-<meta name="twitter:description" content="Daily USD/IRR benchmark and sources.">
+<meta name="twitter:description" content="Daily USD/IRR benchmark in Iranian rials per U.S. dollar, with sources and the inverse IRR/USD rate.">
 <meta name="twitter:image" content="https://rialwatch.com/assets/rialwatch-banner.jpg?v=2">
 <meta name="twitter:image:alt" content="RialWatch — USD/IRR">
 <script>
@@ -32,7 +32,7 @@
 <link rel="preload" href="/assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/ibm-plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/tabler/tabler.min.css">
-<link rel="stylesheet" href="/assets/css/dashboard.css?v=20261202-market-data">
+<link rel="stylesheet" href="/assets/css/dashboard.css?v=20261216-quotes">
 <script src="/assets/js/site-shell.js?v=20261012-history" defer></script>
 </head>
 <body>
@@ -49,8 +49,8 @@
       <a href="/methodology/">Methodology</a>
       <a href="/status/">Sources</a>
     </nav>
-    <div class="site-updated" id="site-last-update" data-ts="2026-12-16T08:10:11Z" title="Site update time. Individual benchmark observations may be older.">
-      <span class="updated-label">Site updated</span><time datetime="2026-12-16T08:10:11Z">Dec 16, 2026 · 08:10 UTC</time>
+    <div class="site-updated" id="site-last-update" data-ts="2026-12-17T01:55:58Z" title="Site update time. Individual benchmark observations may be older.">
+      <span class="updated-label">Site updated</span><time datetime="2026-12-17T01:55:58Z">Dec 17, 2026 · 01:55 UTC</time>
     </div>
     <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to light mode">
       <span class="theme-toggle-track" aria-hidden="true"><span class="theme-toggle-thumb">
@@ -60,19 +60,25 @@
     </button>
   </div>
 </header>
-<main class="dashboard-container"><div class="mb-3">
+<main class="dashboard-container"><div class="primary-heading mb-3">
   <h1 class="page-title">Daily Reference · Jul 6, 2026</h1>
+  <div class="quote-toggle" role="group" aria-label="Exchange rate direction" hidden>
+  <button type="button" data-pair="USD/IRR" aria-pressed="true" aria-label="USD/IRR, Iranian rials per U.S. dollar">USD/IRR</button>
+  <button type="button" data-pair="IRR/USD" aria-pressed="false" aria-label="IRR/USD, U.S. dollars per Iranian rial">IRR/USD</button>
+</div>
+<script src="/assets/js/quote-direction.js?v=20261216" defer></script>
+
 </div>
 
 <div class="terminal-grid">
-  <section class="card span-8">
+  <section class="card span-8" id="daily-quote" data-fix="1755750.0" data-p25="1752750.0" data-p75="1757250.0">
     <div class="card-body">
       <div class="d-flex justify-content-between align-items-start mb-3">
         <div>
           <div class="text-secondary text-uppercase small">Daily Fix</div>
-          <div class="value-row">
-            <div class="metric-value">1,755,750</div>
-            <div class="unit-label metric-unit">IRR per USD</div>
+          <div class="value-row" aria-live="polite" aria-atomic="true">
+            <div class="metric-value"><span data-rate="1755750.0">1,755,750</span></div>
+            <div class="unit-label metric-unit"><span data-quote-unit>IRR per USD</span> <span data-million></span></div>
           </div>
           <div class="metric-sub">Observed Jul 6, 2026 · 17:17 UTC</div>
         </div>
@@ -83,11 +89,11 @@
       <div class="row g-3">
         <div class="col-md-4">
           <div class="text-secondary text-uppercase small">Band</div>
-          <div class="fw-semibold">1,752,750 - 1,757,250</div>
+          <div class="fw-semibold" data-quote-band>1,752,750 – 1,757,250</div>
         </div>
         <div class="col-md-4">
           <div class="text-secondary text-uppercase small">Dispersion</div>
-          <div class="fw-semibold">0.26%</div>
+          <div class="fw-semibold" id="daily-dispersion">0.26%</div>
         </div>
       </div>
     </div>
@@ -96,7 +102,7 @@
   <section class="card span-4">
     <div class="card-body">
       <h3 class="card-title">Daily JSON</h3>
-      <a href="/fix/2026-07-06.json">Download Data</a>
+      <a href="/fix/2026-07-06.json">Download Data</a> · IRR per USD
     </div>
   </section>
 
@@ -104,20 +110,20 @@
     <div class="card-body">
       <h3 class="card-title">Source Summary</h3>
       <div class="table-responsive">
-        <table class="table table-sm table-vcenter">
+        <table class="table table-sm table-vcenter source-summary">
           <thead>
             <tr>
               <th>Source</th>
-              <th>Median</th>
+              <th>Median <span data-quote-unit>IRR per USD</span></th>
               <th>Valid Samples</th>
               <th>Note</th>
             </tr>
           </thead>
           <tbody>
-            <tr><td>bonbast</td><td>1,747,500</td><td>0/1</td><td></td></tr>
-<tr><td>alanchand_street</td><td>1,754,500</td><td>1/1</td><td></td></tr>
-<tr><td>navasan</td><td>1,758,000</td><td>0/1</td><td></td></tr>
-<tr><td>tgju_street</td><td>1,757,000</td><td>0/1</td><td></td></tr>
+            <tr><td>bonbast</td><td><span data-rate="1747500.0">1,747,500</span></td><td>0/1</td><td></td></tr>
+<tr><td>alanchand_street</td><td><span data-rate="1754500.0">1,754,500</span></td><td>1/1</td><td></td></tr>
+<tr><td>navasan</td><td><span data-rate="1758000.0">1,758,000</span></td><td>0/1</td><td></td></tr>
+<tr><td>tgju_street</td><td><span data-rate="1757000.0">1,757,000</span></td><td>0/1</td><td></td></tr>
 <tr><td>commercial_aux_a</td><td>N/A</td><td>0/1</td><td>source excluded from street benchmark universe</td></tr>
 <tr><td>commercial_aux_b</td><td>N/A</td><td>0/1</td><td>source excluded from street benchmark universe</td></tr>
 <tr><td>commercial_aux_c</td><td>N/A</td><td>0/1</td><td>source excluded from street benchmark universe</td></tr>
@@ -133,7 +139,7 @@
 </div>
 </main>
 <footer class="site-footer">
-  <div class="site-generated-at">Site updated <time datetime="2026-12-16T08:10:11Z">Dec 16, 2026 · 08:10 UTC</time></div>
+  <div class="site-generated-at">Site updated <time datetime="2026-12-17T01:55:58Z">Dec 17, 2026 · 01:55 UTC</time></div>
   <div class="site-footer-credit">A Kevin Mehrabi Production</div>
   <div class="site-footer-contact">Contact: <a href="https://linktr.ee/kmehrabi" target="_blank" rel="noopener noreferrer">@KMehrabi</a></div>
 </footer>
