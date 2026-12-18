@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-18T05:21:49+00:00",
+  "generated_at": "2026-12-18T15:06:48+00:00",
   "search_debug": {
     "query_stats": {
       "site:t.me صرافی": {
-        "candidate_hits": 0
+        "candidate_hits": 10
       },
       "site:t.me/s صرافی": {
-        "candidate_hits": 0
+        "candidate_hits": 38
       },
       "site:t.me/s صرافی ایران": {
         "candidate_hits": 0
@@ -48,7 +48,7 @@
         "candidate_hits": 0
       },
       "sarafi telegram": {
-        "candidate_hits": 0
+        "candidate_hits": 2
       },
       "exchange telegram iran": {
         "candidate_hits": 0
@@ -78,7 +78,7 @@
         "candidate_hits": 0
       },
       "site:t.me/s صرافی تهران دلار": {
-        "candidate_hits": 0
+        "candidate_hits": 37
       },
       "site:t.me/s نرخ دلار صرافی تهران": {
         "candidate_hits": 0
@@ -87,16 +87,16 @@
         "candidate_hits": 0
       },
       "site:t.me/s صرافی سبزه میدان": {
-        "candidate_hits": 8
+        "candidate_hits": 0
       },
       "site:t.me/s صرافی فردوسی": {
         "candidate_hits": 0
       },
       "site:t.me/s صرافی منوچهری": {
-        "candidate_hits": 0
+        "candidate_hits": 39
       },
       "site:t.me/s تابلوی صرافی دلار": {
-        "candidate_hits": 41
+        "candidate_hits": 0
       },
       "site:t.me/s قیمت لحظه ای دلار صرافی": {
         "candidate_hits": 0
@@ -105,7 +105,7 @@
         "candidate_hits": 0
       },
       "site:t.me/s نرخ دلار فردوسی": {
-        "candidate_hits": 0
+        "candidate_hits": 35
       },
       "site:t.me/s قیمت دلار فردوسی": {
         "candidate_hits": 0
@@ -114,7 +114,7 @@
         "candidate_hits": 0
       },
       "site:t.me/s قیمت دلار سبزه میدان": {
-        "candidate_hits": 0
+        "candidate_hits": 39
       },
       "site:t.me/s قیمت دلار تهران صرافی": {
         "candidate_hits": 8
@@ -138,24 +138,24 @@
         "candidate_hits": 0
       },
       "site:t.me/s صرافی کرج دلار": {
-        "candidate_hits": 0
+        "candidate_hits": 37
       }
     },
-    "successful_requests": 82,
-    "failed_requests": 10
+    "successful_requests": 80,
+    "failed_requests": 12
   },
   "existing_registry_handles": 529,
   "channel_survey_handles": 208,
   "known_registry_handles": 357,
   "known_handles_skipped_as_sufficiently_tracked": 232,
   "durable_source_registry": {
-    "total_sources": 357,
-    "active_sources": 343,
+    "total_sources": 358,
+    "active_sources": 344,
     "sources_by_country": {
       "Afghanistan": 10,
       "Armenia": 1,
       "Germany": 15,
-      "Iran": 184,
+      "Iran": 185,
       "Iraq": 9,
       "Qatar": 2,
       "Turkey": 11,
@@ -167,29 +167,30 @@
       "aggregator": 20,
       "exchange_shop": 166,
       "regional_fx_board": 25,
-      "regional_market_channel": 114,
+      "regional_market_channel": 115,
       "settlement_channel": 8,
       "unknown": 24
     },
     "sources_by_signal_family": {
-      "direct_shop_expansion": 94,
+      "direct_shop_expansion": 95,
       "regional_fx_board": 256,
       "regional_market_signal": 234
     },
-    "active_iran_sources": 179
+    "active_iran_sources": 180
   },
   "existing_inside_iran_likely_shop_channels": 5,
-  "new_channels_discovered": 3,
-  "known_suspect_channels_rescored": 80,
+  "new_channels_discovered": 15,
+  "known_suspect_channels_rescored": 85,
   "previously_seen_unproven_channels_selected_for_rescoring": 80,
-  "channels_selected_for_scoring": 83,
-  "channels_scored": 83,
-  "new_channels_retained_after_scoring": 34,
+  "channels_selected_for_scoring": 100,
+  "channels_scored": 100,
+  "new_channels_retained_after_scoring": 35,
   "rejection_reasons": {
-    "commentary_heavy": 1,
-    "missing_shop_identity": 24,
+    "commentary_heavy": 2,
+    "low_parseability": 1,
+    "missing_shop_identity": 25,
     "not_inside_iran_or_contactable": 10,
-    "too_few_quote_posts": 48
+    "too_few_quote_posts": 62
   },
   "likely_direct_shop_channels": 0,
   "inside_iran_likely_direct_shop_channels": 0,
