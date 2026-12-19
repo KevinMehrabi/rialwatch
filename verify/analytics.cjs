@@ -17,11 +17,7 @@ const fs = require('node:fs');
       if (route.request().isNavigationRequest()) {
         return route.fulfill({ contentType: 'text/html', body: fs.readFileSync('templates/layout.html', 'utf8') });
       }
-      if (url.pathname === '/assets/js/analytics.js') {
-        const source = fs.readFileSync('assets/js/analytics.js', 'utf8');
-        return route.fulfill({ contentType: 'text/javascript', body: source.replace("const id = '';", "const id = 'G-TEST123456';") });
-      }
-      if (url.pathname === '/assets/css/dashboard.css') {
+      if (['/assets/js/analytics.js', '/assets/css/dashboard.css'].includes(url.pathname)) {
         return route.fulfill({ path: '.' + url.pathname });
       }
       return route.abort();
@@ -43,7 +39,7 @@ const fs = require('node:fs');
     await page.waitForFunction(() => window.dataLayer);
     await settings.click();
     await allow.click();
-    assert.equal(tags.length, 1);
+    assert.deepEqual(tags, ['G-8MHKXJE03Q']);
     const config = await page.evaluate(() => Array.from(window.dataLayer[2]));
     assert.equal(config[1], tags[0]);
     assert.equal(config[2].page_location, 'https://rialwatch.com/');

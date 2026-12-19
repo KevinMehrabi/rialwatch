@@ -1,7 +1,6 @@
 (() => {
   if (!['rialwatch.com', 'www.rialwatch.com'].includes(location.hostname)) return;
-  const id = '';
-  if (!id) return;
+  const id = 'G-8MHKXJE03Q';
   const key = 'rw-analytics';
   const dialog = document.getElementById('analytics-choice');
   const settings = document.getElementById('analytics-settings');
