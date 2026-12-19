@@ -331,3 +331,11 @@ html[data-pair='IRR/USD'] .diagnostic-value { font-size:clamp(13px,4vw,17px); }
   .source-summary th:nth-child(2) span { display:block; }
   .source-summary td:nth-child(2) { white-space:nowrap; }
 }
+
+#analytics-settings { background:none; color:var(--tx); text-decoration:underline; border:0; min-height:44px; font-size:13px; }
+#analytics-choice { position:fixed; inset:auto 12px 12px auto; margin:0; z-index:1000; width:min(400px, 100% - 24px); max-height:85vh; overflow:auto; background:var(--s1); color:var(--tx); padding:18px; border:1px solid var(--bd); border-radius:14px; box-shadow:0 6px 32px var(--dim); }
+#analytics-choice p { margin:6px 0 14px; font-size:14px; }
+#analytics-choice a { color:var(--acc); text-decoration:underline; }
+#analytics-choice div { display:flex; gap:10px; }
+#analytics-choice button { flex:1; background:var(--s2); }
+#analytics-choice button:hover, #analytics-choice button[aria-pressed="true"] { border-color:var(--acc); }
