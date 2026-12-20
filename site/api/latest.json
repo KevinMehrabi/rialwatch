@@ -1,6 +1,6 @@
 {
-  "date": "2026-12-19",
-  "as_of": "2026-12-19T15:11:41Z",
+  "date": "2026-12-20",
+  "as_of": "2026-12-20T14:20:00Z",
   "window_utc": {
     "start": "13:45",
     "end": "14:15",
@@ -13,7 +13,7 @@
           "health": {
             "collector": "playwright",
             "fetch_mode": "playwright",
-            "scrape_timestamp": "2026-12-19T15:10:37Z",
+            "scrape_timestamp": "2026-12-20T14:14:00Z",
             "page_load_ok": true,
             "selector_success": true,
             "fetch_success": true,
@@ -22,25 +22,25 @@
               "buy": "#usd2",
               "sell": "#usd1"
             },
-            "fetch_duration_ms": 1977,
-            "content_length": 193448,
+            "fetch_duration_ms": 1954,
+            "content_length": 83412,
             "final_url": "https://bonbast.com/",
             "error_type": null,
             "http_status": 200,
             "extracted_values": {
-              "open_market": 2894000.0,
+              "open_market": 2920000.0,
               "crypto_usdt": null,
-              "emami_gold_coin": 2525000000.0
+              "emami_gold_coin": 2505000000.0
             },
-            "bonbast_usd_buy": 2892000.0,
-            "bonbast_usd_sell": 2894000.0,
-            "bonbast_usd_mid": 2893000.0,
+            "bonbast_usd_buy": 2918000.0,
+            "bonbast_usd_sell": 2920000.0,
+            "bonbast_usd_mid": 2919000.0,
             "parse_result": {
-              "buy_raw": 289200.0,
-              "sell_raw": 289400.0,
-              "buy_rial": 2892000.0,
-              "sell_rial": 2894000.0,
-              "mid_rial": 2893000.0
+              "buy_raw": 291800.0,
+              "sell_raw": 292000.0,
+              "buy_rial": 2918000.0,
+              "sell_rial": 2920000.0,
+              "mid_rial": 2919000.0
             },
             "source_unit": "toman",
             "normalized_unit": "rial",
@@ -53,41 +53,47 @@
             "validation_result": {
               "ok": true,
               "reason": null,
-              "spread_pct": 0.000691085003455425,
+              "spread_pct": 0.0006849315068493151,
               "max_spread_pct": 0.05,
-              "peer_band_result": "skipped_sample_not_valid"
+              "peer_median": 2906950.0,
+              "peer_deviation_pct": 0.004489241301019969,
+              "peer_max_deviation_pct": 0.2,
+              "peer_band_result": "passed"
             }
           },
-          "sampled_at": "2026-12-19T15:10:37Z",
-          "value": 2894000.0,
+          "sampled_at": "2026-12-20T14:14:00Z",
+          "value": 2920000.0,
           "benchmarks": {
-            "open_market": 2894000.0,
+            "open_market": 2920000.0,
             "official": null,
             "regional_transfer": null,
             "crypto_usdt": null,
-            "emami_gold_coin": 2525000000.0
+            "emami_gold_coin": 2505000000.0
           },
-          "quote_time": "2026-12-19T15:10:37Z",
-          "ok": false,
-          "stale": true,
-          "error": "stale quote",
+          "quote_time": "2026-12-20T14:14:00Z",
+          "ok": true,
+          "stale": false,
+          "error": null,
           "fetch_success": true,
           "validation_result": {
             "ok": true,
             "reason": null,
-            "spread_pct": 0.000691085003455425,
+            "spread_pct": 0.0006849315068493151,
             "max_spread_pct": 0.05,
-            "peer_band_result": "skipped_sample_not_valid"
+            "peer_median": 2906950.0,
+            "peer_deviation_pct": 0.004489241301019969,
+            "peer_max_deviation_pct": 0.2,
+            "peer_band_result": "passed"
           },
           "failure_reason": null,
           "source_unit": "toman",
           "normalized_unit": "rial"
         }
       ],
-      "median": 2894000.0,
+      "median": 2920000.0,
       "benchmark_medians": {
-        "open_market": 2894000.0,
-        "emami_gold_coin": 2525000000.0
+        "open_market": 2920000.0,
+        "emami_gold_coin": 2505000000.0
       },
       "note": null
     },
@@ -97,7 +103,7 @@
           "health": {
             "collector": "http_html",
             "fetch_mode": "public_html",
-            "scrape_timestamp": "2026-12-19T15:10:37Z",
+            "scrape_timestamp": "2026-12-20T14:14:00Z",
             "fetch_success": false,
             "failure_reason": "unable to parse street USD sell quote",
             "error_type": "validation_failed",
@@ -106,7 +112,7 @@
               "buy": null
             },
             "request_url": "https://alanchand.com/en/currencies-price/usd",
-            "content_length": 107915,
+            "content_length": 107904,
             "final_url": "https://alanchand.com/en/currencies-price/usd",
             "page_load_ok": true,
             "unit_assumption": "page quotes interpreted as rial",
@@ -127,7 +133,7 @@
               "reason": "unable to parse street USD sell quote"
             }
           },
-          "sampled_at": "2026-12-19T15:10:37Z",
+          "sampled_at": "2026-12-20T14:14:00Z",
           "value": null,
           "benchmarks": {
             "open_market": null,
@@ -160,7 +166,7 @@
           "health": {
             "collector": "http_json",
             "fetch_mode": "navasan_public_website",
-            "scrape_timestamp": "2026-12-19T15:10:37Z",
+            "scrape_timestamp": "2026-12-20T14:14:00Z",
             "page_load_ok": true,
             "selector_success": true,
             "fetch_success": true,
@@ -172,9 +178,9 @@
                 "collector": "http_json",
                 "fetch_mode": "navasan_public_website",
                 "endpoint": "last_currencies",
-                "request_url": "https://www.navasan.net/last_currencies.php?_=179769304&csrf=YzRlNWYwZjQ5MjA1OWE2NzY5NmU2N2E3YmY3NDVjNmEwZWU0MDA1Nmh0dHA6Ly93d3cubmF2YXNhbi5uZXQvaGFzaHI%3D",
-                "final_url": "https://www.navasan.net/last_currencies.php?_=179769304&csrf=YzRlNWYwZjQ5MjA1OWE2NzY5NmU2N2E3YmY3NDVjNmEwZWU0MDA1Nmh0dHA6Ly93d3cubmF2YXNhbi5uZXQvaGFzaHI%3D",
-                "content_length": 21066,
+                "request_url": "https://www.navasan.net/last_currencies.php?_=179777604&csrf=YzRlNWYwZjQ5MjA1OWE2NzY5NmU2N2E3YmY3NDVjNmEwZWU0MDA1Nmh0dHA6Ly93d3cubmF2YXNhbi5uZXQvaGFzaHI%3D",
+                "final_url": "https://www.navasan.net/last_currencies.php?_=179777604&csrf=YzRlNWYwZjQ5MjA1OWE2NzY5NmU2N2E3YmY3NDVjNmEwZWU0MDA1Nmh0dHA6Ly93d3cubmF2YXNhbi5uZXQvaGFzaHI%3D",
+                "content_length": 21064,
                 "fetch_success": true,
                 "failure_reason": null,
                 "error_type": null
@@ -183,9 +189,9 @@
                 "collector": "http_json",
                 "fetch_mode": "navasan_public_website",
                 "endpoint": "aed_based_rates",
-                "request_url": "https://www.navasan.net/aed_based_rates.php?_=179769304&csrf=YzRlNWYwZjQ5MjA1OWE2NzY5NmU2N2E3YmY3NDVjNmEwZWU0MDA1Nmh0dHA6Ly93d3cubmF2YXNhbi5uZXQvaGFzaHI%3D",
-                "final_url": "https://www.navasan.net/aed_based_rates.php?_=179769304&csrf=YzRlNWYwZjQ5MjA1OWE2NzY5NmU2N2E3YmY3NDVjNmEwZWU0MDA1Nmh0dHA6Ly93d3cubmF2YXNhbi5uZXQvaGFzaHI%3D",
-                "content_length": 4757,
+                "request_url": "https://www.navasan.net/aed_based_rates.php?_=179777604&csrf=YzRlNWYwZjQ5MjA1OWE2NzY5NmU2N2E3YmY3NDVjNmEwZWU0MDA1Nmh0dHA6Ly93d3cubmF2YXNhbi5uZXQvaGFzaHI%3D",
+                "final_url": "https://www.navasan.net/aed_based_rates.php?_=179777604&csrf=YzRlNWYwZjQ5MjA1OWE2NzY5NmU2N2E3YmY3NDVjNmEwZWU0MDA1Nmh0dHA6Ly93d3cubmF2YXNhbi5uZXQvaGFzaHI%3D",
+                "content_length": 4849,
                 "fetch_success": true,
                 "failure_reason": null,
                 "error_type": null
@@ -194,9 +200,9 @@
                 "collector": "http_json",
                 "fetch_mode": "navasan_public_website",
                 "endpoint": "gold_rates",
-                "request_url": "https://www.navasan.net/gold_rates.php?_=179769304&csrf=YzRlNWYwZjQ5MjA1OWE2NzY5NmU2N2E3YmY3NDVjNmEwZWU0MDA1Nmh0dHA6Ly93d3cubmF2YXNhbi5uZXQvaGFzaHI%3D",
-                "final_url": "https://www.navasan.net/gold_rates.php?_=179769304&csrf=YzRlNWYwZjQ5MjA1OWE2NzY5NmU2N2E3YmY3NDVjNmEwZWU0MDA1Nmh0dHA6Ly93d3cubmF2YXNhbi5uZXQvaGFzaHI%3D",
-                "content_length": 1218,
+                "request_url": "https://www.navasan.net/gold_rates.php?_=179777604&csrf=YzRlNWYwZjQ5MjA1OWE2NzY5NmU2N2E3YmY3NDVjNmEwZWU0MDA1Nmh0dHA6Ly93d3cubmF2YXNhbi5uZXQvaGFzaHI%3D",
+                "final_url": "https://www.navasan.net/gold_rates.php?_=179777604&csrf=YzRlNWYwZjQ5MjA1OWE2NzY5NmU2N2E3YmY3NDVjNmEwZWU0MDA1Nmh0dHA6Ly93d3cubmF2YXNhbi5uZXQvaGFzaHI%3D",
+                "content_length": 1219,
                 "fetch_success": true,
                 "failure_reason": null,
                 "error_type": null
@@ -226,22 +232,22 @@
               "emami_gold_coin": "sekkeh"
             },
             "benchmark_quote_times": {
-              "open_market": "2026-12-19T14:45:22Z",
-              "regional_transfer": "2026-12-19T15:10:09Z",
-              "crypto_usdt": "2026-12-19T15:10:09Z",
-              "emami_gold_coin": "2026-12-19T15:10:17Z"
+              "open_market": "2026-12-20T14:11:21Z",
+              "regional_transfer": "2026-12-20T14:10:10Z",
+              "crypto_usdt": "2026-12-20T14:10:10Z",
+              "emami_gold_coin": "2026-12-20T14:10:18Z"
             },
             "extracted_values": {
-              "open_market": 2894000.0,
-              "regional_transfer": 2965300.0,
-              "crypto_usdt": 2912000.0,
-              "emami_gold_coin": 2525000000.0
+              "open_market": 2920000.0,
+              "regional_transfer": 2994000.0,
+              "crypto_usdt": 2906000.0,
+              "emami_gold_coin": 2505000000.0
             },
             "raw_extracted_values": {
-              "open_market": 289400.0,
-              "regional_transfer": 296530.0,
-              "crypto_usdt": 291200.0,
-              "emami_gold_coin": 252500000.0
+              "open_market": 292000.0,
+              "regional_transfer": 299400.0,
+              "crypto_usdt": 290600.0,
+              "emami_gold_coin": 250500000.0
             },
             "benchmark_units": {
               "open_market": "toman",
@@ -256,19 +262,19 @@
               "reason": null
             }
           },
-          "sampled_at": "2026-12-19T15:10:37Z",
-          "value": 2894000.0,
+          "sampled_at": "2026-12-20T14:14:00Z",
+          "value": 2920000.0,
           "benchmarks": {
-            "open_market": 2894000.0,
+            "open_market": 2920000.0,
             "official": null,
-            "regional_transfer": 2965300.0,
-            "crypto_usdt": 2912000.0,
-            "emami_gold_coin": 2525000000.0
+            "regional_transfer": 2994000.0,
+            "crypto_usdt": 2906000.0,
+            "emami_gold_coin": 2505000000.0
           },
-          "quote_time": "2026-12-19T15:10:17Z",
-          "ok": false,
-          "stale": true,
-          "error": "stale quote",
+          "quote_time": "2026-12-20T14:11:21Z",
+          "ok": true,
+          "stale": false,
+          "error": null,
           "fetch_success": true,
           "validation_result": {
             "ok": true,
@@ -279,12 +285,12 @@
           "normalized_unit": "rial"
         }
       ],
-      "median": 2894000.0,
+      "median": 2920000.0,
       "benchmark_medians": {
-        "open_market": 2894000.0,
-        "regional_transfer": 2965300.0,
-        "crypto_usdt": 2912000.0,
-        "emami_gold_coin": 2525000000.0
+        "open_market": 2920000.0,
+        "regional_transfer": 2994000.0,
+        "crypto_usdt": 2906000.0,
+        "emami_gold_coin": 2505000000.0
       },
       "note": null
     },
@@ -294,7 +300,7 @@
           "health": {
             "collector": "http_html",
             "fetch_mode": "public_street_profile",
-            "scrape_timestamp": "2026-12-19T15:10:37Z",
+            "scrape_timestamp": "2026-12-20T14:14:00Z",
             "fetch_success": true,
             "failure_reason": null,
             "error_type": null,
@@ -306,18 +312,18 @@
               "https://www.tgju.org/profile/price_dollar_rl"
             ],
             "final_url": "https://www.tgju.org/profile/price_dollar_rl",
-            "content_length": 1411023,
+            "content_length": 1329461,
             "page_load_ok": true,
             "benchmark_quote_times": {
-              "open_market": "2026-12-19T15:03:49Z"
+              "open_market": "2026-12-20T14:07:24Z"
             },
             "source_unit": "rial",
             "normalized_unit": "rial",
             "raw_extracted_values": {
-              "open_market": 2868500.0
+              "open_market": 2893900.0
             },
             "extracted_values": {
-              "open_market": 2868500.0
+              "open_market": 2893900.0
             },
             "selected_symbol_by_benchmark": {
               "open_market": "price_dollar_rl"
@@ -332,19 +338,19 @@
               "reason": null
             }
           },
-          "sampled_at": "2026-12-19T15:10:37Z",
-          "value": 2868500.0,
+          "sampled_at": "2026-12-20T14:14:00Z",
+          "value": 2893900.0,
           "benchmarks": {
-            "open_market": 2868500.0,
+            "open_market": 2893900.0,
             "official": null,
             "regional_transfer": null,
             "crypto_usdt": null,
             "emami_gold_coin": null
           },
-          "quote_time": "2026-12-19T15:03:49Z",
-          "ok": false,
-          "stale": true,
-          "error": "stale quote",
+          "quote_time": "2026-12-20T14:07:24Z",
+          "ok": true,
+          "stale": false,
+          "error": null,
           "fetch_success": true,
           "validation_result": {
             "ok": true,
@@ -355,9 +361,9 @@
           "normalized_unit": "rial"
         }
       ],
-      "median": 2868500.0,
+      "median": 2893900.0,
       "benchmark_medians": {
-        "open_market": 2868500.0
+        "open_market": 2893900.0
       },
       "note": null
     },
@@ -366,7 +372,7 @@
         {
           "health": {
             "collector": "http_json",
-            "scrape_timestamp": "2026-12-19T15:10:37Z",
+            "scrape_timestamp": "2026-12-20T14:14:00Z",
             "page_load_ok": true,
             "selector_success": null,
             "error_type": null,
@@ -384,9 +390,9 @@
               "https://call2.tgju.org/ajax.json",
               "https://call3.tgju.org/ajax.json"
             ],
-            "final_endpoint": "https://call2.tgju.org/ajax.json",
-            "content_length": 173402,
-            "final_url": "https://call2.tgju.org/ajax.json",
+            "final_endpoint": "https://call3.tgju.org/ajax.json",
+            "content_length": 171603,
+            "final_url": "https://call3.tgju.org/ajax.json",
             "payload_mode": "json",
             "source_fields": {
               "official": [
@@ -400,13 +406,13 @@
               "official": "ice_transfer_usd_sell"
             },
             "benchmark_quote_times": {
-              "official": "2026-12-19T15:01:18Z"
+              "official": "2026-12-20T08:27:11Z"
             },
             "extracted_values": {
-              "official": 2035505.0
+              "official": 2039576.0
             },
             "raw_extracted_values": {
-              "official": 2035505.0
+              "official": 2039576.0
             },
             "benchmark_units": {
               "official": "rial"
@@ -417,16 +423,16 @@
             "validation_result": null,
             "failure_reason": null
           },
-          "sampled_at": "2026-12-19T15:10:37Z",
-          "value": 2035505.0,
+          "sampled_at": "2026-12-20T14:14:00Z",
+          "value": 2039576.0,
           "benchmarks": {
             "open_market": null,
-            "official": 2035505.0,
+            "official": 2039576.0,
             "regional_transfer": null,
             "crypto_usdt": null,
             "emami_gold_coin": null
           },
-          "quote_time": "2026-12-19T15:01:18Z",
+          "quote_time": "2026-12-20T08:27:11Z",
           "ok": false,
           "stale": true,
           "error": "stale quote",
@@ -439,7 +445,7 @@
       ],
       "median": null,
       "benchmark_medians": {
-        "official": 2035505.0
+        "official": 2039576.0
       },
       "note": "source excluded from street benchmark universe"
     },
@@ -448,7 +454,7 @@
         {
           "health": {
             "collector": "http_json",
-            "scrape_timestamp": "2026-12-19T15:10:37Z",
+            "scrape_timestamp": "2026-12-20T14:14:00Z",
             "page_load_ok": true,
             "selector_success": null,
             "error_type": null,
@@ -466,9 +472,9 @@
               "https://call3.tgju.org/ajax.json",
               "https://call2.tgju.org/ajax.json"
             ],
-            "final_endpoint": "https://call2.tgju.org/ajax.json",
-            "content_length": 173281,
-            "final_url": "https://call2.tgju.org/ajax.json",
+            "final_endpoint": "https://call3.tgju.org/ajax.json",
+            "content_length": 171528,
+            "final_url": "https://call3.tgju.org/ajax.json",
             "payload_mode": "json",
             "source_fields": {
               "official": [
@@ -482,13 +488,13 @@
               "official": "ice_transfer_usd_sell"
             },
             "benchmark_quote_times": {
-              "official": "2026-12-19T15:01:18Z"
+              "official": "2026-12-20T08:27:11Z"
             },
             "extracted_values": {
-              "official": 2035505.0
+              "official": 2039576.0
             },
             "raw_extracted_values": {
-              "official": 2035505.0
+              "official": 2039576.0
             },
             "benchmark_units": {
               "official": "rial"
@@ -499,16 +505,16 @@
             "validation_result": null,
             "failure_reason": null
           },
-          "sampled_at": "2026-12-19T15:10:37Z",
-          "value": 2035505.0,
+          "sampled_at": "2026-12-20T14:14:00Z",
+          "value": 2039576.0,
           "benchmarks": {
             "open_market": null,
-            "official": 2035505.0,
+            "official": 2039576.0,
             "regional_transfer": null,
             "crypto_usdt": null,
             "emami_gold_coin": null
           },
-          "quote_time": "2026-12-19T15:01:18Z",
+          "quote_time": "2026-12-20T08:27:11Z",
           "ok": false,
           "stale": true,
           "error": "stale quote",
@@ -521,7 +527,7 @@
       ],
       "median": null,
       "benchmark_medians": {
-        "official": 2035505.0
+        "official": 2039576.0
       },
       "note": "source excluded from street benchmark universe"
     },
@@ -530,7 +536,7 @@
         {
           "health": {
             "collector": "http_json",
-            "scrape_timestamp": "2026-12-19T15:10:37Z",
+            "scrape_timestamp": "2026-12-20T14:14:00Z",
             "page_load_ok": true,
             "selector_success": null,
             "error_type": null,
@@ -549,7 +555,7 @@
               "https://call2.tgju.org/ajax.json"
             ],
             "final_endpoint": "https://call2.tgju.org/ajax.json",
-            "content_length": 173281,
+            "content_length": 171528,
             "final_url": "https://call2.tgju.org/ajax.json",
             "payload_mode": "json",
             "source_fields": {
@@ -564,13 +570,13 @@
               "official": "ice_transfer_usd_sell"
             },
             "benchmark_quote_times": {
-              "official": "2026-12-19T15:01:18Z"
+              "official": "2026-12-20T08:27:11Z"
             },
             "extracted_values": {
-              "official": 2035505.0
+              "official": 2039576.0
             },
             "raw_extracted_values": {
-              "official": 2035505.0
+              "official": 2039576.0
             },
             "benchmark_units": {
               "official": "rial"
@@ -581,16 +587,16 @@
             "validation_result": null,
             "failure_reason": null
           },
-          "sampled_at": "2026-12-19T15:10:37Z",
-          "value": 2035505.0,
+          "sampled_at": "2026-12-20T14:14:00Z",
+          "value": 2039576.0,
           "benchmarks": {
             "open_market": null,
-            "official": 2035505.0,
+            "official": 2039576.0,
             "regional_transfer": null,
             "crypto_usdt": null,
             "emami_gold_coin": null
           },
-          "quote_time": "2026-12-19T15:01:18Z",
+          "quote_time": "2026-12-20T08:27:11Z",
           "ok": false,
           "stale": true,
           "error": "stale quote",
@@ -603,7 +609,7 @@
       ],
       "median": null,
       "benchmark_medians": {
-        "official": 2035505.0
+        "official": 2039576.0
       },
       "note": "source excluded from street benchmark universe"
     },
@@ -612,7 +618,7 @@
         {
           "health": {
             "collector": "http_json",
-            "scrape_timestamp": "2026-12-19T15:10:37Z",
+            "scrape_timestamp": "2026-12-20T14:14:00Z",
             "page_load_ok": true,
             "selector_success": null,
             "error_type": null,
@@ -631,7 +637,7 @@
               "https://call3.tgju.org/ajax.json"
             ],
             "final_endpoint": "https://call3.tgju.org/ajax.json",
-            "content_length": 173281,
+            "content_length": 171528,
             "final_url": "https://call3.tgju.org/ajax.json",
             "payload_mode": "json",
             "source_fields": {
@@ -646,13 +652,13 @@
               "official": "ice_transfer_usd_sell"
             },
             "benchmark_quote_times": {
-              "official": "2026-12-19T15:01:18Z"
+              "official": "2026-12-20T08:27:11Z"
             },
             "extracted_values": {
-              "official": 2035505.0
+              "official": 2039576.0
             },
             "raw_extracted_values": {
-              "official": 2035505.0
+              "official": 2039576.0
             },
             "benchmark_units": {
               "official": "rial"
@@ -663,16 +669,16 @@
             "validation_result": null,
             "failure_reason": null
           },
-          "sampled_at": "2026-12-19T15:10:37Z",
-          "value": 2035505.0,
+          "sampled_at": "2026-12-20T14:14:00Z",
+          "value": 2039576.0,
           "benchmarks": {
             "open_market": null,
-            "official": 2035505.0,
+            "official": 2039576.0,
             "regional_transfer": null,
             "crypto_usdt": null,
             "emami_gold_coin": null
           },
-          "quote_time": "2026-12-19T15:01:18Z",
+          "quote_time": "2026-12-20T08:27:11Z",
           "ok": false,
           "stale": true,
           "error": "stale quote",
@@ -685,7 +691,7 @@
       ],
       "median": null,
       "benchmark_medians": {
-        "official": 2035505.0
+        "official": 2039576.0
       },
       "note": "source excluded from street benchmark universe"
     },
@@ -693,122 +699,68 @@
       "samples": [
         {
           "health": {
-            "collector": "http_json_fallback",
-            "scrape_timestamp": "2026-12-19T15:10:37Z",
-            "page_load_ok": true,
-            "selector_success": null,
+            "collector": "http_html",
+            "fetch_mode": "public_html",
+            "scrape_timestamp": "2026-12-20T14:14:00Z",
+            "fetch_success": true,
+            "failure_reason": null,
             "error_type": null,
-            "request_url": "https://call2.tgju.org/ajax.json",
-            "timeout_seconds": 20.0,
-            "fetch_mode": "profile_fallback_aux",
-            "attempt_count": 1,
-            "retry_count": 0,
-            "hedge_width": 2,
-            "hedged_endpoints": [
-              "https://call2.tgju.org/ajax.json",
-              "https://call3.tgju.org/ajax.json"
-            ],
+            "selector_used": "tgju_profile_rate_table_or_price_span",
+            "profile_symbol": "ice_transfer_usd_sell",
+            "request_url": "https://www.tgju.org/profile/ice_transfer_usd_sell",
+            "user_agent": "rialwatch-pipeline/0.2",
             "request_urls": [
-              "https://call2.tgju.org/ajax.json",
-              "https://call3.tgju.org/ajax.json"
+              "https://www.tgju.org/profile/ice_transfer_usd_sell"
             ],
-            "final_endpoint": "https://call2.tgju.org/ajax.json",
-            "content_length": 173281,
-            "final_url": "https://call2.tgju.org/ajax.json",
-            "payload_mode": "json",
-            "source_fields": {
-              "official": [
-                "ice_transfer_usd_sell",
-                "ice_currency_usd_sell",
-                "ice_average_usd_sell",
-                "ice_commodity_transfer_usd_sell"
-              ]
-            },
-            "selected_symbol_by_benchmark": {
-              "official": "ice_transfer_usd_sell"
-            },
+            "final_url": "https://www.tgju.org/profile/ice_transfer_usd_sell",
+            "content_length": 771499,
+            "page_load_ok": true,
             "benchmark_quote_times": {
-              "official": "2026-12-19T15:01:18Z"
-            },
-            "extracted_values": {
-              "official": 2035505.0
-            },
-            "raw_extracted_values": {
-              "official": 2035505.0
-            },
-            "benchmark_units": {
-              "official": "rial"
+              "official": "2026-12-19T08:30:00Z"
             },
             "source_unit": "rial",
             "normalized_unit": "rial",
-            "fetch_success": true,
-            "fallback_used": true,
-            "fallback_reason": "profile quote stale",
+            "raw_extracted_values": {
+              "official": 2039576.0
+            },
+            "extracted_values": {
+              "official": 2039576.0
+            },
+            "validation_result": {
+              "ok": true,
+              "reason": null
+            },
             "profile_attempts": [
               {
                 "symbol": "ice_transfer_usd_sell",
                 "url": "https://www.tgju.org/profile/ice_transfer_usd_sell",
                 "fetch_success": true,
                 "failure_reason": "stale quote",
-                "official_value": 2035505.0,
-                "official_quote_time": "2026-12-13T08:30:00Z",
-                "official_fresh": false
-              },
-              {
-                "symbol": "ice_currency_usd_sell",
-                "url": "https://www.tgju.org/profile/ice_currency_usd_sell",
-                "fetch_success": true,
-                "failure_reason": "stale quote",
-                "official_value": 1589500.0,
-                "official_quote_time": "2026-04-27T08:30:00Z",
-                "official_fresh": false
-              },
-              {
-                "symbol": "ice_average_usd_sell",
-                "url": "https://www.tgju.org/profile/ice_average_usd_sell",
-                "fetch_success": true,
-                "failure_reason": "stale quote",
-                "official_value": 1279976.0,
-                "official_quote_time": "2026-04-27T08:30:00Z",
-                "official_fresh": false
-              },
-              {
-                "symbol": "ice_commodity_transfer_usd_sell",
-                "url": "https://www.tgju.org/profile/ice_commodity_transfer_usd_sell",
-                "fetch_success": true,
-                "failure_reason": "stale quote",
-                "official_value": 285000.0,
-                "official_quote_time": "2025-11-08T08:30:00Z",
-                "official_fresh": false
-              },
-              {
-                "symbol": "mex_usd_sell",
-                "url": "https://www.tgju.org/profile/mex_usd_sell",
-                "fetch_success": false,
-                "failure_reason": "http 404",
-                "official_value": null,
-                "official_quote_time": null,
-                "official_fresh": false
+                "official_value": 2039576.0,
+                "official_quote_time": "2026-12-19T08:30:00Z",
+                "official_fresh": true
               }
             ],
-            "validation_result": null,
-            "failure_reason": null
+            "profile_symbol_selected": "ice_transfer_usd_sell"
           },
-          "sampled_at": "2026-12-19T15:10:37Z",
-          "value": 2035505.0,
+          "sampled_at": "2026-12-20T14:14:00Z",
+          "value": 2039576.0,
           "benchmarks": {
             "open_market": null,
-            "official": 2035505.0,
+            "official": 2039576.0,
             "regional_transfer": null,
             "crypto_usdt": null,
             "emami_gold_coin": null
           },
-          "quote_time": "2026-12-19T15:01:18Z",
-          "ok": false,
+          "quote_time": "2026-12-19T08:30:00Z",
+          "ok": true,
           "stale": true,
           "error": "stale quote",
           "fetch_success": true,
-          "validation_result": null,
+          "validation_result": {
+            "ok": true,
+            "reason": null
+          },
           "failure_reason": null,
           "source_unit": "rial",
           "normalized_unit": "rial"
@@ -816,7 +768,7 @@
       ],
       "median": null,
       "benchmark_medians": {
-        "official": 2035505.0
+        "official": 2039576.0
       },
       "note": "source excluded from street benchmark universe"
     },
@@ -824,57 +776,37 @@
       "samples": [
         {
           "health": {
-            "collector": "http_json_fallback",
-            "scrape_timestamp": "2026-12-19T15:10:37Z",
-            "page_load_ok": true,
-            "selector_success": null,
+            "collector": "http_html",
+            "fetch_mode": "public_html",
+            "scrape_timestamp": "2026-12-20T14:14:00Z",
+            "fetch_success": true,
+            "failure_reason": null,
             "error_type": null,
-            "request_url": "https://call2.tgju.org/ajax.json",
-            "timeout_seconds": 20.0,
-            "fetch_mode": "profile_fallback_aux",
-            "attempt_count": 1,
-            "retry_count": 0,
-            "hedge_width": 2,
-            "hedged_endpoints": [
-              "https://call2.tgju.org/ajax.json",
-              "https://call3.tgju.org/ajax.json"
-            ],
+            "selector_used": "tgju_profile_rate_table_or_price_span",
+            "profile_symbol": "ice_transfer_usd_sell",
+            "request_url": "https://www.tgju.org/profile/ice_transfer_usd_sell",
+            "user_agent": "rialwatch-pipeline/0.2",
             "request_urls": [
-              "https://call2.tgju.org/ajax.json",
-              "https://call3.tgju.org/ajax.json"
+              "https://www.tgju.org/profile/ice_transfer_usd_sell"
             ],
-            "final_endpoint": "https://call3.tgju.org/ajax.json",
-            "content_length": 173219,
-            "final_url": "https://call3.tgju.org/ajax.json",
-            "payload_mode": "json",
-            "source_fields": {
-              "official": [
-                "ice_transfer_usd_sell",
-                "ice_currency_usd_sell",
-                "ice_average_usd_sell",
-                "ice_commodity_transfer_usd_sell"
-              ]
-            },
-            "selected_symbol_by_benchmark": {
-              "official": "ice_transfer_usd_sell"
-            },
+            "final_url": "https://www.tgju.org/profile/ice_transfer_usd_sell",
+            "content_length": 771834,
+            "page_load_ok": true,
             "benchmark_quote_times": {
-              "official": "2026-12-19T15:01:18Z"
-            },
-            "extracted_values": {
-              "official": 2035505.0
-            },
-            "raw_extracted_values": {
-              "official": 2035505.0
-            },
-            "benchmark_units": {
-              "official": "rial"
+              "official": "2026-12-19T08:30:00Z"
             },
             "source_unit": "rial",
             "normalized_unit": "rial",
-            "fetch_success": true,
-            "fallback_used": true,
-            "fallback_reason": "profile quote stale",
+            "raw_extracted_values": {
+              "official": 2039576.0
+            },
+            "extracted_values": {
+              "official": 2039576.0
+            },
+            "validation_result": {
+              "ok": true,
+              "reason": null
+            },
             "profile_attempts": [
               {
                 "symbol": "mex_usd_sell",
@@ -908,29 +840,31 @@
                 "url": "https://www.tgju.org/profile/ice_transfer_usd_sell",
                 "fetch_success": true,
                 "failure_reason": "stale quote",
-                "official_value": 2035505.0,
-                "official_quote_time": "2026-12-13T08:30:00Z",
-                "official_fresh": false
+                "official_value": 2039576.0,
+                "official_quote_time": "2026-12-19T08:30:00Z",
+                "official_fresh": true
               }
             ],
-            "validation_result": null,
-            "failure_reason": null
+            "profile_symbol_selected": "ice_transfer_usd_sell"
           },
-          "sampled_at": "2026-12-19T15:10:37Z",
-          "value": 2035505.0,
+          "sampled_at": "2026-12-20T14:14:00Z",
+          "value": 2039576.0,
           "benchmarks": {
             "open_market": null,
-            "official": 2035505.0,
+            "official": 2039576.0,
             "regional_transfer": null,
             "crypto_usdt": null,
             "emami_gold_coin": null
           },
-          "quote_time": "2026-12-19T15:01:18Z",
-          "ok": false,
+          "quote_time": "2026-12-19T08:30:00Z",
+          "ok": true,
           "stale": true,
           "error": "stale quote",
           "fetch_success": true,
-          "validation_result": null,
+          "validation_result": {
+            "ok": true,
+            "reason": null
+          },
           "failure_reason": null,
           "source_unit": "rial",
           "normalized_unit": "rial"
@@ -938,7 +872,7 @@
       ],
       "median": null,
       "benchmark_medians": {
-        "official": 2035505.0
+        "official": 2039576.0
       },
       "note": "source excluded from street benchmark universe"
     },
@@ -958,16 +892,16 @@
               "navasan"
             ],
             "raw_extracted_values": {
-              "regional_transfer": 296530.0,
-              "crypto_usdt": 291200.0
+              "regional_transfer": 299400.0,
+              "crypto_usdt": 290600.0
             },
             "extracted_values": {
-              "regional_transfer": 2965300.0,
-              "crypto_usdt": 2912000.0
+              "regional_transfer": 2994000.0,
+              "crypto_usdt": 2906000.0
             },
             "benchmark_quote_times": {
-              "regional_transfer": "2026-12-19T15:10:09Z",
-              "crypto_usdt": "2026-12-19T15:10:09Z"
+              "regional_transfer": "2026-12-20T14:10:10Z",
+              "crypto_usdt": "2026-12-20T14:10:10Z"
             },
             "endpoint_health": {
               "regional_transfer": {
@@ -975,7 +909,7 @@
                 "fetch_mode": "public_html",
                 "request_url": "https://alanchand.com/en/currencies-price/usd-hav",
                 "final_url": "https://alanchand.com/en/currencies-price/usd",
-                "content_length": 107913,
+                "content_length": 107904,
                 "selector_used": null,
                 "fetch_success": false,
                 "failure_reason": "unable to parse public quote",
@@ -995,7 +929,7 @@
                 "fetch_mode": "public_html",
                 "request_url": "https://alanchand.com/en/crypto-price/usdt",
                 "final_url": "https://alanchand.com/en/crypto-price/usdt",
-                "content_length": 86699,
+                "content_length": 86717,
                 "selector_used": null,
                 "fetch_success": false,
                 "failure_reason": "unable to parse public quote",
@@ -1027,19 +961,19 @@
               "ok": true
             }
           },
-          "sampled_at": "2026-12-19T15:10:37Z",
+          "sampled_at": "2026-12-20T14:14:00Z",
           "value": null,
           "benchmarks": {
             "open_market": null,
             "official": null,
-            "regional_transfer": 2965300.0,
-            "crypto_usdt": 2912000.0,
+            "regional_transfer": 2994000.0,
+            "crypto_usdt": 2906000.0,
             "emami_gold_coin": null
           },
-          "quote_time": "2026-12-19T15:10:09Z",
-          "ok": false,
-          "stale": true,
-          "error": "sample outside observation window",
+          "quote_time": "2026-12-20T14:10:10Z",
+          "ok": true,
+          "stale": false,
+          "error": null,
           "fetch_success": true,
           "validation_result": {
             "ok": true
@@ -1051,8 +985,8 @@
       ],
       "median": null,
       "benchmark_medians": {
-        "regional_transfer": 2965300.0,
-        "crypto_usdt": 2912000.0
+        "regional_transfer": 2994000.0,
+        "crypto_usdt": 2906000.0
       },
       "note": "source excluded from street benchmark universe"
     }
@@ -1061,19 +995,19 @@
     "open_market": {
       "label": "Open Market / Street Rate",
       "benchmark": "open_market",
-      "fix": 2894000.0,
+      "fix": 2920000.0,
       "band": {
-        "p25": 2881250.0,
-        "p75": 2894000.0
+        "p25": 2906950.0,
+        "p75": 2920000.0
       },
-      "dispersion": 0.004405666897028334,
+      "dispersion": 0.004469178082191781,
       "status": "Green",
       "withheld": false,
       "withhold_reasons": [],
       "source_medians": {
-        "bonbast": 2894000.0,
-        "navasan": 2894000.0,
-        "tgju_street": 2868500.0
+        "bonbast": 2920000.0,
+        "navasan": 2920000.0,
+        "tgju_street": 2893900.0
       },
       "source_units": {
         "bonbast": "toman",
@@ -1101,22 +1035,22 @@
     "official": {
       "label": "Official Commercial USD Rate",
       "benchmark": "official",
-      "fix": 2035505.0,
+      "fix": 2039576.0,
       "band": {
-        "p25": 2035505.0,
-        "p75": 2035505.0
+        "p25": 2039576.0,
+        "p75": 2039576.0
       },
       "dispersion": 0.0,
       "status": "Green",
       "withheld": false,
       "withhold_reasons": [],
       "source_medians": {
-        "commercial_aux_a": 2035505.0,
-        "commercial_aux_b": 2035505.0,
-        "commercial_aux_c": 2035505.0,
-        "commercial_aux": 2035505.0,
-        "commercial_profile_transfer": 2035505.0,
-        "commercial_profile_sana": 2035505.0
+        "commercial_aux_a": 2039576.0,
+        "commercial_aux_b": 2039576.0,
+        "commercial_aux_c": 2039576.0,
+        "commercial_aux": 2039576.0,
+        "commercial_profile_transfer": 2039576.0,
+        "commercial_profile_sana": 2039576.0
       },
       "source_units": {
         "commercial_aux_a": "rial",
@@ -1139,23 +1073,21 @@
         "alanchand_street": "source family not used for this benchmark",
         "navasan": "source family not used for this benchmark",
         "tgju_street": "source family not used for this benchmark",
-        "commercial_aux_a": "latest valid quote selected at 2026-12-19T15:01:18Z",
-        "commercial_aux_b": "latest valid quote selected at 2026-12-19T15:01:18Z",
-        "commercial_aux_c": "latest valid quote selected at 2026-12-19T15:01:18Z",
-        "commercial_aux": "latest valid quote selected at 2026-12-19T15:01:18Z",
-        "commercial_profile_transfer": "latest valid quote selected at 2026-12-19T15:01:18Z",
-        "commercial_profile_sana": "latest valid quote selected at 2026-12-19T15:01:18Z",
+        "commercial_aux_a": "latest valid quote selected at 2026-12-20T08:27:11Z",
+        "commercial_aux_b": "latest valid quote selected at 2026-12-20T08:27:11Z",
+        "commercial_aux_c": "latest valid quote selected at 2026-12-20T08:27:11Z",
+        "commercial_aux": "latest valid quote selected at 2026-12-20T08:27:11Z",
+        "commercial_profile_transfer": "older quote (2026-12-19T08:30:00Z) than freshest source (2026-12-20T08:27:11Z)",
+        "commercial_profile_sana": "older quote (2026-12-19T08:30:00Z) than freshest source (2026-12-20T08:27:11Z)",
         "alanchand": "source family not used for this benchmark"
       },
       "selected_sources": [
         "commercial_aux",
         "commercial_aux_a",
         "commercial_aux_b",
-        "commercial_aux_c",
-        "commercial_profile_sana",
-        "commercial_profile_transfer"
+        "commercial_aux_c"
       ],
-      "selected_quote_time": "2026-12-19T15:01:18Z",
+      "selected_quote_time": "2026-12-20T08:27:11Z",
       "selection_method": "freshest_quote_time",
       "using_stale_fallback": false,
       "stale_fallback_sources": [],
@@ -1164,18 +1096,18 @@
     "regional_transfer": {
       "label": "Regional Transfer Rate",
       "benchmark": "regional_transfer",
-      "fix": 2965300.0,
+      "fix": 2994000.0,
       "band": {
-        "p25": 2965300.0,
-        "p75": 2965300.0
+        "p25": 2994000.0,
+        "p75": 2994000.0
       },
       "dispersion": 0.0,
       "status": "Green",
       "withheld": false,
       "withhold_reasons": [],
       "source_medians": {
-        "navasan": 2965300.0,
-        "alanchand": 2965300.0
+        "navasan": 2994000.0,
+        "alanchand": 2994000.0
       },
       "source_units": {
         "navasan": "mixed",
@@ -1203,18 +1135,18 @@
     "crypto_usdt": {
       "label": "Crypto Dollar (USDT)",
       "benchmark": "crypto_usdt",
-      "fix": 2912000.0,
+      "fix": 2906000.0,
       "band": {
-        "p25": 2912000.0,
-        "p75": 2912000.0
+        "p25": 2906000.0,
+        "p75": 2906000.0
       },
       "dispersion": 0.0,
       "status": "Green",
       "withheld": false,
       "withhold_reasons": [],
       "source_medians": {
-        "navasan": 2912000.0,
-        "alanchand": 2912000.0
+        "navasan": 2906000.0,
+        "alanchand": 2906000.0
       },
       "source_units": {
         "navasan": "mixed",
@@ -1242,18 +1174,18 @@
     "emami_gold_coin": {
       "label": "Emami Gold Coin",
       "benchmark": "emami_gold_coin",
-      "fix": 2525000000.0,
+      "fix": 2505000000.0,
       "band": {
-        "p25": 2525000000.0,
-        "p75": 2525000000.0
+        "p25": 2505000000.0,
+        "p75": 2505000000.0
       },
       "dispersion": 0.0,
       "status": "Green",
       "withheld": false,
       "withhold_reasons": [],
       "source_medians": {
-        "bonbast": 2525000000.0,
-        "navasan": 2525000000.0
+        "bonbast": 2505000000.0,
+        "navasan": 2505000000.0
       },
       "source_units": {
         "bonbast": "toman",
@@ -1282,49 +1214,49 @@
   "indicators": {
     "street_official_gap_pct": {
       "label": "Street-Official Gap",
-      "value": 42.17602020137509,
+      "value": 43.16701118271641,
       "available": true,
       "formula": "((street_usd_irr - official_commercial_usd_irr) / official_commercial_usd_irr) * 100"
     },
     "street_transfer_gap_pct": {
       "label": "Street-Transfer Gap",
-      "value": -2.4044784676086737,
+      "value": -2.4716098864395457,
       "available": true,
       "formula": "((street_usd_irr - regional_transfer_usd_irr) / regional_transfer_usd_irr) * 100"
     },
     "street_crypto_gap_pct": {
       "label": "Street-Crypto Gap",
-      "value": 0.6219765031098825,
+      "value": -0.4794520547945206,
       "available": true,
       "formula": "((crypto_usdt_irr - street_usd_irr) / street_usd_irr) * 100"
     },
     "street_gold_gap_pct": {
       "label": "Street-Gold Gap",
-      "value": 23.758130051414756,
+      "value": 21.68464004663363,
       "available": true,
       "formula": "((gold_implied_usd_irr - street_usd_irr) / street_usd_irr) * 100"
     },
     "official_commercial_trend_7d": {
       "label": "Official 7d Trend",
-      "value": 3.248450516190261,
+      "value": 1.2059910523244506,
       "available": true,
       "formula": "7-day percent change of official_commercial_usd_irr"
     }
   },
   "computed": {
-    "fix": 2894000.0,
+    "fix": 2920000.0,
     "band": {
-      "p25": 2881250.0,
-      "p75": 2894000.0
+      "p25": 2906950.0,
+      "p75": 2920000.0
     },
-    "dispersion": 0.004405666897028334,
+    "dispersion": 0.004469178082191781,
     "status": "Green",
     "withheld": false,
     "withhold_reasons": [],
     "source_medians": {
-      "bonbast": 2894000.0,
-      "navasan": 2894000.0,
-      "tgju_street": 2868500.0
+      "bonbast": 2920000.0,
+      "navasan": 2920000.0,
+      "tgju_street": 2893900.0
     },
     "source_units": {
       "bonbast": "toman",
@@ -1337,31 +1269,31 @@
     "benchmarks": {
       "open_market": {
         "label": "Open Market / Street Rate",
-        "value": 2894000.0,
+        "value": 2920000.0,
         "available": true,
         "is_primary": true
       },
       "official": {
         "label": "Official Commercial USD Rate",
-        "value": 2035505.0,
+        "value": 2039576.0,
         "available": true,
         "is_primary": false
       },
       "regional_transfer": {
         "label": "Regional Transfer Rate",
-        "value": 2965300.0,
+        "value": 2994000.0,
         "available": true,
         "is_primary": false
       },
       "crypto_usdt": {
         "label": "Crypto Dollar (USDT)",
-        "value": 2912000.0,
+        "value": 2906000.0,
         "available": true,
         "is_primary": false
       },
       "emami_gold_coin": {
         "label": "Emami Gold Coin",
-        "value": 2525000000.0,
+        "value": 2505000000.0,
         "available": true,
         "is_primary": false
       }
@@ -1369,50 +1301,50 @@
     "indicators": {
       "street_official_gap_pct": {
         "label": "Street-Official Gap",
-        "value": 42.17602020137509,
+        "value": 43.16701118271641,
         "available": true,
         "formula": "((street_usd_irr - official_commercial_usd_irr) / official_commercial_usd_irr) * 100"
       },
       "street_transfer_gap_pct": {
         "label": "Street-Transfer Gap",
-        "value": -2.4044784676086737,
+        "value": -2.4716098864395457,
         "available": true,
         "formula": "((street_usd_irr - regional_transfer_usd_irr) / regional_transfer_usd_irr) * 100"
       },
       "street_crypto_gap_pct": {
         "label": "Street-Crypto Gap",
-        "value": 0.6219765031098825,
+        "value": -0.4794520547945206,
         "available": true,
         "formula": "((crypto_usdt_irr - street_usd_irr) / street_usd_irr) * 100"
       },
       "street_gold_gap_pct": {
         "label": "Street-Gold Gap",
-        "value": 23.758130051414756,
+        "value": 21.68464004663363,
         "available": true,
         "formula": "((gold_implied_usd_irr - street_usd_irr) / street_usd_irr) * 100"
       },
       "official_commercial_trend_7d": {
         "label": "Official 7d Trend",
-        "value": 3.248450516190261,
+        "value": 1.2059910523244506,
         "available": true,
         "formula": "7-day percent change of official_commercial_usd_irr"
       }
     }
   },
   "normalized_metrics": {
-    "street_usd_irr": 2894000.0,
-    "official_commercial_usd_irr": 2035505.0,
-    "regional_transfer_usd_irr": 2965300.0,
-    "crypto_usdt_irr": 2912000.0,
-    "emami_coin_irr": 2525000000.0,
-    "street_official_gap_pct": 42.17602020137509,
-    "street_transfer_gap_pct": -2.4044784676086737,
-    "street_crypto_gap_pct": 0.6219765031098825,
-    "street_gold_gap_pct": 23.758130051414756,
-    "gold_implied_usd_irr": 3581560.283687943,
+    "street_usd_irr": 2920000.0,
+    "official_commercial_usd_irr": 2039576.0,
+    "regional_transfer_usd_irr": 2994000.0,
+    "crypto_usdt_irr": 2906000.0,
+    "emami_coin_irr": 2505000000.0,
+    "street_official_gap_pct": 43.16701118271641,
+    "street_transfer_gap_pct": -2.4716098864395457,
+    "street_crypto_gap_pct": -0.4794520547945206,
+    "street_gold_gap_pct": 21.68464004663363,
+    "gold_implied_usd_irr": 3553191.489361702,
     "gold_usd_per_oz": 3000.0,
     "gold_price_basis": "fixed_assumption_not_live_quote",
-    "official_commercial_trend_7d": 3.248450516190261,
+    "official_commercial_trend_7d": 1.2059910523244506,
     "street_confidence_status": "Green",
     "source_unit": "mixed",
     "normalized_unit": "rial"
@@ -1442,7 +1374,7 @@
           "price_dollar_rl"
         ]
       },
-      "commercial_aux_c": {
+      "commercial_aux_b": {
         "official": [
           "ice_transfer_usd_sell",
           "ice_currency_usd_sell",
@@ -1450,7 +1382,7 @@
           "ice_commodity_transfer_usd_sell"
         ]
       },
-      "commercial_aux_b": {
+      "commercial_aux_c": {
         "official": [
           "ice_transfer_usd_sell",
           "ice_currency_usd_sell",
@@ -1522,54 +1454,54 @@
   },
   "publication_selection": {
     "rule": "prefer latest valid intraday attempt in publication window; repair from latest valid same-day intraday read when no window-valid attempt exists",
-    "selection_scope": "same_day_repair",
+    "selection_scope": "publication_window",
     "window_utc": {
       "start": "13:45",
       "end": "14:15"
     },
-    "candidate_count": 0,
-    "valid_candidate_count": 0,
-    "same_day_candidate_count": 3,
-    "valid_same_day_candidate_count": 3,
-    "selected_collected_at": "2026-12-19T15:10:37Z",
-    "latest_candidate_collected_at": "2026-12-19T15:10:37Z",
-    "selected_attempt_file": "intraday/2026-12-19/15-10-37.json",
+    "candidate_count": 3,
+    "valid_candidate_count": 3,
+    "same_day_candidate_count": 4,
+    "valid_same_day_candidate_count": 4,
+    "selected_collected_at": "2026-12-20T14:14:00Z",
+    "latest_candidate_collected_at": "2026-12-20T14:14:00Z",
+    "selected_attempt_file": "intraday/2026-12-20/14-14-00.json",
     "selected_valid": true,
-    "used_fallback": true,
-    "basis_label": "Repaired from latest valid same-day intraday read",
-    "selection_reason": "no valid publication-window attempt; selected latest valid same-day intraday read",
+    "used_fallback": false,
+    "basis_label": "Selected from intraday publication window",
+    "selection_reason": "latest valid intraday attempt in publication window",
     "street_source_count_used": 3,
     "same_as_previous_day": false,
-    "previous_day_fix": 2900000.0,
-    "delta_vs_previous_day": -6000.0,
-    "delta_pct_vs_previous_day": -0.20689655172413793
+    "previous_day_fix": 2894000.0,
+    "delta_vs_previous_day": 26000.0,
+    "delta_pct_vs_previous_day": 0.8984105044920525
   },
   "revision": 0,
   "revision_reason": null,
   "revised_at": null,
-  "original_as_of": "2026-12-19T15:11:41Z",
+  "original_as_of": "2026-12-20T14:20:00Z",
   "original_publication_selection": {
     "rule": "prefer latest valid intraday attempt in publication window; repair from latest valid same-day intraday read when no window-valid attempt exists",
-    "selection_scope": "same_day_repair",
+    "selection_scope": "publication_window",
     "window_utc": {
       "start": "13:45",
       "end": "14:15"
     },
-    "candidate_count": 0,
-    "valid_candidate_count": 0,
-    "same_day_candidate_count": 3,
-    "valid_same_day_candidate_count": 3,
-    "selected_collected_at": "2026-12-19T15:10:37Z",
-    "latest_candidate_collected_at": "2026-12-19T15:10:37Z",
-    "selected_attempt_file": "intraday/2026-12-19/15-10-37.json",
+    "candidate_count": 3,
+    "valid_candidate_count": 3,
+    "same_day_candidate_count": 4,
+    "valid_same_day_candidate_count": 4,
+    "selected_collected_at": "2026-12-20T14:14:00Z",
+    "latest_candidate_collected_at": "2026-12-20T14:14:00Z",
+    "selected_attempt_file": "intraday/2026-12-20/14-14-00.json",
     "selected_valid": true,
-    "used_fallback": true,
-    "basis_label": "Repaired from latest valid same-day intraday read",
-    "selection_reason": "no valid publication-window attempt; selected latest valid same-day intraday read",
+    "used_fallback": false,
+    "basis_label": "Selected from intraday publication window",
+    "selection_reason": "latest valid intraday attempt in publication window",
     "street_source_count_used": 3,
     "same_as_previous_day": false,
-    "previous_day_fix": 2900000.0,
-    "delta_vs_previous_day": -6000.0,
-    "delta_pct_vs_previous_day": -0.20689655172413793
+    "previous_day_fix": 2894000.0,
+    "delta_vs_previous_day": 26000.0,
+    "delta_pct_vs_previous_day": 0.8984105044920525
   }
 }
