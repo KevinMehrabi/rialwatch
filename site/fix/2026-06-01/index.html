@@ -32,8 +32,9 @@
 <link rel="preload" href="/assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/ibm-plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/tabler/tabler.min.css">
-<link rel="stylesheet" href="/assets/css/dashboard.css?v=20261216-quotes">
+<link rel="stylesheet" href="/assets/css/dashboard.css?v=20261218-analytics">
 <script src="/assets/js/site-shell.js?v=20261012-history" defer></script>
+<script src="/assets/js/analytics.js" defer></script>
 </head>
 <body>
 <header class="site-header">
@@ -49,8 +50,8 @@
       <a href="/methodology/">Methodology</a>
       <a href="/status/">Sources</a>
     </nav>
-    <div class="site-updated" id="site-last-update" data-ts="2026-12-19T09:37:43Z" title="Site update time. Individual benchmark observations may be older.">
-      <span class="updated-label">Site updated</span><time datetime="2026-12-19T09:37:43Z">Dec 19, 2026 · 09:37 UTC</time>
+    <div class="site-updated" id="site-last-update" data-ts="2026-12-20T00:00:22Z" title="Site update time. Individual benchmark observations may be older.">
+      <span class="updated-label">Site updated</span><time datetime="2026-12-20T00:00:22Z">Dec 20, 2026 · 00:00 UTC</time>
     </div>
     <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to light mode">
       <span class="theme-toggle-track" aria-hidden="true"><span class="theme-toggle-thumb">
@@ -129,9 +130,18 @@
 </div>
 </main>
 <footer class="site-footer">
-  <div class="site-generated-at">Site updated <time datetime="2026-12-19T09:37:43Z">Dec 19, 2026 · 09:37 UTC</time></div>
+  <div class="site-generated-at">Site updated <time datetime="2026-12-20T00:00:22Z">Dec 20, 2026 · 00:00 UTC</time></div>
   <div class="site-footer-credit">A Kevin Mehrabi Production</div>
   <div class="site-footer-contact">Contact: <a href="https://linktr.ee/kmehrabi" target="_blank" rel="noopener noreferrer">@KMehrabi</a></div>
+  <button hidden id="analytics-settings" aria-controls="analytics-choice">Analytics Settings</button>
 </footer>
+<dialog id="analytics-choice" aria-labelledby="analytics-title" aria-describedby="analytics-description">
+  <strong id="analytics-title">Optional Analytics</strong>
+  <p id="analytics-description">May we use Google Analytics cookies to measure visits and see which pages people use? You can change your choice in the footer. <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">How Google uses data</a></p>
+  <div>
+    <button class="pill-button" value="deny">Decline</button>
+    <button class="pill-button" value="allow">Allow Analytics</button>
+  </div>
+</dialog>
 </body>
 </html>
