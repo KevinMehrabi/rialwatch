@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-22T14:50:58Z",
-  "new_board_channels_discovered": 215,
+  "generated_at": "2026-12-22T23:43:53Z",
+  "new_board_channels_discovered": 214,
   "channels_with_dubai_quotes": [
     "abshenasaniha",
     "aghadolar",
@@ -32,6 +32,7 @@
     "tomandollar110"
   ],
   "channels_with_herat_quotes": [
+    "aghaye_eghtesad",
     "aghohmpeq1",
     "ahanmarketco",
     "akhbrdolar1",
@@ -44,7 +45,6 @@
   ],
   "channels_with_sulaymaniyah_quotes": [
     "bonbast_tehran_harat",
-    "commercial_and_investment_sama",
     "dollariraqi",
     "exchangeratescountries",
     "moneytransfersarafi",
@@ -56,7 +56,6 @@
     "tomandollar110"
   ],
   "channels_with_tehran_quotes": [
-    "aghaye_eghtesad",
     "ahan_online",
     "ahanborhanii",
     "ahanmarketco",
@@ -72,6 +71,7 @@
     "berlinbfarsi",
     "bonbast_tehran_harat",
     "boukan_arzz",
+    "bourse24ir",
     "bourseengineering1",
     "boursenegar_ir",
     "caspian_ex",
@@ -122,11 +122,13 @@
     "arz_tala_online",
     "arzmash",
     "arzyabi_tehran",
+    "banehdollar",
     "bazar360",
     "bidarbourse",
     "centralbankof_iran",
     "danielexchange",
     "exchangeratescountries",
+    "ir_dolar",
     "moneytransfersarafi",
     "navasan_public_currency_board",
     "navasanchannel",
@@ -138,7 +140,6 @@
     "tomandollar110"
   ],
   "channels_with_germany_quotes": [
-    "beiunsinhamburg",
     "berlin_pay",
     "berlinbfarsi",
     "boursenegar_ir",
@@ -164,7 +165,6 @@
     "sarafionlineuk"
   ],
   "channels_with_armenia_quotes": [
-    "aghaye_eghtesad",
     "amd_official_channel",
     "arz_tala_online",
     "arzchande",
@@ -194,13 +194,13 @@
   "qatar_display_state": "publish",
   "armenia_display_state": "publish",
   "source_registry": {
-    "total_sources": 377,
-    "active_sources": 360,
+    "total_sources": 378,
+    "active_sources": 361,
     "sources_by_country": {
       "Afghanistan": 12,
       "Armenia": 1,
       "Germany": 15,
-      "Iran": 197,
+      "Iran": 198,
       "Iraq": 9,
       "Qatar": 2,
       "Turkey": 13,
@@ -209,23 +209,23 @@
       "unknown": 77
     },
     "sources_by_kind": {
-      "aggregator": 21,
+      "aggregator": 22,
       "exchange_shop": 180,
-      "regional_fx_board": 43,
-      "regional_market_channel": 100,
+      "regional_fx_board": 44,
+      "regional_market_channel": 99,
       "settlement_channel": 9,
       "unknown": 24
     },
     "sources_by_signal_family": {
       "direct_shop_expansion": 105,
-      "regional_fx_board": 266,
+      "regional_fx_board": 267,
       "regional_market_signal": 238
     },
-    "active_iran_sources": 189
+    "active_iran_sources": 190
   },
   "search_debug": {
-    "successful_search_requests": 177,
-    "failed_search_requests": 449,
+    "successful_search_requests": 117,
+    "failed_search_requests": 509,
     "query_stats": {
       "site:t.me دلار دبی": {
         "group": "persian",
@@ -277,7 +277,7 @@
       },
       "site:t.me نرخ ارز و طلا در امارات": {
         "group": "persian",
-        "candidate_hits": 10
+        "candidate_hits": 0
       },
       "site:t.me/s نرخ ارز و طلا در امارات": {
         "group": "persian",
@@ -565,7 +565,7 @@
       },
       "site:t.me دلار فرانکفورت": {
         "group": "persian",
-        "candidate_hits": 12
+        "candidate_hits": 0
       },
       "site:t.me/s دلار فرانکفورت": {
         "group": "persian",
@@ -597,7 +597,7 @@
       },
       "site:t.me دلار برلین": {
         "group": "persian",
-        "candidate_hits": 10
+        "candidate_hits": 0
       },
       "site:t.me/s دلار برلین": {
         "group": "persian",
@@ -641,7 +641,7 @@
       },
       "site:t.me/s صرافی آلمان یورو": {
         "group": "persian",
-        "candidate_hits": 14
+        "candidate_hits": 0
       },
       "site:t.me حواله آلمان یورو": {
         "group": "persian",
@@ -677,7 +677,7 @@
       },
       "site:t.me برلین یورو": {
         "group": "persian",
-        "candidate_hits": 0
+        "candidate_hits": 10
       },
       "site:t.me/s برلین یورو": {
         "group": "persian",
@@ -805,7 +805,7 @@
       },
       "site:t.me قطر دلار تومان": {
         "group": "persian",
-        "candidate_hits": 0
+        "candidate_hits": 10
       },
       "site:t.me/s قطر دلار تومان": {
         "group": "persian",
@@ -1129,11 +1129,11 @@
       },
       "armenian dram toman telegram": {
         "group": "support",
-        "candidate_hits": 0
+        "candidate_hits": 2
       },
       "amd toman iran telegram": {
         "group": "support",
-        "candidate_hits": 0
+        "candidate_hits": 1
       },
       "armenia remittance iran telegram": {
         "group": "support",
@@ -1277,7 +1277,7 @@
       },
       "site:t.me/s hamburg_euro": {
         "group": "german",
-        "candidate_hits": 0
+        "candidate_hits": 10
       },
       "site:t.me koln_euro": {
         "group": "german",
