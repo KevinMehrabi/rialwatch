@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-21T16:48:49Z",
+  "generated_at": "2026-12-22T01:33:40Z",
   "diagnostics_only": true,
-  "benchmark_weighted_rate": 2920000.0,
-  "total_usable_records": 92,
-  "total_contributing_channels": 17,
+  "benchmark_weighted_rate": 2899000.0,
+  "total_usable_records": 104,
+  "total_contributing_channels": 15,
   "publishable_basket_count": 1,
   "added_p1_candidates": [
     {
@@ -36,10 +36,10 @@
     }
   ],
   "source_category_mix": {
-    "direct_shop": 57,
-    "market_channel": 8,
+    "direct_shop": 59,
+    "market_channel": 20,
     "regional_market_channel": 18,
-    "settlement_exchange": 9
+    "settlement_exchange": 7
   },
   "locality_internal_status": {
     "UAE": "active"
@@ -59,16 +59,16 @@
       "publishable": false,
       "usable_record_count": 18,
       "contributing_channel_count": 1,
-      "basket_confidence": 71.92,
+      "basket_confidence": 70.72,
       "suppression_reason": "single_channel_concentration",
       "internal_status": ""
     },
     {
       "basket_name": "UAE",
       "publishable": true,
-      "usable_record_count": 31,
+      "usable_record_count": 22,
       "contributing_channel_count": 6,
-      "basket_confidence": 92.92,
+      "basket_confidence": 97.26,
       "suppression_reason": "",
       "internal_status": "active"
     },
@@ -129,14 +129,25 @@
     {
       "basket_name": "unknown",
       "publishable": true,
-      "usable_record_count": 7,
+      "usable_record_count": 19,
       "contributing_channel_count": 2,
-      "basket_confidence": 66.95,
+      "basket_confidence": 76.49,
       "suppression_reason": "",
       "internal_status": ""
     }
   ],
   "channels": [
+    {
+      "handle": "mazanehnet",
+      "title": "مظنه ارز در بازار تهران",
+      "locality": "Iran",
+      "source_category": "direct_shop",
+      "source_priority": "P2",
+      "usable_record_count": 19,
+      "average_quality": 67.79,
+      "average_freshness": 53.05,
+      "from_new_p1": false
+    },
     {
       "handle": "istanbulexchange_com",
       "title": "نرخ لحظه‌ای دلار، لیر، یورو کاپالی چارشی استانبول",
@@ -144,19 +155,19 @@
       "source_category": "regional_market_channel",
       "source_priority": "P1",
       "usable_record_count": 18,
-      "average_quality": 96.0,
-      "average_freshness": 100.0,
+      "average_quality": 91.0,
+      "average_freshness": 88.0,
       "from_new_p1": true
     },
     {
-      "handle": "mazanehnet",
-      "title": "مظنه ارز در بازار تهران",
-      "locality": "Iran",
-      "source_category": "direct_shop",
+      "handle": "irancrypto",
+      "title": "IranCrypto",
+      "locality": "unknown",
+      "source_category": "market_channel",
       "source_priority": "P2",
-      "usable_record_count": 16,
-      "average_quality": 65.0,
-      "average_freshness": 45.0,
+      "usable_record_count": 10,
+      "average_quality": 71.2,
+      "average_freshness": 85.6,
       "from_new_p1": false
     },
     {
@@ -171,14 +182,14 @@
       "from_new_p1": false
     },
     {
-      "handle": "uae:hiemarat.com",
-      "title": "نرخ لحظه ای درهم طلا و نقره در دبی به تومان، های امارات",
-      "locality": "UAE",
-      "source_category": "direct_shop",
-      "source_priority": "uae_review",
-      "usable_record_count": 10,
-      "average_quality": 74.0,
-      "average_freshness": 92.0,
+      "handle": "irancurrency",
+      "title": "قیمت لحظه ای دلار ، ارز ، سکه و طلا",
+      "locality": "unknown",
+      "source_category": "market_channel",
+      "source_priority": "P1",
+      "usable_record_count": 9,
+      "average_quality": 80.89,
+      "average_freshness": 79.11,
       "from_new_p1": false
     },
     {
@@ -193,12 +204,34 @@
       "from_new_p1": false
     },
     {
+      "handle": "uae:arzbin.com",
+      "title": "قیمت درهم امروز ۷۸٬۹۵۰ تومان",
+      "locality": "UAE",
+      "source_category": "settlement_exchange",
+      "source_priority": "uae_review",
+      "usable_record_count": 7,
+      "average_quality": 74.0,
+      "average_freshness": 92.0,
+      "from_new_p1": false
+    },
+    {
       "handle": "uae:residency24.com",
       "title": "صرافی‌های ایرانی در دبی؛ انتقال پول و نرخ ارز",
       "locality": "UAE",
       "source_category": "settlement_exchange",
       "source_priority": "uae_review",
       "usable_record_count": 7,
+      "average_quality": 74.0,
+      "average_freshness": 92.0,
+      "from_new_p1": false
+    },
+    {
+      "handle": "uae:hiemarat.com",
+      "title": "نرخ لحظه ای درهم طلا و نقره در دبی به تومان، های امارات",
+      "locality": "UAE",
+      "source_category": "direct_shop",
+      "source_priority": "uae_review",
+      "usable_record_count": 6,
       "average_quality": 74.0,
       "average_freshness": 92.0,
       "from_new_p1": false
@@ -215,46 +248,13 @@
       "from_new_p1": false
     },
     {
-      "handle": "irancurrency",
-      "title": "قیمت لحظه ای دلار ، ارز ، سکه و طلا",
-      "locality": "unknown",
-      "source_category": "market_channel",
-      "source_priority": "P1",
-      "usable_record_count": 4,
-      "average_quality": 78.0,
-      "average_freshness": 71.0,
-      "from_new_p1": false
-    },
-    {
-      "handle": "irancrypto",
-      "title": "IranCrypto",
-      "locality": "unknown",
-      "source_category": "market_channel",
-      "source_priority": "P2",
-      "usable_record_count": 3,
-      "average_quality": 68.0,
-      "average_freshness": 76.0,
-      "from_new_p1": false
-    },
-    {
-      "handle": "uae:gooyadubai.ae",
-      "title": "قیمت طلا در دبی و امارات امروز",
+      "handle": "uae:yekrial.com",
+      "title": "قیمت درهم امارات در دبی - صرافی های ایرانی در دبی",
       "locality": "UAE",
       "source_category": "direct_shop",
       "source_priority": "uae_review",
-      "usable_record_count": 3,
-      "average_quality": 74.0,
-      "average_freshness": 92.0,
-      "from_new_p1": false
-    },
-    {
-      "handle": "uae:thomascook.in",
-      "title": "UAE Dirham (AED) Rate Today",
-      "locality": "UAE",
-      "source_category": "settlement_exchange",
-      "source_priority": "uae_review",
-      "usable_record_count": 3,
-      "average_quality": 74.33,
+      "usable_record_count": 2,
+      "average_quality": 84.0,
       "average_freshness": 92.0,
       "from_new_p1": false
     },
@@ -270,21 +270,10 @@
       "from_new_p1": false
     },
     {
-      "handle": "uae:etcurrency.com",
-      "title": "Send Money to UAE 2026 — Best Rates & What Your Recipient Gets in AED",
+      "handle": "uae:gooyadubai.ae",
+      "title": "قیمت طلا در دبی و امارات امروز",
       "locality": "UAE",
       "source_category": "direct_shop",
-      "source_priority": "uae_review",
-      "usable_record_count": 1,
-      "average_quality": 93.0,
-      "average_freshness": 92.0,
-      "from_new_p1": false
-    },
-    {
-      "handle": "uae:ezrate.me",
-      "title": "قیمت دلار دبی امروز",
-      "locality": "UAE",
-      "source_category": "settlement_exchange",
       "source_priority": "uae_review",
       "usable_record_count": 1,
       "average_quality": 74.0,
@@ -293,18 +282,7 @@
     },
     {
       "handle": "uae:khanesarmaye.com",
-      "title": "قیمت درهم امارات امروز ۳۰ آذر ۱۴۰۵",
-      "locality": "UAE",
-      "source_category": "settlement_exchange",
-      "source_priority": "uae_review",
-      "usable_record_count": 1,
-      "average_quality": 74.0,
-      "average_freshness": 92.0,
-      "from_new_p1": false
-    },
-    {
-      "handle": "uae:sarafijafari.com",
-      "title": "قیمت درهم امارات به تومان امروز + تحلیل روزانه",
+      "title": "قیمت درهم امارات امروز ۱ دی ۱۴۰۵",
       "locality": "UAE",
       "source_category": "settlement_exchange",
       "source_priority": "uae_review",
