@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-12-23T14:35:18Z",
+  "generated_at": "2026-12-23T23:43:19Z",
   "diagnostics_only": true,
-  "benchmark_weighted_rate": 2902000.0,
+  "benchmark_weighted_rate": 2878000.0,
   "baskets": [
     {
       "basket_name": "Iran",
       "weighted_rate": 1659046.87,
       "median_rate": 1661875.0,
       "trimmed_mean_rate": 1660553.57,
-      "spread_vs_benchmark_pct": -42.8309,
+      "spread_vs_benchmark_pct": -42.3542,
       "usable_record_count": 16,
       "contributing_channel_count": 1,
       "fresh_contributing_channel_count": 0,
@@ -18,7 +18,7 @@
       "suppression_reason": "single_channel_concentration",
       "dispersion_cv": 0.004823,
       "top_channel_share": 1.0,
-      "outliers_removed": 2,
+      "outliers_removed": 3,
       "source_category_mix": {
         "direct_shop": 16
       },
@@ -31,14 +31,14 @@
       "weighted_rate": 2905233.33,
       "median_rate": 2904300.0,
       "trimmed_mean_rate": 2905200.0,
-      "spread_vs_benchmark_pct": 0.1114,
+      "spread_vs_benchmark_pct": 0.9463,
       "usable_record_count": 18,
       "contributing_channel_count": 1,
       "fresh_contributing_channel_count": 1,
       "fresh_contributing_channels": [
         "istanbulexchange_com"
       ],
-      "basket_confidence": 71.85,
+      "basket_confidence": 70.65,
       "publishable": false,
       "suppression_reason": "single_channel_concentration",
       "dispersion_cv": 0.001289,
@@ -53,33 +53,31 @@
     },
     {
       "basket_name": "UAE",
-      "weighted_rate": 2265899.09,
-      "median_rate": 2276950.0,
-      "trimmed_mean_rate": 2286343.69,
-      "spread_vs_benchmark_pct": -21.9194,
-      "usable_record_count": 15,
-      "contributing_channel_count": 4,
-      "fresh_contributing_channel_count": 4,
+      "weighted_rate": 1891204.56,
+      "median_rate": 1836250.0,
+      "trimmed_mean_rate": 1885304.11,
+      "spread_vs_benchmark_pct": -34.2875,
+      "usable_record_count": 16,
+      "contributing_channel_count": 3,
+      "fresh_contributing_channel_count": 3,
       "fresh_contributing_channels": [
-        "uae:gooyadubai.ae",
         "uae:hiemarat.com",
-        "uae:sarafijafari.com",
+        "uae:residency24.com",
         "uae:tomanxe.com"
       ],
-      "basket_confidence": 81.68,
+      "basket_confidence": 85.48,
       "publishable": true,
       "suppression_reason": "",
-      "dispersion_cv": 0.13043,
-      "top_channel_share": 0.338815,
-      "outliers_removed": 0,
+      "dispersion_cv": 0.071302,
+      "top_channel_share": 0.436862,
+      "outliers_removed": 6,
       "source_category_mix": {
-        "direct_shop": 12,
-        "settlement_exchange": 3
+        "direct_shop": 14,
+        "settlement_exchange": 2
       },
       "channels": [
-        "uae:gooyadubai.ae",
         "uae:hiemarat.com",
-        "uae:sarafijafari.com",
+        "uae:residency24.com",
         "uae:tomanxe.com"
       ]
     },
@@ -114,7 +112,7 @@
       "weighted_rate": 1887207.7,
       "median_rate": 1915000.0,
       "trimmed_mean_rate": 1898333.33,
-      "spread_vs_benchmark_pct": -34.9687,
+      "spread_vs_benchmark_pct": -34.4264,
       "usable_record_count": 6,
       "contributing_channel_count": 1,
       "fresh_contributing_channel_count": 0,
@@ -173,25 +171,25 @@
     },
     {
       "basket_name": "unknown",
-      "weighted_rate": 1604610.8,
-      "median_rate": 1599257.5,
-      "trimmed_mean_rate": 1605072.19,
-      "spread_vs_benchmark_pct": -44.7067,
-      "usable_record_count": 18,
+      "weighted_rate": 1598492.49,
+      "median_rate": 1596515.0,
+      "trimmed_mean_rate": 1597487.07,
+      "spread_vs_benchmark_pct": -44.4582,
+      "usable_record_count": 35,
       "contributing_channel_count": 2,
       "fresh_contributing_channel_count": 2,
       "fresh_contributing_channels": [
         "irancrypto",
         "irancurrency"
       ],
-      "basket_confidence": 76.46,
+      "basket_confidence": 76.4,
       "publishable": true,
       "suppression_reason": "",
-      "dispersion_cv": 0.006376,
-      "top_channel_share": 0.515524,
+      "dispersion_cv": 0.00631,
+      "top_channel_share": 0.515379,
       "outliers_removed": 1,
       "source_category_mix": {
-        "market_channel": 18
+        "market_channel": 35
       },
       "channels": [
         "irancrypto",

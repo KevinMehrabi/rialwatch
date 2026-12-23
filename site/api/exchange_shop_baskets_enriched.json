@@ -1,27 +1,27 @@
 {
-  "generated_at": "2026-12-23T14:49:40Z",
+  "generated_at": "2026-12-23T23:52:37Z",
   "diagnostics_only": true,
-  "benchmark_weighted_rate": 2902000.0,
+  "benchmark_weighted_rate": 2878000.0,
   "baskets": [
     {
       "basket_name": "Iran",
       "signal_type_used": "regional_market_channel",
-      "weighted_rate": 2880010.67,
-      "median_rate": 2877430.0,
-      "spread_vs_benchmark_pct": -0.7577,
-      "usable_record_count": 204,
+      "weighted_rate": 2880348.0,
+      "median_rate": 2878290.0,
+      "spread_vs_benchmark_pct": 0.0816,
+      "usable_record_count": 186,
       "contributing_source_count": 18,
-      "basket_confidence": 92.71,
-      "freshness_score": 88.91,
+      "basket_confidence": 92.13,
+      "freshness_score": 88.0,
       "freshness_status": "fresh",
       "publishable": true,
       "suppression_reason": "",
-      "dispersion_cv": 0.005315,
-      "outliers_removed": 96,
+      "dispersion_cv": 0.004789,
+      "outliers_removed": 98,
       "top_sources": [
-        "dollar_tehran3bze",
-        "dollarferdowsi",
-        "bonbast_tehran_harat"
+        "bonbast_tehran_harat",
+        "arzdolar",
+        "dollarferdowsi"
       ],
       "contributing_sources": [
         "ahanborhanii",
@@ -43,7 +43,7 @@
         "ir_dolar",
         "new_onlin"
       ],
-      "fresh_contributing_source_count": 13,
+      "fresh_contributing_source_count": 12,
       "fresh_contributing_sources": [
         "arzdolar",
         "banehdollar",
@@ -55,7 +55,6 @@
         "dollarferdowsi",
         "dollarsprice22",
         "doolarharat",
-        "gold_mesghal",
         "ir_dolar",
         "new_onlin"
       ]
@@ -79,17 +78,17 @@
     {
       "basket_name": "Turkey",
       "signal_type_used": "regional_market_channel",
-      "weighted_rate": 2907776.86,
+      "weighted_rate": 2909595.23,
       "median_rate": 2904300.0,
-      "spread_vs_benchmark_pct": 0.1991,
+      "spread_vs_benchmark_pct": 1.0978,
       "usable_record_count": 57,
       "contributing_source_count": 3,
-      "basket_confidence": 95.0,
-      "freshness_score": 100.0,
+      "basket_confidence": 93.34,
+      "freshness_score": 90.32,
       "freshness_status": "fresh",
       "publishable": true,
       "suppression_reason": "",
-      "dispersion_cv": 0.022605,
+      "dispersion_cv": 0.022591,
       "outliers_removed": 0,
       "top_sources": [
         "istanbulexchange_com",
@@ -111,46 +110,43 @@
     {
       "basket_name": "Iraq",
       "signal_type_used": "regional_market_channel",
-      "weighted_rate": 2866623.81,
-      "median_rate": 2865000.0,
-      "spread_vs_benchmark_pct": -1.219,
-      "usable_record_count": 21,
-      "contributing_source_count": 2,
-      "basket_confidence": 89.23,
-      "freshness_score": 100.0,
+      "weighted_rate": 2863850.0,
+      "median_rate": 2863750.0,
+      "spread_vs_benchmark_pct": -0.4917,
+      "usable_record_count": 20,
+      "contributing_source_count": 1,
+      "basket_confidence": 81.23,
+      "freshness_score": 88.0,
       "freshness_status": "fresh",
       "publishable": true,
       "suppression_reason": "",
-      "dispersion_cv": 0.002193,
+      "dispersion_cv": 0.000215,
       "outliers_removed": 0,
       "top_sources": [
-        "bonbast_tehran_harat",
-        "aghaye_eghtesad"
-      ],
-      "contributing_sources": [
-        "aghaye_eghtesad",
         "bonbast_tehran_harat"
       ],
-      "fresh_contributing_source_count": 2,
+      "contributing_sources": [
+        "bonbast_tehran_harat"
+      ],
+      "fresh_contributing_source_count": 1,
       "fresh_contributing_sources": [
-        "aghaye_eghtesad",
         "bonbast_tehran_harat"
       ]
     },
     {
       "basket_name": "Afghanistan",
       "signal_type_used": "regional_market_channel",
-      "weighted_rate": 2868514.16,
-      "median_rate": 2866000.0,
-      "spread_vs_benchmark_pct": -1.1539,
-      "usable_record_count": 52,
-      "contributing_source_count": 7,
-      "basket_confidence": 94.37,
-      "freshness_score": 100.0,
+      "weighted_rate": 2866766.05,
+      "median_rate": 2864000.0,
+      "spread_vs_benchmark_pct": -0.3903,
+      "usable_record_count": 57,
+      "contributing_source_count": 6,
+      "basket_confidence": 92.94,
+      "freshness_score": 94.0,
       "freshness_status": "fresh",
       "publishable": true,
       "suppression_reason": "",
-      "dispersion_cv": 0.004163,
+      "dispersion_cv": 0.004231,
       "outliers_removed": 12,
       "top_sources": [
         "bonbast_tehran_harat",
@@ -158,7 +154,6 @@
         "haratdollar"
       ],
       "contributing_sources": [
-        "aghaye_eghtesad",
         "ahanmarketco",
         "akhbrdolar1",
         "altingcm",
@@ -166,9 +161,8 @@
         "doolarharat",
         "haratdollar"
       ],
-      "fresh_contributing_source_count": 5,
+      "fresh_contributing_source_count": 4,
       "fresh_contributing_sources": [
-        "aghaye_eghtesad",
         "akhbrdolar1",
         "bonbast_tehran_harat",
         "doolarharat",
@@ -177,19 +171,19 @@
     },
     {
       "basket_name": "UK",
-      "signal_type_used": "aggregator",
-      "weighted_rate": 2880416.93,
-      "median_rate": 2880500.0,
-      "spread_vs_benchmark_pct": -0.7437,
-      "usable_record_count": 66,
+      "signal_type_used": "regional_market_channel",
+      "weighted_rate": 2879018.58,
+      "median_rate": 2878000.0,
+      "spread_vs_benchmark_pct": 0.0354,
+      "usable_record_count": 64,
       "contributing_source_count": 4,
-      "basket_confidence": 95.39,
-      "freshness_score": 100.0,
+      "basket_confidence": 94.32,
+      "freshness_score": 94.0,
       "freshness_status": "fresh",
       "publishable": true,
       "suppression_reason": "",
-      "dispersion_cv": 0.002428,
-      "outliers_removed": 60,
+      "dispersion_cv": 0.002274,
+      "outliers_removed": 59,
       "top_sources": [
         "navasanchannel",
         "sarafha_com",
@@ -212,18 +206,18 @@
     {
       "basket_name": "Germany",
       "signal_type_used": "settlement_channel",
-      "weighted_rate": 2925078.56,
-      "median_rate": 2966000.0,
-      "spread_vs_benchmark_pct": 0.7953,
+      "weighted_rate": 2911609.42,
+      "median_rate": 2960000.0,
+      "spread_vs_benchmark_pct": 1.1678,
       "usable_record_count": 33,
       "contributing_source_count": 3,
-      "basket_confidence": 89.19,
+      "basket_confidence": 89.28,
       "freshness_score": 100.0,
       "freshness_status": "fresh",
       "publishable": true,
       "suppression_reason": "",
-      "dispersion_cv": 0.058875,
-      "outliers_removed": 15,
+      "dispersion_cv": 0.058111,
+      "outliers_removed": 14,
       "top_sources": [
         "hmtransfer",
         "berlin_pay",
@@ -243,30 +237,26 @@
     {
       "basket_name": "Qatar",
       "signal_type_used": "exchange_shop",
-      "weighted_rate": 5069066.25,
-      "median_rate": 5067250.0,
-      "spread_vs_benchmark_pct": 74.6749,
-      "usable_record_count": 2,
-      "contributing_source_count": 2,
-      "basket_confidence": 62.22,
-      "freshness_score": 77.0,
-      "freshness_status": "recent",
+      "weighted_rate": 5102500.0,
+      "median_rate": 5102500.0,
+      "spread_vs_benchmark_pct": 77.2933,
+      "usable_record_count": 1,
+      "contributing_source_count": 1,
+      "basket_confidence": 47.42,
+      "freshness_score": 45.0,
+      "freshness_status": "stale",
       "publishable": false,
       "suppression_reason": "insufficient_usable_records",
-      "dispersion_cv": 0.006956,
+      "dispersion_cv": 0.0,
       "outliers_removed": 0,
       "top_sources": [
-        "gold_mesghal",
-        "arz_tala_online"
-      ],
-      "contributing_sources": [
-        "arz_tala_online",
         "gold_mesghal"
       ],
-      "fresh_contributing_source_count": 1,
-      "fresh_contributing_sources": [
-        "arz_tala_online"
-      ]
+      "contributing_sources": [
+        "gold_mesghal"
+      ],
+      "fresh_contributing_source_count": 0,
+      "fresh_contributing_sources": []
     },
     {
       "basket_name": "Armenia",
