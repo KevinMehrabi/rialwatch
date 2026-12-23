@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T23:43:56Z",
+  "generated_at": "2026-12-23T14:35:18Z",
   "diagnostics_only": true,
   "benchmark_weighted_rate": 2902000.0,
   "baskets": [
@@ -28,20 +28,20 @@
     },
     {
       "basket_name": "Turkey",
-      "weighted_rate": 2910427.78,
-      "median_rate": 2910975.0,
-      "trimmed_mean_rate": 2910534.38,
-      "spread_vs_benchmark_pct": 0.2904,
+      "weighted_rate": 2905233.33,
+      "median_rate": 2904300.0,
+      "trimmed_mean_rate": 2905200.0,
+      "spread_vs_benchmark_pct": 0.1114,
       "usable_record_count": 18,
       "contributing_channel_count": 1,
       "fresh_contributing_channel_count": 1,
       "fresh_contributing_channels": [
         "istanbulexchange_com"
       ],
-      "basket_confidence": 70.74,
+      "basket_confidence": 71.85,
       "publishable": false,
       "suppression_reason": "single_channel_concentration",
-      "dispersion_cv": 0.000472,
+      "dispersion_cv": 0.001289,
       "top_channel_share": 1.0,
       "outliers_removed": 0,
       "source_category_mix": {
@@ -53,31 +53,33 @@
     },
     {
       "basket_name": "UAE",
-      "weighted_rate": 1934847.96,
-      "median_rate": 1836250.0,
-      "trimmed_mean_rate": 1924390.0,
-      "spread_vs_benchmark_pct": -33.3271,
-      "usable_record_count": 12,
-      "contributing_channel_count": 3,
-      "fresh_contributing_channel_count": 3,
+      "weighted_rate": 2265899.09,
+      "median_rate": 2276950.0,
+      "trimmed_mean_rate": 2286343.69,
+      "spread_vs_benchmark_pct": -21.9194,
+      "usable_record_count": 15,
+      "contributing_channel_count": 4,
+      "fresh_contributing_channel_count": 4,
       "fresh_contributing_channels": [
+        "uae:gooyadubai.ae",
         "uae:hiemarat.com",
-        "uae:residency24.com",
+        "uae:sarafijafari.com",
         "uae:tomanxe.com"
       ],
-      "basket_confidence": 81.33,
+      "basket_confidence": 81.68,
       "publishable": true,
       "suppression_reason": "",
-      "dispersion_cv": 0.109166,
-      "top_channel_share": 0.580506,
+      "dispersion_cv": 0.13043,
+      "top_channel_share": 0.338815,
       "outliers_removed": 0,
       "source_category_mix": {
-        "direct_shop": 11,
-        "settlement_exchange": 1
+        "direct_shop": 12,
+        "settlement_exchange": 3
       },
       "channels": [
+        "uae:gooyadubai.ae",
         "uae:hiemarat.com",
-        "uae:residency24.com",
+        "uae:sarafijafari.com",
         "uae:tomanxe.com"
       ]
     },
