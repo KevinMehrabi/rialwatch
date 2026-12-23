@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T11:30:41+00:00",
+  "generated_at": "2026-12-23T19:04:20+00:00",
   "search_debug": {
     "query_stats": {
       "site:t.me صرافی": {
@@ -48,7 +48,7 @@
         "candidate_hits": 0
       },
       "sarafi telegram": {
-        "candidate_hits": 35
+        "candidate_hits": 0
       },
       "exchange telegram iran": {
         "candidate_hits": 0
@@ -72,7 +72,7 @@
         "candidate_hits": 0
       },
       "تلگرام صرافی تهران دلار": {
-        "candidate_hits": 10
+        "candidate_hits": 0
       },
       "تلگرام نرخ دلار صرافی": {
         "candidate_hits": 0
@@ -141,24 +141,24 @@
         "candidate_hits": 0
       }
     },
-    "successful_requests": 57,
-    "failed_requests": 35
+    "successful_requests": 83,
+    "failed_requests": 9
   },
-  "existing_registry_handles": 550,
+  "existing_registry_handles": 551,
   "channel_survey_handles": 208,
-  "known_registry_handles": 378,
+  "known_registry_handles": 380,
   "known_handles_skipped_as_sufficiently_tracked": 247,
   "durable_source_registry": {
-    "total_sources": 378,
-    "active_sources": 361,
+    "total_sources": 380,
+    "active_sources": 363,
     "sources_by_country": {
       "Afghanistan": 12,
       "Armenia": 1,
       "Germany": 15,
-      "Iran": 198,
+      "Iran": 199,
       "Iraq": 9,
       "Qatar": 2,
-      "Turkey": 13,
+      "Turkey": 14,
       "UAE": 25,
       "UK": 26,
       "unknown": 77
@@ -167,29 +167,29 @@
       "aggregator": 22,
       "exchange_shop": 180,
       "regional_fx_board": 29,
-      "regional_market_channel": 114,
+      "regional_market_channel": 115,
       "settlement_channel": 9,
-      "unknown": 24
+      "unknown": 25
     },
     "sources_by_signal_family": {
       "direct_shop_expansion": 105,
-      "regional_fx_board": 267,
-      "regional_market_signal": 238
+      "regional_fx_board": 268,
+      "regional_market_signal": 239
     },
-    "active_iran_sources": 190
+    "active_iran_sources": 191
   },
   "existing_inside_iran_likely_shop_channels": 5,
-  "new_channels_discovered": 3,
+  "new_channels_discovered": 0,
   "known_suspect_channels_rescored": 80,
   "previously_seen_unproven_channels_selected_for_rescoring": 80,
-  "channels_selected_for_scoring": 83,
-  "channels_scored": 83,
+  "channels_selected_for_scoring": 80,
+  "channels_scored": 80,
   "new_channels_retained_after_scoring": 36,
   "rejection_reasons": {
     "commentary_heavy": 2,
     "missing_shop_identity": 26,
     "not_inside_iran_or_contactable": 10,
-    "too_few_quote_posts": 45
+    "too_few_quote_posts": 42
   },
   "likely_direct_shop_channels": 0,
   "inside_iran_likely_direct_shop_channels": 0,
