@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-24T14:32:10Z",
+  "generated_at": "2026-12-24T23:28:06Z",
   "diagnostics_only": true,
-  "benchmark_weighted_rate": 2878000.0,
-  "total_usable_records": 92,
-  "total_contributing_channels": 10,
+  "benchmark_weighted_rate": 2905000.0,
+  "total_usable_records": 70,
+  "total_contributing_channels": 9,
   "publishable_basket_count": 1,
   "added_p1_candidates": [
     {
@@ -36,8 +36,8 @@
     }
   ],
   "source_category_mix": {
-    "direct_shop": 36,
-    "market_channel": 36,
+    "direct_shop": 38,
+    "market_channel": 12,
     "regional_market_channel": 19,
     "settlement_exchange": 1
   },
@@ -59,16 +59,16 @@
       "publishable": false,
       "usable_record_count": 19,
       "contributing_channel_count": 1,
-      "basket_confidence": 71.88,
+      "basket_confidence": 70.68,
       "suppression_reason": "single_channel_concentration",
       "internal_status": ""
     },
     {
       "basket_name": "UAE",
       "publishable": true,
-      "usable_record_count": 11,
-      "contributing_channel_count": 4,
-      "basket_confidence": 82.55,
+      "usable_record_count": 10,
+      "contributing_channel_count": 2,
+      "basket_confidence": 81.8,
       "suppression_reason": "",
       "internal_status": "active"
     },
@@ -129,25 +129,14 @@
     {
       "basket_name": "unknown",
       "publishable": true,
-      "usable_record_count": 35,
+      "usable_record_count": 11,
       "contributing_channel_count": 2,
-      "basket_confidence": 76.4,
+      "basket_confidence": 75.91,
       "suppression_reason": "",
       "internal_status": ""
     }
   ],
   "channels": [
-    {
-      "handle": "irancrypto",
-      "title": "IranCrypto",
-      "locality": "unknown",
-      "source_category": "market_channel",
-      "source_priority": "P2",
-      "usable_record_count": 20,
-      "average_quality": 70.4,
-      "average_freshness": 83.2,
-      "from_new_p1": false
-    },
     {
       "handle": "istanbulexchange_com",
       "title": "نرخ لحظه‌ای دلار، لیر، یورو کاپالی چارشی استانبول",
@@ -155,8 +144,8 @@
       "source_category": "regional_market_channel",
       "source_priority": "P1",
       "usable_record_count": 19,
-      "average_quality": 96.0,
-      "average_freshness": 100.0,
+      "average_quality": 91.0,
+      "average_freshness": 88.0,
       "from_new_p1": true
     },
     {
@@ -165,20 +154,9 @@
       "locality": "Iran",
       "source_category": "direct_shop",
       "source_priority": "P2",
-      "usable_record_count": 19,
-      "average_quality": 67.79,
-      "average_freshness": 53.05,
-      "from_new_p1": false
-    },
-    {
-      "handle": "irancurrency",
-      "title": "قیمت لحظه ای دلار ، ارز ، سکه و طلا",
-      "locality": "unknown",
-      "source_category": "market_channel",
-      "source_priority": "P1",
-      "usable_record_count": 15,
-      "average_quality": 81.07,
-      "average_freshness": 79.47,
+      "usable_record_count": 16,
+      "average_quality": 65.0,
+      "average_freshness": 45.0,
       "from_new_p1": false
     },
     {
@@ -204,6 +182,39 @@
       "from_new_p1": false
     },
     {
+      "handle": "uae:residency24.com",
+      "title": "صرافی‌های ایرانی در دبی؛ انتقال پول و نرخ ارز",
+      "locality": "UAE",
+      "source_category": "settlement_exchange",
+      "source_priority": "uae_review",
+      "usable_record_count": 7,
+      "average_quality": 74.0,
+      "average_freshness": 92.0,
+      "from_new_p1": false
+    },
+    {
+      "handle": "irancurrency",
+      "title": "قیمت لحظه ای دلار ، ارز ، سکه و طلا",
+      "locality": "unknown",
+      "source_category": "market_channel",
+      "source_priority": "P1",
+      "usable_record_count": 6,
+      "average_quality": 79.33,
+      "average_freshness": 74.67,
+      "from_new_p1": false
+    },
+    {
+      "handle": "irancrypto",
+      "title": "IranCrypto",
+      "locality": "unknown",
+      "source_category": "market_channel",
+      "source_priority": "P2",
+      "usable_record_count": 5,
+      "average_quality": 68.8,
+      "average_freshness": 78.4,
+      "from_new_p1": false
+    },
+    {
       "handle": "uae:tomanxe.com",
       "title": "قیمت درهم امارات امروز و حواله درهم به امارات",
       "locality": "UAE",
@@ -223,28 +234,6 @@
       "usable_record_count": 1,
       "average_quality": 72.0,
       "average_freshness": 88.0,
-      "from_new_p1": false
-    },
-    {
-      "handle": "uae:ezrate.me",
-      "title": "قیمت درهم امارات امروز",
-      "locality": "UAE",
-      "source_category": "direct_shop",
-      "source_priority": "uae_review",
-      "usable_record_count": 1,
-      "average_quality": 98.0,
-      "average_freshness": 92.0,
-      "from_new_p1": false
-    },
-    {
-      "handle": "uae:sarafijafari.com",
-      "title": "حواله دبی به ایران",
-      "locality": "UAE",
-      "source_category": "settlement_exchange",
-      "source_priority": "uae_review",
-      "usable_record_count": 1,
-      "average_quality": 74.0,
-      "average_freshness": 92.0,
       "from_new_p1": false
     }
   ]
