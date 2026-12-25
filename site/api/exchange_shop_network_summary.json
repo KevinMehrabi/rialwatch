@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-25T14:27:00Z",
+  "generated_at": "2026-12-25T23:24:45Z",
   "diagnostics_only": true,
-  "benchmark_weighted_rate": 2905000.0,
-  "total_usable_records": 56,
+  "benchmark_weighted_rate": 2895000.0,
+  "total_usable_records": 72,
   "total_contributing_channels": 8,
   "publishable_basket_count": 0,
   "added_p1_candidates": [
@@ -36,8 +36,8 @@
     }
   ],
   "source_category_mix": {
-    "direct_shop": 28,
-    "market_channel": 12,
+    "direct_shop": 32,
+    "market_channel": 24,
     "regional_market_channel": 16
   },
   "locality_internal_status": {
@@ -67,7 +67,7 @@
       "publishable": false,
       "usable_record_count": 5,
       "contributing_channel_count": 2,
-      "basket_confidence": 55.15,
+      "basket_confidence": 71.25,
       "suppression_reason": "concentrated_single_source",
       "internal_status": "active"
     },
@@ -128,14 +128,25 @@
     {
       "basket_name": "unknown",
       "publishable": true,
-      "usable_record_count": 11,
+      "usable_record_count": 23,
       "contributing_channel_count": 2,
-      "basket_confidence": 75.91,
+      "basket_confidence": 76.36,
       "suppression_reason": "",
       "internal_status": ""
     }
   ],
   "channels": [
+    {
+      "handle": "mazanehnet",
+      "title": "مظنه ارز در بازار تهران",
+      "locality": "Iran",
+      "source_category": "direct_shop",
+      "source_priority": "P2",
+      "usable_record_count": 19,
+      "average_quality": 67.79,
+      "average_freshness": 53.05,
+      "from_new_p1": false
+    },
     {
       "handle": "istanbulexchange_com",
       "title": "نرخ لحظه‌ای دلار، لیر، یورو کاپالی چارشی استانبول",
@@ -148,14 +159,25 @@
       "from_new_p1": true
     },
     {
-      "handle": "mazanehnet",
-      "title": "مظنه ارز در بازار تهران",
-      "locality": "Iran",
-      "source_category": "direct_shop",
+      "handle": "irancrypto",
+      "title": "IranCrypto",
+      "locality": "unknown",
+      "source_category": "market_channel",
       "source_priority": "P2",
-      "usable_record_count": 16,
-      "average_quality": 65.0,
-      "average_freshness": 45.0,
+      "usable_record_count": 12,
+      "average_quality": 70.67,
+      "average_freshness": 84.0,
+      "from_new_p1": false
+    },
+    {
+      "handle": "irancurrency",
+      "title": "قیمت لحظه ای دلار ، ارز ، سکه و طلا",
+      "locality": "unknown",
+      "source_category": "market_channel",
+      "source_priority": "P1",
+      "usable_record_count": 11,
+      "average_quality": 80.73,
+      "average_freshness": 78.55,
       "from_new_p1": false
     },
     {
@@ -170,34 +192,12 @@
       "from_new_p1": false
     },
     {
-      "handle": "irancurrency",
-      "title": "قیمت لحظه ای دلار ، ارز ، سکه و طلا",
-      "locality": "unknown",
-      "source_category": "market_channel",
-      "source_priority": "P1",
-      "usable_record_count": 6,
-      "average_quality": 79.33,
-      "average_freshness": 74.67,
-      "from_new_p1": false
-    },
-    {
-      "handle": "irancrypto",
-      "title": "IranCrypto",
-      "locality": "unknown",
-      "source_category": "market_channel",
-      "source_priority": "P2",
-      "usable_record_count": 5,
-      "average_quality": 68.8,
-      "average_freshness": 78.4,
-      "from_new_p1": false
-    },
-    {
       "handle": "uae:hiemarat.com",
       "title": "نرخ لحظه ای درهم طلا و نقره در دبی به تومان، های امارات",
       "locality": "UAE",
       "source_category": "direct_shop",
       "source_priority": "uae_review",
-      "usable_record_count": 4,
+      "usable_record_count": 5,
       "average_quality": 74.0,
       "average_freshness": 92.0,
       "from_new_p1": false
