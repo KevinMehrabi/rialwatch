@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-30T15:03:22Z",
+  "generated_at": "2026-12-31T15:14:06Z",
   "diagnostics_only": true,
-  "benchmark_weighted_rate": 2924000.0,
-  "total_usable_records": 80,
-  "total_contributing_channels": 13,
+  "benchmark_weighted_rate": 2955000.0,
+  "total_usable_records": 78,
+  "total_contributing_channels": 11,
   "publishable_basket_count": 1,
   "added_p1_candidates": [
     {
@@ -36,10 +36,10 @@
     }
   ],
   "source_category_mix": {
-    "direct_shop": 49,
-    "market_channel": 8,
+    "direct_shop": 51,
+    "market_channel": 1,
     "regional_market_channel": 18,
-    "settlement_exchange": 5
+    "settlement_exchange": 8
   },
   "locality_internal_status": {
     "UAE": "active"
@@ -59,16 +59,16 @@
       "publishable": false,
       "usable_record_count": 18,
       "contributing_channel_count": 1,
-      "basket_confidence": 71.86,
+      "basket_confidence": 71.93,
       "suppression_reason": "single_channel_concentration",
       "internal_status": ""
     },
     {
       "basket_name": "UAE",
       "publishable": true,
-      "usable_record_count": 28,
-      "contributing_channel_count": 6,
-      "basket_confidence": 85.18,
+      "usable_record_count": 36,
+      "contributing_channel_count": 7,
+      "basket_confidence": 79.18,
       "suppression_reason": "",
       "internal_status": "active"
     },
@@ -128,11 +128,11 @@
     },
     {
       "basket_name": "unknown",
-      "publishable": true,
-      "usable_record_count": 7,
-      "contributing_channel_count": 2,
-      "basket_confidence": 66.95,
-      "suppression_reason": "",
+      "publishable": false,
+      "usable_record_count": 1,
+      "contributing_channel_count": 1,
+      "basket_confidence": 43.8,
+      "suppression_reason": "insufficient_usable_records",
       "internal_status": ""
     }
   ],
@@ -161,13 +161,13 @@
     },
     {
       "handle": "uae:kazanexchange.com",
-      "title": "هزینهٔ کامل پرداخت فاکتور دبی؛ حواله درهم یا اسکناس",
+      "title": "حواله درهم به امارات؛ نرخ حواله درهم امروز",
       "locality": "UAE",
-      "source_category": "settlement_exchange",
+      "source_category": "direct_shop",
       "source_priority": "uae_review",
-      "usable_record_count": 8,
-      "average_quality": 74.0,
-      "average_freshness": 70.0,
+      "usable_record_count": 13,
+      "average_quality": 75.77,
+      "average_freshness": 78.46,
       "from_new_p1": false
     },
     {
@@ -182,6 +182,17 @@
       "from_new_p1": false
     },
     {
+      "handle": "uae:hiemarat.com",
+      "title": "نرخ لحظه ای درهم طلا و نقره در دبی به تومان، های امارات",
+      "locality": "UAE",
+      "source_category": "direct_shop",
+      "source_priority": "uae_review",
+      "usable_record_count": 7,
+      "average_quality": 74.0,
+      "average_freshness": 92.0,
+      "from_new_p1": false
+    },
+    {
       "handle": "uae:residency24.com",
       "title": "صرافی‌های ایرانی در دبی؛ انتقال پول و نرخ ارز",
       "locality": "UAE",
@@ -193,52 +204,19 @@
       "from_new_p1": false
     },
     {
-      "handle": "uae:hiemarat.com",
-      "title": "نرخ لحظه ای درهم طلا و نقره در دبی به تومان، های امارات",
-      "locality": "UAE",
-      "source_category": "direct_shop",
-      "source_priority": "uae_review",
-      "usable_record_count": 6,
-      "average_quality": 74.0,
-      "average_freshness": 92.0,
-      "from_new_p1": false
-    },
-    {
-      "handle": "uae:arzbin.com",
-      "title": "UAE Dirham to Toman Today: 80,100 (AED)",
-      "locality": "UAE",
-      "source_category": "direct_shop",
-      "source_priority": "uae_review",
-      "usable_record_count": 5,
-      "average_quality": 74.0,
-      "average_freshness": 92.0,
-      "from_new_p1": false
-    },
-    {
-      "handle": "irancurrency",
-      "title": "قیمت لحظه ای دلار ، ارز ، سکه و طلا",
-      "locality": "unknown",
-      "source_category": "market_channel",
-      "source_priority": "P1",
-      "usable_record_count": 4,
-      "average_quality": 78.0,
-      "average_freshness": 71.0,
-      "from_new_p1": false
-    },
-    {
-      "handle": "irancrypto",
-      "title": "IranCrypto",
-      "locality": "unknown",
-      "source_category": "market_channel",
-      "source_priority": "P2",
-      "usable_record_count": 3,
-      "average_quality": 68.0,
-      "average_freshness": 76.0,
-      "from_new_p1": false
-    },
-    {
       "handle": "uae:tomanxe.com",
       "title": "قیمت درهم امارات امروز و حواله درهم به امارات",
+      "locality": "UAE",
+      "source_category": "direct_shop",
+      "source_priority": "uae_review",
+      "usable_record_count": 4,
+      "average_quality": 74.0,
+      "average_freshness": 92.0,
+      "from_new_p1": false
+    },
+    {
+      "handle": "uae:gooyadubai.ae",
+      "title": "قیمت طلا در دبی و امارات امروز",
       "locality": "UAE",
       "source_category": "direct_shop",
       "source_priority": "uae_review",
