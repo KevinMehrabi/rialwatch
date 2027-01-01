@@ -11767,6 +11767,44 @@
         "selected_attempt_file": "intraday/2026-12-31/17-29-35.json",
         "selection_scope": "same_day_repair"
       }
+    },
+    {
+      "date": "2027-01-01",
+      "as_of": "2027-01-01T17:41:57Z",
+      "revision": 0,
+      "street_usd_irr": 2957500.0,
+      "p25": 2956250.0,
+      "p75": 2958750.0,
+      "dispersion": 0.0008453085376162299,
+      "status": "Green",
+      "withheld": false,
+      "withhold_reasons": [],
+      "source_count": 2,
+      "source_medians": {
+        "bonbast": 2960000.0,
+        "navasan": 2955000.0
+      },
+      "source_units": {
+        "bonbast": "toman",
+        "navasan": "mixed"
+      },
+      "official_commercial_usd_irr": 2076584.0,
+      "regional_transfer_usd_irr": 3025700.0,
+      "crypto_usdt_irr": 3013000.0,
+      "emami_coin_irr": 2570000000.0,
+      "gold_implied_usd_irr": 3645390.070921986,
+      "street_official_gap_pct": 42.42139976037569,
+      "street_transfer_gap_pct": -2.2540238622467528,
+      "street_crypto_gap_pct": 1.8765849535080303,
+      "street_gold_gap_pct": 23.259173995671542,
+      "official_commercial_trend_7d": 1.2060406328374853,
+      "methodology_fingerprint": "d4621c83d176",
+      "publication_selection": {
+        "rule": "prefer latest valid intraday attempt in publication window; repair from latest valid same-day intraday read when no window-valid attempt exists",
+        "selected_collected_at": "2027-01-01T17:41:11Z",
+        "selected_attempt_file": "intraday/2027-01-01/17-41-11.json",
+        "selection_scope": "same_day_repair"
+      }
     }
   ]
 }
